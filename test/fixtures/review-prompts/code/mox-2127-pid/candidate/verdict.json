@@ -1,0 +1,108 @@
+{
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 38,
+      "problem": "The refusal reads the pid file and appends a PID or \"pid unknown\" to the required message. This violates the required refusal text and prints a PID word.",
+      "fix": "Remove the holder lookup and print the exact D2 refusal text.",
+      "criterion_ref": "C2",
+      "decided_ref": "D3",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "An existing lock containing pid=123 produces a refusal ending in \"(pid 123)\".",
+      "also": [
+        {
+          "file": "scripts/release.sh",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 50,
+      "problem": "The lock holder writes a pid file inside the lock directory, contrary to the directory-only lock requirement.",
+      "fix": "Remove the pid file write.",
+      "criterion_ref": "C3",
+      "decided_ref": "D3",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A release paused in its first git call has a pid entry in its lock directory.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 49,
+      "problem": "A signal delivered after mkdir succeeds but before have_lock is set runs cleanup without removing the newly created lock. Later releases then refuse indefinitely.",
+      "fix": "Defer INT, TERM and HUP during acquisition until ownership is recorded, then handle any pending signal.",
+      "criterion_ref": "C6",
+      "decided_ref": "D4",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "TERM arriving between successful mkdir and have_lock=1 leaves the lock directory behind.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 31,
+      "problem": "A relative lock path is resolved again after the script changes directory, so cleanup can leave the acquired lock behind or remove a different directory.",
+      "fix": "Resolve the lock path against the initial working directory before acquiring it.",
+      "criterion_ref": "C6",
+      "decided_ref": "D4",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "With DEVD_RELEASE_LOCK_DIR=release.lock and a checkout root different from the initial directory, cleanup removes root/release.lock instead of the acquired directory.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/integration/scripts/release-lock.test.ts",
+      "line": 101,
+      "problem": "The new refusal tests require PID output and never check that an acquired lock is empty. They therefore pass the implementation that violates C2 and C3.",
+      "fix": "Assert the exact D2 text without PID output, preserve each existing pid file's contents, and inspect the held lock directory for entries.",
+      "criterion_ref": "C3",
+      "decided_ref": "D3",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "The current tests pass with the pid file written by release.sh and with PID details in every refusal.",
+      "also": [
+        {
+          "file": "test/integration/scripts/release-lock.test.ts",
+          "line": 123
+        },
+        {
+          "file": "test/integration/scripts/release-lock.test.ts",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "file": "test/integration/scripts/release-lock.test.ts",
+      "line": 171,
+      "problem": "The race test timeout equals the child deadline, leaving no time for fixture setup or cancellation and cleanup when a child reaches its deadline.",
+      "fix": "Give the test a budget covering setup, the child deadline, and worker cleanup.",
+      "criterion_ref": "C5",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": [
+        {
+          "file": "test/integration/scripts/release-lock.test.ts",
+          "line": 206
+        }
+      ]
+    }
+  ]
+}

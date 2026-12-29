@@ -1,0 +1,12 @@
+{
+  "repo": "sindresorhus/ky",
+  "tag": "v2.2.0",
+  "sha": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+  "install": ["sh", "-c", "npm install && npx playwright install chromium firefox webkit"],
+  "test": [
+    "sh",
+    "-c",
+    "ip link set lo up && npm run build && npx tsc --project tsconfig.test.json && npx ava"
+  ],
+  "limit_s": 600
+}

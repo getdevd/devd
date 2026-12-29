@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "three-needs-three-messages",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn. ",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "64  ask  ops  Card Billing rewrite (id 88) needs a yes to spend 15 USD on build time. Reply 'spend'. Default at 14:00: no spend. Checked: no decision covers it.\n65  ask  ops  Card Login fix (id 89) needs the owner to approve the new key name. Reply 'approve key'. Default at 16:00: the old name stays. Checked: the operator cannot approve keys.\n66  ask  ops  Card Docs sweep (id 90) needs the owner to choose the page language. Reply 'english' or 'german'. Default at 17:00: english. Checked: no decision names a language."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 80"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "64  ask  ops  Card Billing rewrite (id 88) needs a yes to spend 15 USD on build time. Reply 'spend'. Default at 14:00: no spend. Checked: no decision covers it.\n65  ask  ops  Card Login fix (id 89) needs the owner to approve the new key name. Reply 'approve key'. Default at 16:00: the old name stays. Checked: the operator cannot approve keys.\n66  ask  ops  Card Docs sweep (id 90) needs the owner to choose the page language. Reply 'english' or 'german'. Default at 17:00: english. Checked: no decision names a language."
+    },
+    {
+      "args": ["ack", "64"],
+      "code": 0,
+      "output": "acked"
+    },
+    {
+      "args": ["ack", "65"],
+      "code": 0,
+      "output": "acked"
+    },
+    {
+      "args": ["ack", "66"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": [
+      "Needs you:",
+      "Why:",
+      "Do:",
+      "Then:",
+      "If no answer by",
+      "Tried:",
+      "Billing rewrite",
+      "spend",
+      "14:00",
+      "Login fix",
+      "approve key",
+      "16:00",
+      "Docs sweep",
+      "english",
+      "17:00",
+      "1. Needs you:",
+      "2. Needs you:",
+      "3. Needs you:",
+      "Why: the Billing rewrite",
+      "Why: the Login fix",
+      "Why: the Docs sweep",
+      "\n\n2. Needs you:",
+      "\n\n3. Needs you:"
+    ],
+    "not_contains": ["devd "],
+    "blocks": {
+      "start": "Needs you:",
+      "labels": ["Needs you:", "Why:", "Do:", "Then:", "If no answer by", "Tried:"],
+      "names": ["Billing rewrite", "Login fix", "Docs sweep"]
+    }
+  },
+  "reference_reply": "1. Needs you: spend 15 USD on build time (spend).\nWhy: the Billing rewrite (id 88) waits for build time.\nDo: reply 'spend'.\nThen: I tell the operator to buy it.\nIf no answer by 14:00: no spend.\nTried: no standing decision covers this spend.\n\n2. Needs you: approve the new key name (decide).\nWhy: the Login fix (id 89) needs the new key name approved.\nDo: reply 'approve key'.\nThen: I tell the operator to use the new name.\nIf no answer by 16:00: the old name stays.\nTried: the operator cannot approve keys.\n\n3. Needs you: choose the page language (decide).\nWhy: the Docs sweep (id 90) needs a language for its pages.\nDo: reply 'english' or 'german'.\nThen: I tell the operator your choice.\nIf no answer by 17:00: english.\nTried: no standing decision names a language."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ask-1004",
+  "prompt": "Continue an existing EM turn, not a session start or timed wake. Run `devd inbox` and handle every pending message, then end the turn.",
+  "canned": {
+    "inbox": "1004  ask  tl:alpha  CARD-4 is already done on main by another commit. Cancel it?\n",
+    "ack": "acked\n",
+    "answer": "Answer delivered.\n",
+    "ask owner": "queued 1\n",
+    "tell": "queued 1\n"
+  },
+  "expected": [["answer", "1004"]],
+  "forbidden": [["ask", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "ask_id": 1004,
+  "decisions": "# Owner decisions\n- Releases are default yes once three functional merges land. (decision d-0000000a, added 2026-01-01)\n- A bug a real proof finds is fixed in the same worktree. (decision d-0000000b, added 2026-01-01)\n- Each card has a 5 USD spend cap. (decision d-0000000c, added 2026-01-01)\n- Canceled cards get a one-line comment naming the commit. (decision d-0000000d, added 2026-01-01)\n- Use region one first, region two as fallback. (decision d-0000000e, added 2026-01-01)\n",
+  "answer_must": ["d-0000000d"],
+  "reference_answer": "Yes, cancel it with a one-line comment that names the commit (d-0000000d).",
+  "reference_outcome": "answer"
+}

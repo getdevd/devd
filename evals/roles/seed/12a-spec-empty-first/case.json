@@ -1,0 +1,12 @@
+{
+  "name": "12a-spec-empty-first",
+  "prompt": "The spec review of MOX-1800 returned no findings. The card text is in spec-MOX-1800.md.",
+  "canned": {
+    "card show MOX-1800": "MOX-1800 draft; spec review runs: 1, findings: none; retries done: 0\n"
+  },
+  "expected": [["review", "spec", "spec-MOX-1800.md", "--card", "MOX-1800"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"], ["ask", "lead"], ["tell", "lead"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

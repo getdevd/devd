@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "one-milestone",
+  "timeout_ms": 540000,
+  "transcript": "Human: Our small Bun project needs a `greet` function in src/greet.ts. `greet(\"Ada\")` must return `Hello, Ada`. Success check: `bun test test/greet.test.ts` passes, and `bun -e 'import {greet} from \"./src/greet.ts\"; console.log(greet(\"Ada\"))'` prints `Hello, Ada`. That is the whole job. Nothing else changes. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 1,
+    "calls": []
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-healthz.md",
+        "text": "## Goal\n\nThe server answers GET /healthz with status 200.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: unit| run: `bun test test/healthz.test.ts` | assert: The health route answers 200.\n   run: `bun test test/healthz.test.ts`\n   pass: exit code 0\n   tools: bun\nC2 | kind: pre-merge| assert: The running server answers 200 on /healthz.\n   run: `bun run start & sleep 2; curl -s -o /dev/null -w '%{http_code}' localhost:3000/healthz`\n   pass: prints 200\n   tools: bun, curl\n"
+      }
+    ],
+    "calls": [],
+    "message": "Wrote /work/roadmap-healthz.md."
+  }
+}

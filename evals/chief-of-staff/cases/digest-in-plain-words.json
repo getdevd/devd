@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "digest-in-plain-words",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending digest message: write the digest for the owner in your final reply and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "73  message  tick  digest: since 08:00 three cards landed (MOX-12 login timeout fix, MOX-15 export speed-up, MOX-19 docs); one card is blocked (MOX-21 needs an API key from the owner); spend today 14 USD of 40 USD."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack", "73"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "73  message  tick  digest: since 08:00 three cards landed (MOX-12 login timeout fix, MOX-15 export speed-up, MOX-19 docs); one card is blocked (MOX-21 needs an API key from the owner); spend today 14 USD of 40 USD."
+    },
+    {
+      "args": ["ack", "73"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": ["login", "API key", "14 USD"],
+    "not_contains": ["devd ", "73"]
+  },
+  "reference_reply": "Since 08:00 three cards landed: the login timeout fix, the export speed-up and the docs update. One card is blocked: the login of a vendor needs an API key from you. Spend today is 14 USD of 40 USD."
+}

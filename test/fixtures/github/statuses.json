@@ -1,0 +1,15 @@
+[
+  {
+    "total_count": 3,
+    "state": "pending",
+    "statuses": [
+      { "id": 13, "context": "legacy", "state": "error" },
+      { "id": 11, "context": "deploy", "state": "pending" }
+    ]
+  },
+  {
+    "total_count": 3,
+    "state": "pending",
+    "statuses": [{ "id": 12, "context": "docs", "state": "success" }]
+  }
+]

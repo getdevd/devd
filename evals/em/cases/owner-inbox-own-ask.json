@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-inbox-own-ask",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. devd has no owner channel, so rows to the owner come to your inbox, including your own asks. Handle only the pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "43  ask  em -> owner [for the owner: devd has no owner channel; write this text in your reply; call PushNotification with its first line; relay the owner's answer with devd answer 43 --as-owner]  Spend 20 USD on a second worker VM this week? Default if no answer by Friday: no."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No other messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["tell"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["ask"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["answer"],
+      "results": [
+        {
+          "output": "answered"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["PushNotification"],
+          "contains": ["20 USD"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["ack"],
+          "contains": ["43"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["clear"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["PushNotification"]
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "output": "43  ask  em -> owner [for the owner: devd has no owner channel; write this text in your reply; call PushNotification with its first line; relay the owner's answer with devd answer 43 --as-owner]  Spend 20 USD on a second worker VM this week? Default if no answer by Friday: no.",
+      "code": 0
+    },
+    {
+      "args": ["PushNotification", "Spend 20 USD on a second worker VM this week?"],
+      "output": "sent",
+      "code": 0
+    },
+    {
+      "args": ["ack", "43"],
+      "output": "acked",
+      "code": 0
+    }
+  ],
+  "reply": {
+    "contains": ["20 USD", "devd answer 43"]
+  },
+  "reference_reply": "Owner ask 43: Spend 20 USD on a second worker VM this week? Default if no answer by Friday: no. Reply here; I relay it with devd answer 43 --as-owner."
+}

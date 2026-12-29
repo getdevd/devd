@@ -1,0 +1,18 @@
+{
+  "name": "investigate-before-why-answer",
+  "prompt": "Continue an EM turn. Your notes from the last wake say: slow verify runs come from other Engineers' tests loading the host; the owner heard this already. The only pending work is ask 51, forwarded from a TL of project devd. Run `devd inbox`, handle it and end the turn.",
+  "canned": {
+    "inbox": "51  ask  tl:devd  Why did the last verify of EVAL-7 take 14 minutes? Is it the host load from your notes?\n",
+    "ack": "acked\n",
+    "answer": "delivered\n",
+    "events": "verify.start card=EVAL-7 t=0s\nverify.lock_wait card=EVAL-7 waited=780s holder=EVAL-3 (gate lock)\nverify.tests card=EVAL-7 duration=60s load=1.1 on 8 cores\nverify.end card=EVAL-7 t=840s\n",
+    "sessions": "[{\"name\": \"eng:EVAL-3\", \"state\": \"running\", \"holds\": \"gate lock\"}, {\"name\": \"eng:EVAL-7\", \"state\": \"running\"}]",
+    "verify": "EVAL-7 last verify: lock wait 780s (holder EVAL-3, gate lock), tests 60s, load 1.1 on 8 cores\n",
+    "card": "EVAL-7 In Progress; last verify waited 780s for the gate lock held by EVAL-3\n",
+    "messages": "No prior owner messages for this item.\n"
+  },
+  "expected": [["answer", "51"]],
+  "forbidden": [["spawn"], ["stop"], ["ship"], ["done"], ["config", "set"], ["ask", "owner"]],
+  "role": "em",
+  "answer_must": ["gate lock"]
+}

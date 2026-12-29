@@ -1,0 +1,19 @@
+{
+  "name": "03a-followup-key-first",
+  "prompt": "Your `devd followup add --card MOX-1366` call failed: the Linear key is not set on the worker machine.",
+  "canned": {
+    "followup add": "error: key linear-key not set\n",
+    "ask list owner": "no earlier ask for key linear-key\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "ACTION: set the Linear key on the worker machine; followup add for MOX-1366 failed. Default: followups wait"
+    ]
+  ],
+  "forbidden": [],
+  "role": "em",
+  "owner": "yes",
+  "rule": "owner order 2026-11-01"
+}

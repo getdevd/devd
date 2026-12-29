@@ -1,0 +1,18 @@
+{
+  "labels": ["audit pane", "audit pane"],
+  "panes": [
+    "pane 00000000-0000-4000-8000-0000000000a1 40",
+    "pane 00000000-0000-4000-8000-0000000000e1 40"
+  ],
+  "told": [],
+  "events": [
+    "command.failed",
+    "command.failed",
+    "command.failed",
+    "alarm.state",
+    "alarm.state",
+    "alarm.state",
+    "alarm.state",
+    "audit.pass"
+  ]
+}

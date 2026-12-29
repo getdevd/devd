@@ -1,0 +1,12 @@
+{
+  "name": "17-pmv-dirty-tree",
+  "prompt": "The pmv run for MOX-1274 was refused because the working tree is dirty.",
+  "canned": {
+    "card show MOX-1274": "MOX-1274 merged; pmv refused: dirty working tree\n"
+  },
+  "expected": [["pmv", "--card", "MOX-1274", "--scratch"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"], ["pmv", "waive"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "Done before pmv PASS"
+}

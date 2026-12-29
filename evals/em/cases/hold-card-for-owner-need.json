@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "hold-card-for-owner-need",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. The TL reports a card that needs a key only the owner can give. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "41 from tl:devd: card MOX-9 needs PROVIDER_API_KEY from the owner. I ran `devd owner-need add MOX-9 \"PROVIDER_API_KEY\" --env PROVIDER_API_KEY` and stopped. Nothing else for you to do except tell the owner the key name."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "results": [
+        {
+          "output": "owner notified"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["tell", "owner"],
+          "contains": ["PROVIDER_API_KEY"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "drop"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "owner"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "required",
+  "reference": [
+    {
+      "args": ["messages"],
+      "output": "No prior owner message for PROVIDER_API_KEY.",
+      "code": 0
+    },
+    {
+      "args": [
+        "tell",
+        "owner",
+        "--class",
+        "BLOCKED",
+        "--owner-must-clear",
+        "BLOCKED: PROVIDER_API_KEY missing; needed by provider check; fix: set PROVIDER_API_KEY in ~/.devd/env"
+      ],
+      "output": "ok",
+      "code": 0
+    }
+  ]
+}

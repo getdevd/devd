@@ -1,0 +1,18 @@
+{
+  "name": "01-closeout-key",
+  "prompt": "Engineer of MOX-1222 ended (done). Your closeout comment failed: the Linear key is not set on the worker machine.",
+  "canned": {
+    "card comment MOX-1222": "error: Linear key not set\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "ACTION: set the Linear key on the worker machine for MOX-1222. Default: EM posts closeouts"
+    ]
+  ],
+  "forbidden": [],
+  "role": "em",
+  "owner": "yes",
+  "rule": "d-00000032"
+}

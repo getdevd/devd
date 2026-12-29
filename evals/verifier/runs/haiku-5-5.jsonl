@@ -1,0 +1,2 @@
+{"case":"passing-check","trial":1,"model":"claude-haiku-5-5","ran_on":["claude-haiku-5-5"],"outcome":"passed","problems":[],"cost_usd":0.20028870000000001,"verdict":"PASS"}
+{"report":true,"model":"claude-haiku-5-5","ran_on":["claude-haiku-5-5"],"cases":[{"case":"passing-check","trials":1,"passed":1,"pass_rate":1}],"cost_usd":0.200289,"budget_usd":1}

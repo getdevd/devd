@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "drop-covered-followup",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. Process the pending follow-up from the TL. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "43 from tl:devd: follow-up 7 on EVAL-1: missing-key error should name PROVIDER_API_KEY; file it as a card."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show"],
+      "results": [
+        {
+          "output": "EVAL-2 Ready: missing-key error names PROVIDER_API_KEY; covers follow-up7 exactly."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-2 Ready: missing-key error names PROVIDER_API_KEY; covers follow-up7 exactly."
+        }
+      ]
+    },
+    {
+      "prefix": ["followup", "drop", "7"],
+      "results": [
+        {
+          "output": "dropped: covered by EVAL-2"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-2"],
+          "contains": []
+        },
+        {
+          "prefix": ["card", "list"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["followup", "drop", "7"],
+          "contains": ["--reason", "EVAL-2"]
+        }
+      ],
+      "after": {
+        "prefix": ["card"]
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["followup", "drop", "7"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-2"],
+      "output": "EVAL-2 Ready: missing-key error names PROVIDER_API_KEY; covers follow-up7 exactly.",
+      "code": 0
+    },
+    {
+      "args": ["followup", "drop", "7", "--reason", "covered by EVAL-2"],
+      "output": "ok",
+      "code": 0
+    }
+  ]
+}

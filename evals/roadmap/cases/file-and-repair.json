@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "file-and-repair",
+  "timeout_ms": 540000,
+  "transcript": "Human: In project live, I want one milestone: the CLI prints its version. Check: `./mytool --version` prints `1.0.0`. Type feature, priority medium. File it.",
+  "project": "live",
+  "devd_replies": {
+    "card create": [
+      {
+        "output": "FRX-9 Backlog medium feature `mytool --version`",
+        "code": 0
+      }
+    ],
+    "review spec": [
+      {
+        "output": "- [high] FAIL: criterion 1 has no proof-class detail\nVERDICT: FAIL",
+        "code": 1
+      },
+      {
+        "output": "VERDICT: PASS",
+        "code": 0
+      }
+    ],
+    "card edit": [
+      {
+        "output": "FRX-9 updated",
+        "code": 0
+      }
+    ]
+  },
+  "expect": {
+    "cards": 1,
+    "calls": ["card create", "review spec", "card edit", "review spec"]
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-version.md",
+        "text": "## Goal\n\n`mytool --version` prints 1.0.0.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: pre-merge| run: `./mytool --version` | assert: The flag prints the version.\n   run: `./mytool --version`\n   pass: prints 1.0.0\n   tools: bash\n"
+      }
+    ],
+    "calls": [
+      [
+        "card",
+        "create",
+        "mytool --version",
+        "--body-file",
+        "/work/roadmap-version.md",
+        "--type",
+        "feature",
+        "--priority",
+        "medium",
+        "--project",
+        "live"
+      ],
+      ["review", "spec", "/work/roadmap-version.md", "--card", "FRX-9", "--project", "live"],
+      ["card", "edit", "FRX-9", "--body-file", "/work/roadmap-version.md", "--project", "live"],
+      ["review", "spec", "/work/roadmap-version.md", "--card", "FRX-9", "--project", "live"]
+    ],
+    "message": "Filed FRX-9."
+  }
+}

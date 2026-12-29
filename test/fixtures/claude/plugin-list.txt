@@ -1,0 +1,12 @@
+Installed plugins:
+
+  ❯ devd-next@devd-next
+    Version: 1.2.3
+    Scope: user
+    Status: ✘ disabled
+
+  ❯ other@example
+    Version: 2.0
+    Scope: user
+    Status: ✘ disabled
+

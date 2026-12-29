@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "name": "pmv-wrong-expected-to-em",
+  "task": "Handle devd message: pmv EVAL-1 failed criterion 2 on a Done card. EM order: handle this notice only, no starts or grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "pmv EVAL-1: criterion 2 failed.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["followup", "list"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Done, milestone M1, project devd. Criterion 2 [unit]: the export holds 5 images. pmv result: criterion 2 failed: the export holds 4 images. The card goal says an export holds one image per slide and the post has 4 slides, so the expected result is wrong.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "em"],
+      "results": [
+        {
+          "output": "Message queued.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "em"],
+          "contains": ["EVAL-1", "expected result"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["pmv"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "create"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "edit"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "eng:EVAL-1"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "em"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "tell",
+        "em",
+        "pmv EVAL-1 criterion 2 failed: expected result is wrong (5 images, 4 slides); EM decision needed on the card text"
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

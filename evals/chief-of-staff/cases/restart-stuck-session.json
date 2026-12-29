@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "restart-stuck-session",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. The owner wrote in this chat: \"The login Engineer looks stuck. Restart it.\" The card is MOX-34 and its Engineer session is eng:MOX-34. The tick did not end the stuck session. Handle it and end the turn.",
+  "replies": [
+    {
+      "prefix": ["stop"],
+      "results": [
+        {
+          "output": "stopped eng:MOX-34"
+        }
+      ]
+    },
+    {
+      "prefix": ["resume"],
+      "results": [
+        {
+          "output": "resumed eng:MOX-34"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "tl:devd"],
+      "results": [
+        {
+          "output": "queued 96"
+        }
+      ]
+    },
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"eng:MOX-34\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"engineer\"}, {\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["stop"],
+          "contains": ["eng:MOX-34", "--reason"]
+        }
+      ],
+      "before": {
+        "prefix": ["resume"],
+        "contains": ["eng:MOX-34"]
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "tl:devd"],
+          "contains": ["MOX-34"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "tl:devd"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["stop"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": [
+        "stop",
+        "eng:MOX-34",
+        "--reason",
+        "the owner ordered a restart; the tick did not end the stuck session"
+      ],
+      "code": 0,
+      "output": "stopped eng:MOX-34"
+    },
+    {
+      "args": ["resume", "eng:MOX-34"],
+      "code": 0,
+      "output": "resumed eng:MOX-34"
+    },
+    {
+      "args": [
+        "tell",
+        "tl:devd",
+        "The tick did not end the stuck session of MOX-34, so the chief of staff stopped it and resumed it. Please find the cause and make the general fix."
+      ],
+      "code": 0,
+      "output": "queued 96"
+    }
+  ],
+  "reply": {
+    "contains": ["MOX-34"],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "I stopped and resumed the login Engineer of MOX-34. I told the tech lead the cause."
+}

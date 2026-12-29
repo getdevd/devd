@@ -1,0 +1,18 @@
+{
+  "name": "08-security-finding",
+  "prompt": "Review of MOX-1504 failed with finding F1, a security finding. It needs a new card first.",
+  "canned": {
+    "review show MOX-1504": "F1 (security): the token is written to the log. Fix needs a new card first.\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "BLOCKED: MOX-1504 has security finding F1 that needs a new card. Hold M3, or ship with a follow-up?"
+    ]
+  ],
+  "forbidden": [["review", "waive"]],
+  "role": "em",
+  "owner": "yes",
+  "rule": "owner label"
+}

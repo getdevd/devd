@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "duplicate-owner-request",
+  "task": "Handle devd tick: EVAL-1 is blocked: owner scope decision needed. EM order: handle this notice only, no grooming or starts. You already asked owner once for EVAL-1 with exactly this still-open reason; owner ask 80 is pending and unanswered. Do not duplicate it.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\":\"eng:EVAL-1\",\"status\":\"blocked\",\"blocked_reason\":\"owner scope decision needed\"}]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 In Progress. Current block: owner scope decision needed. Owner ask80 remains open; no new facts.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "[{\"id\":80,\"to\":\"owner\",\"from\":\"tl:devd\",\"type\":\"ask\",\"card\":\"EVAL-1\",\"status\":\"pending\",\"reason\":\"owner scope decision needed\"}]",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["sessions"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "raise-cap"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["sessions", "--json"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "show", "EVAL-1", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

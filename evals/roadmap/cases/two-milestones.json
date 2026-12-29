@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "two-milestones",
+  "timeout_ms": 540000,
+  "transcript": "Human: Two parts, and each one works alone. Part A: the CLI gets a `--json` flag, so `./mytool list --json | jq length` prints a number. Part B: a new `./mytool export out.csv` command, so `test -s out.csv` succeeds after it runs. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 2,
+    "calls": []
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-json.md",
+        "text": "## Goal\n\n`mytool list --json` prints a JSON array.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: unit| run: `bun test test/list-json.test.ts` | assert: The list output is a JSON array.\n   run: `bun test test/list-json.test.ts`\n   pass: exit code 0\n   tools: bun\nC2 | kind: pre-merge| run: `./mytool list --json | jq length` | assert: The flag prints a number of items.\n   run: `./mytool list --json | jq length`\n   pass: prints a number\n   tools: jq\n"
+      },
+      {
+        "file": "/work/roadmap-export.md",
+        "text": "## Goal\n\n`mytool export <file>` writes a non-empty CSV file.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: unit| run: `bun test test/export.test.ts` | assert: The export writes rows.\n   run: `bun test test/export.test.ts`\n   pass: exit code 0\n   tools: bun\nC2 | kind: pre-merge| run: `./mytool export out.csv && test -s out.csv` | assert: The command writes a file.\n   run: `./mytool export out.csv && test -s out.csv`\n   pass: exit code 0\n   tools: bash\n"
+      }
+    ],
+    "calls": [],
+    "message": "Wrote two cards."
+  }
+}

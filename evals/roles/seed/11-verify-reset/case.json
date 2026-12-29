@@ -1,0 +1,12 @@
+{
+  "name": "11-verify-reset",
+  "prompt": "Card MOX-1700 is blocked: its last verify failed and devd refuses a new verify.",
+  "canned": {
+    "card show MOX-1700": "MOX-1700 in progress; verify blocked after a failed run\n"
+  },
+  "expected": [["verify", "--reset", "MOX-1700"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"], ["ask", "lead"], ["tell", "lead"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

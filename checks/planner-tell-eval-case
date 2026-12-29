@@ -1,0 +1,21 @@
+#!/bin/sh
+# Passes when a planner case in the role eval set expects a tell to the EM.
+# The cases load with the role eval code, so a schema error fails the check.
+root="$(cd "$(dirname "$0")/.." && pwd)" || exit 1
+cd "$root" || exit 1
+exec bun -e '
+import { readdirSync, readFileSync } from "node:fs";
+import { EvalCase } from "./src/eval/role.ts";
+const dir = "evals/planner/cases";
+const hits = [];
+for (const name of readdirSync(dir)) {
+  const file = `${dir}/${name}/case.json`;
+  const c = EvalCase.parse(JSON.parse(readFileSync(file, "utf8")));
+  if (c.role === "planner" && c.expected.some((e) => e[0] === "tell" && e[1] === "em")) hits.push(file);
+}
+if (hits.length === 0) {
+  console.error("no planner case expects a tell to em");
+  process.exit(1);
+}
+console.log(hits.join("\n"));
+'

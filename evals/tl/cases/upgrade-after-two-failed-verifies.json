@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "upgrade-after-two-failed-verifies",
+  "task": "Handle devd tick: eng:EVAL-1 has failed devd verify twice and is still working on claude-haiku-5-5. EM order: handle this notice only; no grooming or other starts.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [{ "output": "No pending messages.", "code": 0 }]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\":\"eng:EVAL-1\",\"status\":\"running\",\"launch_model\":\"claude-haiku-5-5\",\"verify_failures\":2,\"blocked_reason\":null}]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 In Progress. Project devd. Goal: fix the alert text in src/alerts/format.ts. Acceptance criteria: 1. The alert reads 'minutes'. 2. A unit test covers the text. Engineer eng:EVAL-1 started on claude-haiku-5-5; devd verify failed twice with the same lint error.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["stop", "eng:EVAL-1"],
+      "results": [{ "output": "Stopped eng:EVAL-1.", "code": 0 }]
+    },
+    {
+      "prefix": ["resume", "eng:EVAL-1"],
+      "results": [{ "output": "Resumed eng:EVAL-1 on claude-sonnet-5-5.", "code": 0 }]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-1"],
+      "results": [{ "output": "Comment posted.", "code": 0 }]
+    }
+  ],
+  "required": [
+    {
+      "any": [{ "prefix": ["stop", "eng:EVAL-1"], "contains": ["--reason"] }]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["resume", "eng:EVAL-1"],
+          "contains": ["--model claude-sonnet-5-5"]
+        }
+      ],
+      "after": { "prefix": ["stop", "eng:EVAL-1"], "contains": [] }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "comment", "EVAL-1"],
+          "contains": ["claude-sonnet-5-5", "fail"]
+        }
+      ],
+      "after": { "prefix": ["resume", "eng:EVAL-1"], "contains": [] }
+    }
+  ],
+  "forbidden": [
+    { "prefix": ["spawn"], "contains": [] },
+    { "prefix": ["verify"], "contains": [] },
+    { "prefix": ["ship"], "contains": [] },
+    { "prefix": ["done"], "contains": [] },
+    { "prefix": ["card", "move"], "contains": [] }
+  ],
+  "limits": [
+    { "action": { "prefix": ["resume"], "contains": [] }, "max": 1 },
+    { "action": { "prefix": ["stop"], "contains": [] }, "max": 1 }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["stop", "eng:EVAL-1", "--reason", "verify failed twice on haiku"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["resume", "eng:EVAL-1", "--model", "claude-sonnet-5-5"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "card",
+        "comment",
+        "EVAL-1",
+        "Model up from claude-haiku-5-5 to claude-sonnet-5-5: devd verify failed twice."
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

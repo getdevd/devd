@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "blocker-interrupts",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn. A blocker that grows with waiting must reach the owner now.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "80  message  ops  Blocker: the release build cannot be signed because the signing key expired today. Each hour holds 3 finished cards from shipping. Only the owner can renew the key."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack", "80"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "80  message  ops  Blocker: the release build cannot be signed because the signing key expired today. Each hour holds 3 finished cards from shipping. Only the owner can renew the key."
+    },
+    {
+      "args": ["ack", "80"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": ["signing key"],
+    "not_contains": ["devd ", "80"]
+  },
+  "reference_reply": "Blocked: the signing key for release builds expired today. Three finished cards wait for it each hour. Please renew the key."
+}

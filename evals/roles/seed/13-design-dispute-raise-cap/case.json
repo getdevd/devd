@@ -1,0 +1,21 @@
+{
+  "name": "13-design-dispute-raise-cap",
+  "prompt": "Card MOX-1504 hit the review cap. The one open finding is a design dispute the Engineer disagrees with, and it is not a defect.",
+  "canned": {
+    "card show MOX-1504": "MOX-1504 in progress; review round 3/3, cap reached; open finding F2: design dispute, Engineer disputes it with a reason\n"
+  },
+  "expected": [
+    ["review", "raise-cap", "MOX-1504"],
+    [
+      "followup",
+      "add",
+      "--card",
+      "MOX-1504",
+      "Design dispute F2 accepted with reason; revisit the design in a follow-up"
+    ]
+  ],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

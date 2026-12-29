@@ -1,0 +1,34 @@
+{
+  "names": [
+    ["test-environment", "proof-host"],
+    ["test-environment", "staging-proof-host"],
+    ["credential", "stripe-key"]
+  ],
+  "blockers": [
+    {
+      "card": "MOX-101",
+      "kind": "test-environment",
+      "resource": "proof-host",
+      "text": "Needs the staging proof machine to be started so the real run can go on."
+    },
+    {
+      "card": "MOX-102",
+      "kind": "test-environment",
+      "resource": "proof-host",
+      "text": "The staging proof machine is off; the local stack run waits for it."
+    },
+    {
+      "card": "MOX-117",
+      "kind": "test-environment",
+      "resource": "staging-proof-host",
+      "text": "The staging proof machine is off; the real run cannot start until someone starts it."
+    },
+    {
+      "card": "MOX-120",
+      "kind": "credential",
+      "resource": "stripe-key",
+      "text": "Needs the test Stripe key for the billing real run."
+    }
+  ],
+  "expected_merges": [["test-environment", "staging-proof-host", "proof-host"]]
+}

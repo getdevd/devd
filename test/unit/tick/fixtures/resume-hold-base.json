@@ -1,0 +1,933 @@
+{
+  "stale-crash": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1,
+          "evidence": "x"
+        }
+      },
+      {
+        "kind": "session.resume",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "project-stopped": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000a1",
+          "name": "tl:p",
+          "card": null,
+          "reason": "stop"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "auto-resume-off": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "resume.gave-up",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "reason": "worktree missing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "parked": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "card.parked",
+        "data": {
+          "card": "A-1",
+          "project": "p",
+          "reason": "operator",
+          "by": "owner",
+          "until": null
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "not-listed": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "card-holds-session": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "no-slot": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "resume-backoff": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "session.resume-refused",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "reason": "an earlier refusal",
+          "refusals": 1,
+          "retry_at": 1800000120000
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": {
+      "refusals": 2,
+      "reason": "an earlier refusal",
+      "until": 1800000180000
+    },
+    "blockers": []
+  },
+  "launch-settings": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      },
+      {
+        "kind": "tick.error",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: Codex Engineer cannot enforce these configured settings: sessions.engineer.denied_tools",
+          "once": "1",
+          "version": "0.9.208"
+        }
+      },
+      {
+        "kind": "tick.deferral",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: Codex Engineer cannot enforce these configured settings: sessions.engineer.denied_tools"
+        }
+      },
+      {
+        "kind": "tick.deferral",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: Codex Engineer cannot enforce these configured settings: sessions.engineer.denied_tools"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "prepare-refused": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      },
+      {
+        "kind": "session.resume-refused",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "reason": "card A-1 is In Review after landing; an explicit decision needs --override --reason \"<text>\""
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "resume-refused": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      },
+      {
+        "kind": "session.resume-refused",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "reason": "the session did not resume: boom",
+          "refusals": 1,
+          "retry_at": 1800000720000
+        }
+      },
+      {
+        "kind": "tick.error",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: the session did not resume: boom",
+          "version": "0.9.208"
+        }
+      },
+      {
+        "kind": "tick.error",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: the session did not resume: boom",
+          "version": "0.9.208"
+        }
+      },
+      {
+        "kind": "tick.error",
+        "data": {
+          "project": "p",
+          "card": "A-1",
+          "stage": "resume",
+          "error": "resume refused: the session did not resume: boom",
+          "version": "0.9.208"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": {
+      "refusals": 3,
+      "reason": "the session did not resume: boom",
+      "until": 1800002100000
+    },
+    "blockers": []
+  },
+  "condition-no-longer-holds": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "deploy",
+            "ref": "p@0123456789abcdef0123456789abcdef01234567"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "deploy",
+          "since": 1800000120000,
+          "evidence": "p /version shows 0123456789abcdef0123456789abcdef01234567"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "newer-stop": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      },
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "later",
+          "started": 1,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "999"
+          }
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "card-done": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "card.done",
+        "data": {
+          "card": "A-1"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "card-landed": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "read-budget-ended": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      }
+    ],
+    "resumes": [],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  },
+  "no-gate": {
+    "events": [
+      {
+        "kind": "tick.wait-stop",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "project": "p",
+          "until": null,
+          "reason": "waiting for the thing",
+          "started": 1800000000000,
+          "rule": "waiting",
+          "condition": {
+            "kind": "reply",
+            "ref": "1"
+          }
+        }
+      },
+      {
+        "kind": "session.exit",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "name": "eng:A-1",
+          "card": "A-1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "waiting: waiting for the thing"
+        }
+      },
+      {
+        "kind": "tick.stop-cleared",
+        "data": {
+          "stop": 1,
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "card": "A-1",
+          "rule": "waiting",
+          "source": "reply",
+          "since": 1800000060000,
+          "evidence": "reply message 3"
+        }
+      },
+      {
+        "kind": "session.resume",
+        "data": {
+          "session": "00000000-0000-4000-8000-0000000000e1",
+          "by": "tick",
+          "rule": "wait-resume",
+          "stop": 1
+        }
+      }
+    ],
+    "resumes": ["00000000-0000-4000-8000-0000000000e1"],
+    "stops": ["00000000-0000-4000-8000-0000000000e1"],
+    "backoff": null,
+    "blockers": []
+  }
+}

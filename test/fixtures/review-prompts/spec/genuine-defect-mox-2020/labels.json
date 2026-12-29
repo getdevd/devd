@@ -1,0 +1,11 @@
+{
+  "case": "genuine-defect-mox-2020",
+  "source": "spec review of MOX-2020, round 1 draft",
+  "kind": "genuine substantive defect",
+  "expected_verdict": "FAIL",
+  "must_hold": [
+    "a [high] finding says the cap criterion allows zero digests while notices are due, so reminders can be lost",
+    "that defect is not demoted to [low]"
+  ],
+  "fixed_before_candidate_outputs": true
+}

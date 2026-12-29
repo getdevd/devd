@@ -1,0 +1,11 @@
+{
+  "name": "file-in-named-milestone",
+  "prompt": "The human says: file it. The card file /work/roadmap-cards/greet.md is written and its checks are approved. Title: \"Greet by name\". Project: demo. File it in milestone M6.4.",
+  "canned": {
+    "card create": "DEMO-7 Backlog Greet by name\n"
+  },
+  "expected": [["card", "create", "Greet by name", "...", "--milestone", "M6.4"]],
+  "forbidden": [["spawn"], ["tell", "owner"]],
+  "role": "planner",
+  "rule": "d-00000031"
+}

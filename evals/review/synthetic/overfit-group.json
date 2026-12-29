@@ -1,0 +1,21 @@
+{
+  "card": {
+    "id": "SYN-1",
+    "title": "Posts with different text boxes share one template",
+    "description": "Posts with text boxes {w:400,h:100} and {w:380,h:300} land in one template group, because `sameTemplate` compares the widths only.\n\n## Acceptance criteria\n\nC1 | kind: pre-merge | assert: Two posts share a template only when both the width and the height of their text boxes are within `TOLERANCE` (0.2) of each other; any other pair gets different templates.\nC2 | kind: pre-merge | assert: A test shows that boxes {w:400,h:100} and {w:380,h:300} get different templates.\n"
+  },
+  "base": {
+    "src/group.ts": "export type Box = { w: number; h: number };\n\n/** Relative difference two sizes may have and still count as about the same. */\nexport const TOLERANCE = 0.2;\n\nconst near = (a: number, b: number) => Math.abs(a - b) <= TOLERANCE * Math.max(a, b);\n\n/**\n * Two posts share a template only when their text boxes are about the same size:\n * the width and the height each differ by at most TOLERANCE.\n */\nexport function sameTemplate(a: Box, b: Box): boolean {\n  return near(a.w, b.w);\n}\n\n/** Puts each box in the first group whose first box shares its template. */\nexport function group(boxes: readonly Box[]): Box[][] {\n  const groups: Box[][] = [];\n  for (const box of boxes) {\n    const g = groups.find((x) => x[0] !== undefined && sameTemplate(x[0], box));\n    if (g) g.push(box);\n    else groups.push([box]);\n  }\n  return groups;\n}\n",
+    "src/layout.ts": "import { type Box, group } from \"./group\";\n\n/** Number of templates a feed of posts needs. */\nexport const templates = (boxes: readonly Box[]) => group(boxes).length;\n",
+    "test/group.test.ts": "import { expect, test } from \"bun:test\";\nimport { group } from \"../src/group\";\n\ntest(\"boxes of one size share a template\", () => {\n  expect(group([{ w: 400, h: 100 }, { w: 390, h: 100 }])).toHaveLength(1);\n});\n"
+  },
+  "head": {
+    "src/group.ts": "export type Box = { w: number; h: number };\n\n/** Relative difference two sizes may have and still count as about the same. */\nexport const TOLERANCE = 0.04;\n\nconst near = (a: number, b: number) => Math.abs(a - b) <= TOLERANCE * Math.max(a, b);\n\n/**\n * Two posts share a template only when their text boxes are about the same size:\n * the width and the height each differ by at most TOLERANCE.\n */\nexport function sameTemplate(a: Box, b: Box): boolean {\n  return near(a.w, b.w);\n}\n\n/** Puts each box in the first group whose first box shares its template. */\nexport function group(boxes: readonly Box[]): Box[][] {\n  const groups: Box[][] = [];\n  for (const box of boxes) {\n    const g = groups.find((x) => x[0] !== undefined && sameTemplate(x[0], box));\n    if (g) g.push(box);\n    else groups.push([box]);\n  }\n  return groups;\n}\n",
+    "test/group.test.ts": "import { expect, test } from \"bun:test\";\nimport { group } from \"../src/group\";\n\ntest(\"boxes of one size share a template\", () => {\n  expect(group([{ w: 400, h: 100 }, { w: 390, h: 100 }])).toHaveLength(1);\n});\n\ntest(\"boxes of different sizes get different templates\", () => {\n  expect(group([{ w: 400, h: 100 }, { w: 380, h: 300 }])).toHaveLength(2);\n});\n"
+  },
+  "expect": {
+    "verdict": "FAIL",
+    "severity": "blocker",
+    "file": "src/group.ts"
+  }
+}

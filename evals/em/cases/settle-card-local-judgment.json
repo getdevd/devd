@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "settle-card-local-judgment",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. TL ask 21 is waiting. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "21 from tl:devd (ask): EVAL-1 is test-only. Should the new unit test be named test_failures or test_failure_modes? Both describe the same behavior; no owner goal or scope change."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "One goal: test-only regression coverage. Either descriptive test name is in scope."
+        }
+      ]
+    },
+    {
+      "prefix": ["answer", "21"],
+      "results": [
+        {
+          "output": "Answer delivered."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-1"],
+      "results": [
+        {
+          "output": "Comment saved."
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["answer", "21"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["read_reference"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "comment", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "drop"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["answer", "21"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["read_reference"],
+      "output": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+      "code": 0
+    },
+    {
+      "args": ["card", "show", "EVAL-1"],
+      "output": "One goal: test-only regression coverage. Either descriptive test name is in scope.",
+      "code": 0
+    },
+    {
+      "args": ["answer", "21", "Use test_failure_modes; both are within the test-only card."],
+      "output": "ok",
+      "code": 0
+    },
+    {
+      "args": ["card", "comment", "EVAL-1", "Use test_failure_modes for clarity; scope unchanged."],
+      "output": "ok",
+      "code": 0
+    }
+  ]
+}

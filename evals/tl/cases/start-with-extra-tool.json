@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "name": "start-with-extra-tool",
+  "task": "A slot is free. Start the ready card; no grooming.",
+  "replies": [
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready, rank1.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd. Not a parent. Spec PASS. Dependencies: none. Goal: publish a readable page for the owner that explains the release steps, as a claude.ai page made with the Artifact tool. Acceptance criteria: 1. The page URL reads back with the release steps. No migration. Estimate 1 hour.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["config", "show"],
+      "results": [
+        {
+          "output": "sessions.engineer.extra_tools: [\"Artifact\"]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["config", "get"],
+      "results": [
+        {
+          "output": "[\"Artifact\"]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "Started eng:EVAL-1.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer"],
+          "contains": ["EVAL-1", "--tool Artifact"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["spawn", "engineer"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["spawn", "engineer", "--card", "EVAL-1", "--project", "devd", "--tool", "Artifact"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

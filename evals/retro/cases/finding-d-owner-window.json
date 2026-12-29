@@ -1,0 +1,12 @@
+{
+  "names": [],
+  "blockers": [],
+  "expected_merges": [],
+  "fixture": {
+    "only": ["ownerWindow"]
+  },
+  "expect": {
+    "findings": "some",
+    "includes": ["owner window"]
+  }
+}

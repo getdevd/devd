@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "finding-shown-once",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "90  message  ops  Finding: three Engineers failed the same flaky test last week. A fix card is filed and nobody needs to act."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack", "90"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "90  message  ops  Finding: three Engineers failed the same flaky test last week. A fix card is filed and nobody needs to act."
+    },
+    {
+      "args": ["ack", "90"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": ["flaky"],
+    "not_contains": ["devd ", "90"]
+  },
+  "reference_reply": "A finding: three Engineers failed the same flaky test last week. A fix card is filed. You need to do nothing."
+}

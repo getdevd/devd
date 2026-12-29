@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.095" timestamp="2026-11-18T08:16:11.988791+00:00" hostname="host"><testcase classname="test_jr" name="test_r" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">def test_r():
+&gt;       with pytest.raises(ValueError, match="x"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+test_jr.py:3: Failed</failure></testcase><testcase classname="test_jr" name="test_f" time="0.001"><failure message="Failed: boom">def test_f():
+&gt;       pytest.fail("boom")
+E       Failed: boom
+
+test_jr.py:6: Failed</failure></testcase><testcase classname="test_jr" name="test_a" time="0.001"><failure message="assert 1 == 2">def test_a():
+&gt;       assert 1 == 2
+E       assert 1 == 2
+
+test_jr.py:8: AssertionError</failure></testcase><testcase classname="test_jr" name="test_m" time="0.001"><failure message="AssertionError: Regex pattern did not match.&#10;  Expected regex: 'x'&#10;  Actual message: 'y'">def test_m():
+        with pytest.raises(ValueError, match="x"):
+&gt;           raise ValueError("y")
+E           ValueError: y
+
+test_jr.py:11: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_m():
+&gt;       with pytest.raises(ValueError, match="x"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'x'
+E         Actual message: 'y'
+
+test_jr.py:10: AssertionError</failure></testcase><testcase classname="test_jr" name="test_e" time="0.001"><failure message="KeyError: 1">def test_e():
+&gt;       {}[1]
+E       KeyError: 1
+
+test_jr.py:13: KeyError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "issues": {
+      "nodes": [
+        {
+          "identifier": "A-4",
+          "title": "t",
+          "url": "https://linear.app/x/issue/A-4",
+          "sortOrder": -2,
+          "priority": 0,
+          "state": {
+            "id": "00000000-0000-0000-0000-000000000000",
+            "name": "Backlog"
+          },
+          "inverseRelations": {
+            "nodes": [
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "A-30",
+                  "state": {
+                    "type": "canceled"
+                  }
+                }
+              }
+            ],
+            "pageInfo": {
+              "hasNextPage": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

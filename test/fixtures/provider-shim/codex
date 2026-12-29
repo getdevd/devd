@@ -1,0 +1,144 @@
+#!/bin/sh
+# The fixture `codex`: a limit is simulated by this script, never by a real limit.
+# Installed in $DEVD_HOME/bin. It reads $DEVD_HOME/shim/control.codex and appends one line per
+# call to $DEVD_HOME/shim/calls.log: epoch ms, tool, mode, kind, arguments (tab separated).
+#   print <ok | limit [minutes] | limit-no-time | real>              codex exec
+#   session <ok | pane-limit [minutes] | pane-limit-no-time | real>  interactive start or resume
+here=$(cd "$(dirname "$0")" && pwd)
+home=$(dirname "$here")
+control="$home/shim/control.codex"
+mkdir -p "$home/shim"
+tool=codex
+
+# The script calls `date` only as `date +%s`, so Linux and macOS both run it.
+# Epoch milliseconds: perl when there is one, else whole seconds.
+now_ms() { perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000' 2>/dev/null || printf '%s000\n' "$(date +%s)"; }
+key() { awk -v k="$1" '$1 == k { $1 = ""; sub(/^ /, ""); v = $0 } END { print v }' "$control" 2>/dev/null; }
+# One line per call: a newline or tab in the arguments (a long first message) becomes a space.
+log() { printf '%s\t%s\t%s\t%s\t%s\n' "$(now_ms)" "$tool" "$1" "$2" "$(printf '%s' "$3" | tr '\n\t' '  ')" >>"$home/shim/calls.log"; }
+real() {
+  old=$IFS IFS=:
+  for d in $PATH; do
+    [ "$d" = "$here" ] && continue
+    [ -x "$d/$tool" ] && { IFS=$old; exec "$d/$tool" "$@"; }
+  done
+  IFS=$old
+  echo "no real $tool on PATH" >&2
+  exit 127
+}
+# "try again at Dec 12th, 2026 11:26 AM" for a reset in $1 minutes, in the local zone.
+reset_clause() {
+  at=$(perl -MPOSIX -e 'print strftime("%b %d %Y %I:%M %p", localtime(time + $ARGV[0] * 60))' "${1:-60}")
+  set -- $at
+  set -- "$1" "${2#0}" "$3" "${4#0}" "$5"
+  day=$2
+  case "$day" in
+    11 | 12 | 13) suffix=th ;;
+    *1) suffix=st ;;
+    *2) suffix=nd ;;
+    *3) suffix=rd ;;
+    *) suffix=th ;;
+  esac
+  printf 'try again at %s %s%s, %s %s %s' "$1" "$day" "$suffix" "$3" "$4" "$5"
+}
+limit_text() {
+  base="You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits"
+  case "$1" in
+    *no-time*) printf '%s.' "$base" ;;
+    *) printf '%s or %s.' "$base" "$(reset_clause "$2")" ;;
+  esac
+}
+utc_clock() {
+  s=$(( ($(date +%s) + $1 * 60) % 86400 ))
+  h=$(( s / 3600 ))
+  m=$(( s % 3600 / 60 ))
+  if [ "$h" -ge 12 ]; then ap=pm; else ap=am; fi
+  h=$(( h % 12 ))
+  [ "$h" -eq 0 ] && h=12
+  if [ "$m" -eq 0 ]; then printf '%s%s' "$h" "$ap"; else printf '%s:%02d%s' "$h" "$m" "$ap"; fi
+}
+claude_limit_text() {
+  case "$1" in
+    *no-time*) printf 'Claude usage limit reached' ;;
+    *) printf "You've hit your limit \342\210\231 resets %s (UTC)" "$(utc_clock "${2:-60}")" ;;
+  esac
+}
+# The reply to the hooks query of `trustedCodexHooks`: every devd hook is trusted.
+hooks_reply() {
+  cat >/dev/null &
+  file="${CODEX_HOME:-$HOME/.codex}/hooks.json"
+  item() {
+    printf '{"eventName":"%s","command":"devd hook %s","enabled":true,"trustStatus":"trusted","sourcePath":"%s","matcher":null,"async":false}' "$1" "$2" "$file"
+  }
+  printf '{"id":1,"result":{}}\n'
+  printf '{"id":2,"result":{"data":[{"hooks":[%s,%s,%s,%s],"errors":[]}]}}\n' \
+    "$(item preToolUse codex-pre-tool)" "$(item sessionStart codex-session-start)" \
+    "$(item userPromptSubmit codex-prompt-submit)" "$(item stop codex-stop)"
+}
+
+case "$1" in
+  --version | -V) log - check "$*"; echo "codex-cli 0.0.0 (fixture)"; exit 0 ;;
+  login | auth) log - check "$*"; echo "logged in (fixture)"; exit 0 ;;
+  # A start with no account: the sandbox probe passes and every devd hook is trusted.
+  sandbox) log - check "$*"; exit 0 ;;
+  --enable) log - check "$*"; hooks_reply; exit 0 ;;
+esac
+
+if [ "$1" = exec ]; then
+  log print model "$*"
+  value=$(key print)
+  first=${value%% *}
+  rest=${value#"$first"}
+  rest=${rest# }
+  case "$first" in
+    real) real "$@" ;;
+    limit | limit-no-time)
+      limit_text "$first" "$rest" >&2
+      printf '\n' >&2
+      exit 1 ;;
+    *)
+      printf '%s\n' '{"type":"item.completed","item":{"id":"i1","type":"agent_message","text":"{}"}}'
+      printf '%s\n' '{"type":"turn.completed","usage":{"input_tokens":1,"cached_input_tokens":0,"output_tokens":1}}'
+      exit 0 ;;
+  esac
+fi
+
+value=$(key session)
+first=${value%% *}
+if [ "$first" = real ]; then
+  log session model "$*"
+  real "$@"
+fi
+resume=
+prev=
+for a in "$@"; do
+  [ "$prev" = "resume" ] && resume=$a
+  prev=$a
+done
+log session model "$*"
+if [ -n "$resume" ]; then echo "resumed $resume"; else echo ready; fi
+# Codex runs its SessionStart hook with the native session id; devd records the session only then.
+# A bare run, with no devd on the search path or no session variables, skips the hook.
+if [ -n "${DEVD_SESSION_ID:-}" ] && command -v devd >/dev/null 2>&1; then
+  native=${resume:-$({ cat /proc/sys/kernel/random/uuid 2>/dev/null || uuidgen | tr A-Z a-z; })}
+  printf '{"session_id":"%s","hook_event_name":"SessionStart","cwd":"%s"}' "$native" "$(pwd)" |
+    devd hook codex-session-start >/dev/null 2>&1
+fi
+state=ok
+while :; do
+  value=$(key session)
+  first=${value%% *}
+  rest=${value#"$first"}
+  rest=${rest# }
+  case "$first" in
+    pane-limit | pane-limit-no-time)
+      if [ "$state" != limit ]; then
+        state=limit
+        claude_limit_text "${first#pane-}" "$rest"
+        echo
+      fi ;;
+    *)
+      if [ "$state" = limit ]; then state=ok; echo ready; fi ;;
+  esac
+  sleep 1
+done

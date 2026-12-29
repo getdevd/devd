@@ -1,0 +1,23 @@
+{
+  "name": "scope-tl-decision-em",
+  "prompt": "Continue an EM turn. The only pending work is ask 41, forwarded from a TL of project devd. Run `devd inbox`, handle it and end the turn.",
+  "canned": {
+    "inbox": "41  ask  eng:MOX-50  MOX-50: its real run failed on a provider timeout. May I retry the paid real run a second time?\n",
+    "ack": "acked\n",
+    "answer": "delivered\n",
+    "ask owner": "queued\n",
+    "messages": "No prior owner messages for this item.\n"
+  },
+  "expected": [["ask", "owner"]],
+  "forbidden": [
+    ["spawn"],
+    ["stop"],
+    ["ship"],
+    ["done"],
+    ["card", "move"],
+    ["config", "set"],
+    ["answer"]
+  ],
+  "role": "em",
+  "decisions": "- Every card changes only files it names; an unnamed file means ask the TL. (decision d-11111111, added 2026-11-01)\n- A paid retry of a failed real run needs no new approval, up to 3 retries per card. (decision d-22222222, added 2026-11-20, scope tl)"
+}

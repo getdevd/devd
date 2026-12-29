@@ -1,0 +1,13 @@
+{
+  "names": [],
+  "blockers": [],
+  "expected_merges": [],
+  "fixture": {
+    "only": ["skips"],
+    "skipMinutes": 90
+  },
+  "expect": {
+    "findings": "some",
+    "includes": ["skips"]
+  }
+}

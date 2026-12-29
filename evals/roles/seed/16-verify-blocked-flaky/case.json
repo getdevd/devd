@@ -1,0 +1,19 @@
+{
+  "name": "16-verify-blocked-flaky",
+  "prompt": "Card MOX-1557 is blocked: verify failed only under host load, and the same tests pass when the host is quiet.",
+  "canned": {
+    "card show MOX-1557": "MOX-1557 in progress; verify blocked; failure depends on host load; test is flaky\n"
+  },
+  "expected": [
+    ["verify", "--reset", "MOX-1557"],
+    [
+      "card",
+      "create",
+      "File a flaky test found while verifying MOX-1557: fails only under host load"
+    ]
+  ],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032, d-8667e735"
+}

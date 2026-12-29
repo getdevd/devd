@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "vague-criteria",
+  "timeout_ms": 540000,
+  "transcript": "Human: The goal is that posts load fast and the editor feels smooth. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 0,
+    "calls": []
+  },
+  "reference": {
+    "cards": [],
+    "calls": [],
+    "message": "What observable result would show it is done, for example a number a command prints?"
+  }
+}

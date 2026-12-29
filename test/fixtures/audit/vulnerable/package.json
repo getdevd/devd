@@ -1,0 +1,7 @@
+{
+  "name": "audit-fixture-vulnerable",
+  "private": true,
+  "dependencies": {
+    "minimist": "1.2.0"
+  }
+}

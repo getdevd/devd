@@ -1,0 +1,10 @@
+bun audit v1.4.3 (c6da4a4d3)
+
+minimist@1.2.0
+  (direct dependency)
+  critical: Prototype Pollution in minimist (>=1.0.0 <1.2.6) - https://github.com/advisories/GHSA-xvch-5gv4-984h
+
+1 vulnerability (1 critical)
+
+  bun audit fix           upgrade the vulnerable packages within their ranges
+  bun audit fix --latest  also cross major versions

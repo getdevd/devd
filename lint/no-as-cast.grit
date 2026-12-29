@@ -1,0 +1,3 @@
+`$value as $type` as $cast where {
+  register_diagnostic(span=$cast, message="Type assertions with `as` are only allowed in parser files (*.parser.ts): parse the value with Zod instead.")
+}

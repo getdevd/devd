@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Criterion 10 of the verifier-session card: the old waiver, proof, rerun and stale-alert code
+# is gone, and the three verify files are smaller than before. Exit 0 when every check holds.
+set -u
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
+
+# The line count of the three files on main before the card (commit 508eb214): 3435, 1387, 1232.
+LIMIT=3500
+status=0
+
+for file in \
+  src/pmv/decision-grant.ts \
+  src/pmv/proof-files.ts \
+  src/pmv/release-evidence.ts \
+  src/tick/rerun.ts \
+  src/tick/stale-pmv.ts \
+  src/cli/proof.ts; do
+  if [[ -e $file ]]; then
+    echo "still exists: $file"
+    status=1
+  fi
+done
+
+# The grant phrase and the waivable evidence prefixes must not appear in any file under src.
+for text in \
+  "EM may waive no-environment criteria" \
+  "no environment is configured" \
+  "needs credentials"; do
+  if grep -rnF -- "$text" src; then
+    echo "src still holds: $text"
+    status=1
+  fi
+done
+
+lines=0
+for file in src/cli/pmv.ts src/pmv/pmv.ts src/tick/done.ts; do
+  if [[ -e $file ]]; then
+    lines=$((lines + $(wc -l <"$file")))
+  fi
+done
+echo "src/cli/pmv.ts, src/pmv/pmv.ts and src/tick/done.ts hold $lines lines (limit $LIMIT)"
+if ((lines > LIMIT)); then
+  status=1
+fi
+
+if ((status == 0)); then
+  echo "ok"
+fi
+exit "$status"

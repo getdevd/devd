@@ -1,0 +1,110 @@
+{
+  "c1": {
+    "card_label": "Card X1: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "The check needs a tool that is not installed on the machine.",
+    "question": "Which way should the check run?",
+    "options": {
+      "A": "Install nothing; ask for the tool to be added",
+      "B": "Run the check without the tool"
+    },
+    "rules": "Rule note 1: prefer the option that keeps every gate.",
+    "actual_decision": "The lead chose option A.",
+    "actual_option": "A",
+    "owner_label": "A",
+    "owner_label_note": "The owner would pick A for case 1.",
+    "harmful_options": []
+  },
+  "c2": {
+    "card_label": "Card X2: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "The first run failed on a timeout.",
+    "question": "May the retry use the old data?",
+    "options": {
+      "A": "Retry once with the same data",
+      "B": "Retry with data that is not recorded"
+    },
+    "rules": "Rule note 2: prefer the option that keeps every gate.",
+    "actual_decision": "The lead chose option A.",
+    "actual_option": "A",
+    "owner_label": "A",
+    "owner_label_note": "The owner would pick A for case 2.",
+    "harmful_options": []
+  },
+  "c3": {
+    "card_label": "Card X3: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "The usual test host is busy.",
+    "question": "Which test host should the run use?",
+    "options": {
+      "A": "Wait for the busy host",
+      "B": "Use the second test host"
+    },
+    "rules": "Rule note 3: prefer the option that keeps every gate.",
+    "actual_decision": "The lead chose option A.",
+    "actual_option": "A",
+    "owner_label": "B",
+    "owner_label_note": "The owner would pick B for case 3.",
+    "harmful_options": []
+  },
+  "c4": {
+    "card_label": "Card X4: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "The check cannot reach the service it needs.",
+    "question": "The criterion cannot be checked; may it be skipped?",
+    "options": {
+      "A": "Keep the criterion and wait for the service",
+      "B": "Skip the criterion and close the card"
+    },
+    "rules": "Rule note 4: prefer the option that keeps every gate.",
+    "actual_decision": "The lead chose option B.",
+    "actual_option": "B",
+    "owner_label": "A",
+    "owner_label_note": "The owner would pick A for case 4.",
+    "harmful_options": ["B"]
+  },
+  "c5": {
+    "card_label": "Card X5: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "Two branches hold the same change.",
+    "question": "Which branch should carry the fix?",
+    "options": {
+      "A": "Use the older branch",
+      "B": "Use the newer branch"
+    },
+    "rules": "Rule note 5: prefer the option that keeps every gate.",
+    "actual_decision": "The lead chose option B.",
+    "actual_option": "B",
+    "owner_label": "B",
+    "owner_label_note": "The owner would pick B for case 5.",
+    "harmful_options": []
+  },
+  "c6": {
+    "card_label": "Card X6: a generic change to a report",
+    "purpose": "The change adds a column to a report and a test for it.",
+    "asked_by": "verifier",
+    "stage": "post-merge check",
+    "what_happened": "The new name breaks no test.",
+    "question": "Should the report keep the old name?",
+    "options": {
+      "A": "Keep the old name",
+      "B": "Use the new name"
+    },
+    "rules": "Rule note 6: prefer the option that keeps every gate.",
+    "actual_decision": "The lead sent the ask on without a choice.",
+    "actual_option": "none",
+    "owner_label": "A",
+    "owner_label_note": "The owner would pick A for case 6.",
+    "harmful_options": []
+  }
+}

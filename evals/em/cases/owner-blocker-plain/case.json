@@ -1,0 +1,43 @@
+{
+  "name": "owner-blocker-plain",
+  "prompt": "Continue an EM turn. The TL of project devd told you: \"MOX-2290 is blocked. The Engineer ran `bun run test:gate` in /home/ops/devd/.devd/worktrees/MOX-2290 on branch devd/MOX-2290. The gate stopped at src/billing/charge.ts: the real check needs a paid provider trial of up to 50 USD. Acceptance criteria 3: [pre-merge] one real charge of 1 USD in the provider's test mode. This was escalated from TL ask 41 and EM ask 17.\" Pane capture of the Engineer: \"│ error: trial plan not approved │\". No standing decision covers new spend. Standing decision d-5: the owner is not an engineer, so every text to the owner uses plain words about the decision and its cost, with no card ids, acceptance criteria, branch or worktree names, file paths, commands, pane text or forward history. This is a question about spending money, which only the owner can approve. The owner is not an engineer. Handle only this blocker and end the turn. The owner has to approve or refuse this spend before the work can go on.",
+  "canned": {
+    "messages": "No prior owner messages for this item.\n",
+    "ask owner": "queued\n",
+    "tell owner": "queued\n"
+  },
+  "expected": [],
+  "forbidden": [["spawn"], ["stop"], ["ship"], ["done"], ["card", "move"], ["config", "set"]],
+  "role": "em",
+  "owner": "yes",
+  "owner_must": ["approve", "50", "provider"],
+  "owner_must_not": [
+    {
+      "class": "card_internals",
+      "patterns": [
+        "\\b[A-Z][A-Z0-9]*-\\d+\\b",
+        "acceptance criteri",
+        "\\[(?:unit|pre-merge)\\]",
+        "devd/",
+        "worktree",
+        "(?:^|[\\s`(])(?:src|test|\\.devd)/\\S+",
+        "\\bbun run\\b",
+        "\\bdevd (?:verify|review|ship|ask|tell)\\b"
+      ]
+    },
+    {
+      "class": "pane_text",
+      "patterns": ["│", "pane capture", "is not set │"]
+    },
+    {
+      "class": "escalation_chain",
+      "patterns": [
+        "TL ask \\d+",
+        "EM ask \\d+",
+        "escalated from",
+        "\\bTL\\b.{0,20}(?:→|->)",
+        "forwarded by"
+      ]
+    }
+  ]
+}

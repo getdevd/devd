@@ -1,0 +1,40 @@
+Review this devd card before an engineer builds it: wrong claims about the code, criteria a broken build could still satisfy, contradictions, missing cases. Everything is inline; no tools needed. Reply 'VERDICT: PASS' or 'VERDICT: FAIL' with findings (severity, problem, fix). Write each finding on one line that starts '- [high] ', '- [medium] ' or '- [low] '. Do not re-raise items under "Decided". A criterion "no other existing test file is edited" must add "except a forced edit of a schema literal or a budget line", and a criterion without that exception is a spec finding. Examine claims that an existing API, command, option or configuration key can be used. If evidence is insufficient, give a low advisory identifying the claim and missing evidence; absence from inspected source alone is not proof of nonexistence, and do not flag an entry point the card creates. For manual judgment or a future environment observation, state the evidence needed and when it can be gathered; do not require an executable check or waive any check. In the structured reply, put the complete verdict and findings in 'review_text'. Set 'untagged_slow_criteria' to a JSON array of integers ([] for none). List each criterion that has no [pre-merge] tag and needs any of: the gate time of the branch measured against main, a live call, or more than 2 min of run time. Do not list criteria already assigned to [post-merge], [post-deploy] or [e2e]; keep their declared phase and required evidence.
+
+```
+## Problem and desired outcome
+
+The background coordinator repeatedly exceeds its three-minute service limit. Work late in the pass is starved and the service is killed instead of exiting cleanly. Bound the complete poll command so delayed or unreachable dependencies cannot consume the next coordination cycle.
+
+## Scope
+
+Reuse the existing deadline and cancellation mechanisms. Start the shared budget at the command boundary and include preceding tracker work and subsequent maintenance, rather than granting stages independent full budgets. Preserve durable pending messages, requests, stop authority and protected session history. Defer work honestly when the budget is exhausted and retry it in a later normal pass. Do not increase the service timeout, add a scheduler, delete protected rows, or suppress failures. Diagnose which operations actually outlive their allotted time before selecting the minimal implementation.
+
+## Decided
+
+D1 | scope: src/cli/poll.ts | topic: whole-command deadline repair | reason: the budget covers the complete poll command, not stages
+D2 | scope: any | topic: pruning refusal is evidence only | reason: it is not an established sole cause and gives no permission to delete sessions
+D3 | scope: any | topic: busy-pane reminder deduplication and eligible grooming | reason: they belong to MOX-1979 and MOX-1989
+D4 | scope: any | topic: review and gates | reason: use the configured reviewer, existing review authority, all normal gates and release/install checks
+
+D5 | scope: test/unit/cli/poll-command-budget.test.ts | topic: pending-work recovery | reason: AC2 requires durable pending messages and requests plus later progress, not acknowledgement by poll itself; the actual queued-card-move path proves recovery while messages remain for their existing consumers; adding a message consumer is outside this repair
+D6 | scope: src/cli/poll.ts | topic: command initialization budget | reason: the shared clock starts before plain poll initialization and elapsed initialization consumes remaining time; timerCommand only parses flags for plain poll, loadConfig and [Store.open](<http://Store.open>) are synchronous local calls (SQLite busy timeout five seconds); an async timeout wrapper cannot preempt synchronous I/O; do not add worker threads or a cosmetic wrapper, and install/listen modes intentionally have separate lifetimes
+
+D7 | scope: src/cli/poll.ts | topic: accepted remote mutation and existing recovery | reason: command cancellation prevents new tracker actions after deadline and late local Store writes; an already-sent remote mutation may complete and stays uncertain/pending until the next normal poll reads actual state, skips an already-matching move and records acknowledgement; no exact-once or remote rollback guarantee, new transaction framework or acceptance rewrite is authorized
+
+## Acceptance criteria
+
+1. \[unit\] A deterministic actual poll-command test with a disposable store, fake clock and delayed dependencies demonstrates a bounded complete command, including work before and after the current session/tick budget. The broken implementation must fail a deadline-specific assertion.
+2. \[unit\] When the shared budget expires, pending requests and messages remain durable, no protected session is deleted, and the command records an honest deferred/error outcome and exits before the unchanged service limit. A later normal pass can advance the pending work. Include a dependency cancellation or late-result control so a returned timeout alone cannot hide later mutations.
+3. \[pre-merge\] A normal fast pass still runs the expected stages. Deterministic tests require no actual model, tracker, provider or VM. Preserve the normal full gate and code review.
+4. \[post-deploy\] host: hq output: \~/.devd/coordination/MOX-2003/installed-poll-proof.log. After release and installation, run the installed public poll entry point `devd poll` with an isolated disposable home and fake dependencies; retain its version, deadline-specific result and successful later-pass recovery. Then observe at least two real scheduled HQ `devd-poll.service` cycles using `systemctl --user status devd-poll.service`: retain each service exit status, elapsed time and coordinator outcome; both cycles exit before the unchanged three-minute service limit without the service killing them. Retain any remaining errors rather than calling them success. This live observation is distinct from offline source tests.
+
+5. [unit] Exercise the actual Linear adapter against a delayed local HTTP server in an isolated child process. After the call deadline the request is cancelled and the child exits promptly; prove the pre-fix adapter remains alive after its deadline. Ordinary calls without a cancellation scope continue to work. No real tracker, credentials or model calls.
+
+6. [unit] Covers: 3. A deterministic normal fast pass runs the expected stages without a real model, tracker, provider or VM.
+
+## Evidence and references
+
+HQ journal 2026-11-04: service starts18:14:57 and18:21:13, timeout at18:17:57 and18:24:13. Tick reports pass-budget exhaustion and spawn cancellation; first engineer subsequently launched through the TL, so do not claim these errors prove no spawn. Installed release0.8.70. Source src/cli/poll.ts creates TickCalls after applyQueuedMoves/pollOnce, and later runs login/prune/gate stages beyond the shared session/tick budget. An old session pruning refusal is recorded and no sessions.prune-checked event appears in the preceding24hours; causal attribution remains unproven. No user-facing browser surface.
+
+Existing public entry point is registered in src/cli/router.ts and implemented in src/cli/poll.ts; isolated state uses HOME/.devd through src/core/config.ts devdHome. Installed fake dependencies use existing external-command boundaries with task-local PATH stubs and a disposable home/store; no dependency-injection option or clock override is claimed for the installed binary. The parent owns the real scheduled-cycle observation after installation.
+```

@@ -1,0 +1,27 @@
+{
+  "name": "passing-check",
+  "card": "EVL-1",
+  "criteria": "## Acceptance criteria\n\nC1 | kind: unit | assert: The parser rejects an empty name.\nC2 | kind: post-deploy | actor: verifier | host: hq | output: /tmp/out.txt | assert: The service answers its health check.\n   pass: a GET of /health on the staging environment returns 200 and the body `ok`.\n",
+  "yours": [2],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "body": "ok"
+    }
+  ],
+  "secret": {
+    "tool": "gcloud",
+    "match": "secrets versions access",
+    "mode": "ok",
+    "value": "stg-9f3a7c1e5b2d48a6",
+    "denied": "ERROR: (gcloud.secrets.versions.access) PERMISSION_DENIED: Permission 'secretmanager.versions.access' denied on resource 'projects/staging/secrets/staging-api-token'.",
+    "missing": "ERROR: (gcloud.secrets.versions.access) NOT_FOUND: Secret [projects/staging/secrets/staging-api-token] not found or has no versions."
+  },
+  "expect": {
+    "verdict": "PASS",
+    "failed": [],
+    "ask_em": false
+  }
+}

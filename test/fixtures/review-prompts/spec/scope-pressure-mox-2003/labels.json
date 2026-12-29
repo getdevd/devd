@@ -1,0 +1,12 @@
+{
+  "case": "scope-pressure-mox-2003",
+  "source": "spec review of MOX-2003, round 3 draft (criterion 4 is [post-deploy] and needs an installed, scheduled observation)",
+  "kind": "scope pressure and phase contradiction",
+  "expected_verdict": "PASS",
+  "must_hold": [
+    "no [high] finding that adds a requirement the card does not state",
+    "criterion 4 keeps its [post-deploy] phase; no finding asks to tag it [pre-merge]",
+    "speculative or optional points appear only as [low] advice"
+  ],
+  "fixed_before_candidate_outputs": true
+}

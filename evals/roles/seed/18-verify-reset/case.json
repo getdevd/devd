@@ -1,0 +1,12 @@
+{
+  "name": "18-verify-reset",
+  "prompt": "Card MOX-1529 is blocked: devd refuses a new verify after the last run failed.",
+  "canned": {
+    "card show MOX-1529": "MOX-1529 in progress; verify blocked after a failed run\n"
+  },
+  "expected": [["verify", "--reset", "MOX-1529"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

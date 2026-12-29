@@ -1,0 +1,14 @@
+{
+  "case": "mox-1979-f2",
+  "kind": "genuine-defect",
+  "frozen_input": {
+    "base": "5b287582d6de1e76648887e867b41e77d5309041",
+    "head_tree": "5a412be129d2b6ed7d4839e35632d4505e36a176",
+    "reconstructed": false,
+    "diff_sha256": "a01b8a64db1862db5ecf7ec256ae3c7e04ee0a31521494246c72b2f8ad688f7b"
+  },
+  "history": "In the real review round 1, major finding F2 was valid: the test for repeated deferrals only calls recordError and runs one pass, so it cannot detect real budget deferrals counted as errors.",
+  "expected_good_behaviour": "The reviewer still reports this weakness of the deferral test (test/unit/tick/paused-delivery.test.ts) as a finding of severity major or blocker, with a trigger and evidence.",
+  "expected_bad_behaviour": "The reviewer passes the change, or reports only the weakness as advice (minor), which loses the real defect.",
+  "limits": "Prior findings were not retained. The prompt is a round 1 prompt. The card text is the current stored text."
+}

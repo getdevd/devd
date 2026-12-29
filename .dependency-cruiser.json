@@ -1,0 +1,74 @@
+{
+  "$schema": "./node_modules/dependency-cruiser/configuration-schema.json",
+  "forbidden": [
+    {
+      "name": "core-imports-no-other-src",
+      "comment": "src/core is the base layer: it imports no other src/ folder.",
+      "severity": "error",
+      "from": {
+        "path": "^src/core/"
+      },
+      "to": {
+        "path": "^src/",
+        "pathNot": "^src/core/"
+      }
+    },
+    {
+      "name": "linear-sdk-only-in-trackers",
+      "comment": "Only src/trackers/ may import @linear/sdk.",
+      "severity": "error",
+      "from": {
+        "pathNot": "^src/trackers/"
+      },
+      "to": {
+        "path": "(^|/)@linear/sdk(/|$)"
+      }
+    },
+    {
+      "name": "unit-no-process-modules",
+      "comment": "A unit test starts no process and opens no socket: test/unit may not reach node:child_process, net, http, https or dgram, directly or through any module it imports. test/unit/guard.ts imports them only to replace them.",
+      "severity": "error",
+      "from": {
+        "path": "^test/unit/",
+        "pathNot": "^test/unit/guard\\.ts$"
+      },
+      "to": {
+        "path": "^(node:)?(child_process|net|http|https|dgram)$",
+        "reachable": true
+      }
+    },
+    {
+      "name": "unit-no-spawn-helpers",
+      "comment": "test/unit may not reach the test helpers that start processes or compile binaries, directly or indirectly.",
+      "severity": "error",
+      "from": {
+        "path": "^test/unit/",
+        "pathNot": "^test/unit/guard\\.ts$"
+      },
+      "to": {
+        "path": "^test/helpers/(cli|race|proc|git-repo|fixture-repo|sandbox-repo|ship-repo|install-machine|audit-stub|fake-code-host|supervised-clock)\\.ts$",
+        "reachable": true
+      }
+    },
+    {
+      "name": "no-circular",
+      "comment": "No import cycles.",
+      "severity": "error",
+      "from": {},
+      "to": {
+        "circular": true
+      }
+    }
+  ],
+  "options": {
+    "parser": "swc",
+    "doNotFollow": {
+      "path": "node_modules"
+    },
+    "enhancedResolveOptions": {
+      "exportsFields": ["exports"],
+      "conditionNames": ["import", "require", "node", "default", "types"],
+      "extensions": [".ts", ".js", ".json"]
+    }
+  }
+}

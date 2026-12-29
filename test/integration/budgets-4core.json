@@ -1,0 +1,3032 @@
+{
+  "sessions/launch-env.test.ts": {
+    "old": 20,
+    "p95_ms": 100,
+    "new": 20
+  },
+  "sessions/codex-verifier-relay.test.ts": {
+    "old": 10,
+    "p95_ms": 317,
+    "new": 10
+  },
+  "pmv/owner-text-kept.test.ts": {
+    "old": 3,
+    "p95_ms": 500,
+    "new": 3
+  },
+  "pmv/staging-evidence.test.ts": {
+    "old": 3,
+    "p95_ms": 416,
+    "new": 3
+  },
+  "cli/detached-recovery-process.test.ts": {
+    "old": 8,
+    "p95_ms": 2438,
+    "new": 8
+  },
+  "cli/metrics-timeline-binary.test.ts": {
+    "old": 55,
+    "p95_ms": 999,
+    "new": 55
+  },
+  "cli/card-symptom-refusal-real.test.ts": {
+    "old": 130,
+    "p95_ms": 2500,
+    "new": 130
+  },
+  "cli/doctor.test.ts": {
+    "old": 4,
+    "p95_ms": 3857,
+    "new": 75,
+    "override": {
+      "budget_s": 75,
+      "reason": "two tests each run two children one after the other, each with a 30 s deadline, plus 10 s of cleanup; measured p95 is unchanged"
+    }
+  },
+  "cli/hq-ahead-entry.test.ts": {
+    "old": 25,
+    "p95_ms": 1000,
+    "new": 25
+  },
+  "cli/closeout-processes.test.ts": {
+    "old": 20,
+    "p95_ms": 448,
+    "new": 20
+  },
+  "cli/owner-push-processes.test.ts": {
+    "old": 60,
+    "p95_ms": 3200,
+    "new": 60
+  },
+  "cli/followup-file-race.test.ts": {
+    "old": 10,
+    "p95_ms": 498,
+    "new": 10
+  },
+  "cli/followup-project-inheritance.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "cli/hook-gcloud.test.ts": {
+    "old": 10,
+    "p95_ms": 611,
+    "new": 10
+  },
+  "sessions/git-hooks.test.ts": {
+    "old": 30,
+    "p95_ms": 1500,
+    "new": 30
+  },
+  "cli/relay-local.test.ts": {
+    "old": 5,
+    "p95_ms": 1900,
+    "new": 5
+  },
+  "cli/hook-tl-git.test.ts": {
+    "old": 130,
+    "p95_ms": 1100,
+    "new": 130
+  },
+  "cli/router.test.ts": {
+    "old": 3,
+    "p95_ms": 1362,
+    "new": 3
+  },
+  "cli/unattended-loop.test.ts": {
+    "old": 6,
+    "p95_ms": 1902,
+    "new": 6
+  },
+  "core/followup-drop.test.ts": {
+    "old": 3,
+    "p95_ms": 552,
+    "new": 3
+  },
+  "core/review-cap-race.test.ts": {
+    "old": 6,
+    "p95_ms": 400,
+    "new": 6
+  },
+  "core/locks.test.ts": {
+    "old": 7,
+    "p95_ms": 4698,
+    "new": 10
+  },
+  "core/run.test.ts": {
+    "old": 1.5,
+    "p95_ms": 267,
+    "new": 1.5
+  },
+  "core/store.test.ts": {
+    "old": 3,
+    "p95_ms": 1074,
+    "new": 3
+  },
+  "gates/change.test.ts": {
+    "old": 1.5,
+    "p95_ms": 271,
+    "new": 1.5
+  },
+  "gates/review-deleted-files.test.ts": {
+    "old": 6,
+    "p95_ms": 2000,
+    "new": 6
+  },
+  "gates/review-deleted-files-cli.test.ts": {
+    "old": 130,
+    "p95_ms": 8000,
+    "new": 130
+  },
+  "gates/review-metrics.test.ts": {
+    "old": 50,
+    "p95_ms": 600,
+    "new": 50
+  },
+  "gates/review-process.test.ts": {
+    "old": 4,
+    "p95_ms": 2804,
+    "new": 6
+  },
+  "gates/extra-files.test.ts": {
+    "old": 3,
+    "p95_ms": 1500,
+    "new": 3
+  },
+  "gates/review-delta.test.ts": {
+    "old": 5,
+    "p95_ms": 1500,
+    "new": 5
+  },
+  "gates/review.test.ts": {
+    "old": 4.5,
+    "p95_ms": 1804,
+    "new": 4.5
+  },
+  "helpers/helpers.test.ts": {
+    "old": 3,
+    "p95_ms": 1749,
+    "new": 4
+  },
+  "helpers/await-started.test.ts": {
+    "old": 4,
+    "p95_ms": 1500,
+    "new": 4
+  },
+  "helpers/unit-guard.test.ts": {
+    "old": 3,
+    "p95_ms": 270,
+    "new": 3
+  },
+  "lint/biome-rules.test.ts": {
+    "old": 3,
+    "p95_ms": 839,
+    "new": 3
+  },
+  "scripts/lint-owner-scan.test.ts": {
+    "old": 20,
+    "p95_ms": 300,
+    "new": 20
+  },
+  "scripts/owner-scan-fail-closed.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "scripts/owner-scan-licence.test.ts": {
+    "old": 15,
+    "p95_ms": 2000,
+    "new": 15
+  },
+  "scripts/owner-scan-kinds.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "scripts/owner-scan.test.ts": {
+    "old": 35,
+    "p95_ms": 1000,
+    "new": 35
+  },
+  "lint/fixtures.test.ts": {
+    "old": 6,
+    "p95_ms": 900,
+    "new": 6
+  },
+  "lint/job-group.test.ts": {
+    "old": 25,
+    "p95_ms": 273,
+    "new": 25
+  },
+  "lint/hygiene.test.ts": {
+    "old": 3.5,
+    "p95_ms": 2200,
+    "new": 5
+  },
+  "machines/parallel-setup-clash.test.ts": {
+    "old": 30,
+    "p95_ms": 200,
+    "new": 30
+  },
+  "machines/idle-intervals-process.test.ts": {
+    "old": 15,
+    "p95_ms": 1500,
+    "new": 15
+  },
+  "machines/sync-release-repo.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "machines/sweep-live.test.ts": {
+    "old": 105,
+    "p95_ms": 400,
+    "new": 105
+  },
+  "machines/sweep-stack.test.ts": {
+    "old": 125,
+    "p95_ms": 300,
+    "new": 125
+  },
+  "messages/tick-delivery-ownership.test.ts": {
+    "old": 2,
+    "p95_ms": 247,
+    "new": 2
+  },
+  "messages/messages.test.ts": {
+    "old": 9,
+    "p95_ms": 1088,
+    "new": 9
+  },
+  "messages/hq-quoting.test.ts": {
+    "old": 4,
+    "p95_ms": 272,
+    "new": 4
+  },
+  "messages/stop-hook-limits-children.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "messages/stop-hook.test.ts": {
+    "old": 6.5,
+    "p95_ms": 3194,
+    "new": 7
+  },
+  "messages/stop-hook-batch.test.ts": {
+    "old": 5,
+    "p95_ms": 886,
+    "new": 5
+  },
+  "metrics/metrics.test.ts": {
+    "old": 3,
+    "p95_ms": 740,
+    "new": 3
+  },
+  "remote/probe-script.test.ts": {
+    "old": 4,
+    "p95_ms": 160,
+    "new": 4
+  },
+  "remote/transport-sshd.test.ts": {
+    "old": 10,
+    "p95_ms": 2100,
+    "new": 10
+  },
+  "remote/transport.test.ts": {
+    "old": 1,
+    "p95_ms": 300,
+    "new": 1
+  },
+  "sessions/named-machine-spawn.test.ts": {
+    "old": 4,
+    "p95_ms": 1610,
+    "new": 4
+  },
+  "sessions/spawn-launch-choice.test.ts": {
+    "old": 130,
+    "p95_ms": 2680,
+    "new": 130
+  },
+  "sessions/spawn-launch-choice-remote.test.ts": {
+    "old": 30,
+    "p95_ms": 1640,
+    "new": 30
+  },
+  "sessions/lost-conversation-worker.test.ts": {
+    "old": 10,
+    "p95_ms": 1000,
+    "new": 10
+  },
+  "sessions/resume-launch-choice.test.ts": {
+    "old": 60,
+    "p95_ms": 3500,
+    "new": 60
+  },
+  "sessions/respawn-allowed-model.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "remote/worker-config-backup.test.ts": {
+    "old": 10,
+    "p95_ms": 100,
+    "new": 10
+  },
+  "remote/worker-project.test.ts": {
+    "old": 60,
+    "p95_ms": 600,
+    "new": 60
+  },
+  "scripts/audit.test.ts": {
+    "old": 3,
+    "p95_ms": 271,
+    "new": 3
+  },
+  "scripts/install-cleanup-step.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "cli/machine-sync-cleanup-version.test.ts": {
+    "old": 10,
+    "p95_ms": 1000,
+    "new": 10
+  },
+  "cli/machine-sync-local.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "scripts/install-latest.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "cli/repo-add-real.test.ts": {
+    "old": 130,
+    "p95_ms": 2000,
+    "new": 130
+  },
+  "cli/repo-add-missing-install-real.test.ts": {
+    "old": 100,
+    "p95_ms": 2000,
+    "new": 100
+  },
+  "cli/repo-add-fresh-home.test.ts": {
+    "old": 60,
+    "p95_ms": 2000,
+    "new": 60
+  },
+  "scripts/install-missing-xz.test.ts": {
+    "old": 130,
+    "p95_ms": 2000,
+    "new": 130
+  },
+  "scripts/install-linux-arm64.test.ts": {
+    "old": 130,
+    "p95_ms": 2000,
+    "new": 130
+  },
+  "scripts/install-two-line-version.test.ts": {
+    "old": 130,
+    "p95_ms": 4000,
+    "new": 130
+  },
+  "scripts/install-zsh-profile.test.ts": {
+    "old": 130,
+    "p95_ms": 5000,
+    "new": 130
+  },
+  "scripts/install-prune.test.ts": {
+    "old": 130,
+    "p95_ms": 5000,
+    "new": 130
+  },
+  "scripts/install-marketplace-retry.test.ts": {
+    "old": 2,
+    "p95_ms": 700,
+    "new": 2
+  },
+  "scripts/install-plugin-tag.test.ts": {
+    "old": 25,
+    "p95_ms": 400,
+    "new": 25
+  },
+  "scripts/install-store-reason.test.ts": {
+    "old": 75,
+    "p95_ms": 400,
+    "new": 75
+  },
+  "scripts/install.test.ts": {
+    "old": 6,
+    "p95_ms": 7700,
+    "new": 16
+  },
+  "scripts/lint-budget.test.ts": {
+    "old": 5.5,
+    "p95_ms": 2433,
+    "new": 5.5
+  },
+  "scripts/release-lock-wait.test.ts": {
+    "old": 20,
+    "p95_ms": 7100,
+    "new": 20
+  },
+  "scripts/release-prerelease.test.ts": {
+    "old": 130,
+    "p95_ms": 500,
+    "new": 130
+  },
+  "scripts/release-stable.test.ts": {
+    "old": 35,
+    "p95_ms": 500,
+    "new": 35
+  },
+  "scripts/release-channel-no-verify.test.ts": {
+    "old": 130,
+    "p95_ms": 200,
+    "new": 130
+  },
+  "scripts/public-release.test.ts": {
+    "old": 130,
+    "p95_ms": 500,
+    "new": 130
+  },
+  "scripts/release.test.ts": {
+    "old": 12.5,
+    "p95_ms": 5600,
+    "new": 130,
+    "override": {
+      "budget_s": 130,
+      "reason": "the TL set the file budget to the 130 s tier cap: the file keeps 30 s step deadlines; the measured p95 stays 5.6 s"
+    }
+  },
+  "scripts/test-run-unit-args.test.ts": {
+    "old": 3,
+    "p95_ms": 1100,
+    "new": 8,
+    "override": {
+      "budget_s": 8,
+      "reason": "the file's waits are its deadlines: 1 s git init + 6 s gate run (10 x the 0.52 s p95 of the call alone) + 1 s setup; twice the file p95 is too tight beside other test files"
+    }
+  },
+  "sessions/tool-broken-real.test.ts": {
+    "old": 30,
+    "p95_ms": 10400,
+    "new": 30
+  },
+  "sessions/auth.test.ts": {
+    "old": 3,
+    "p95_ms": 155,
+    "new": 3
+  },
+  "sessions/sandbox-check-script.test.ts": {
+    "old": 12,
+    "p95_ms": 100,
+    "new": 12
+  },
+  "sessions/auto-resume-idle.test.ts": {
+    "old": 8,
+    "p95_ms": 1082,
+    "new": 8
+  },
+  "sessions/resume-rate.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "sessions/role-prompts.test.ts": {
+    "old": 10,
+    "p95_ms": 3000,
+    "new": 30,
+    "override": {
+      "budget_s": 30,
+      "reason": "the longest chain of waits in the replay test: two 5 s handshakes, one 5 s wake wait and two 3 s cleanup bounds, plus under 2 s of setup; the test limit is 28 s"
+    }
+  },
+  "sessions/auto-resume-poll.test.ts": {
+    "old": 8,
+    "p95_ms": 1193,
+    "new": 8
+  },
+  "sessions/card-text-refresh.test.ts": {
+    "old": 8,
+    "p95_ms": 1197,
+    "new": 8
+  },
+  "sessions/spawn-landed.test.ts": {
+    "old": 8,
+    "p95_ms": 1400,
+    "new": 8
+  },
+  "sessions/spawn-migration.test.ts": {
+    "old": 8,
+    "p95_ms": 3500,
+    "new": 8
+  },
+  "sessions/spawn-escalation-override.test.ts": {
+    "old": 20,
+    "p95_ms": 2000,
+    "new": 20
+  },
+  "sessions/spawn-decided.test.ts": {
+    "old": 8,
+    "p95_ms": 700,
+    "new": 8
+  },
+  "sessions/auto-resume.test.ts": {
+    "old": 8,
+    "p95_ms": 965,
+    "new": 8
+  },
+  "sessions/card-moves.test.ts": {
+    "old": 3,
+    "p95_ms": 621,
+    "new": 3
+  },
+  "cli/stop-no-exit-tell.test.ts": {
+    "old": 3,
+    "p95_ms": 1500,
+    "new": 3
+  },
+  "cli/stuck.test.ts": {
+    "old": 3,
+    "p95_ms": 1500,
+    "new": 3
+  },
+  "sessions/done-detach.test.ts": {
+    "old": 2,
+    "p95_ms": 986,
+    "new": 2
+  },
+  "sessions/done-unit-cleanup.test.ts": {
+    "old": 90,
+    "p95_ms": 500,
+    "new": 90
+  },
+  "sessions/done.test.ts": {
+    "old": 10.5,
+    "p95_ms": 3056,
+    "new": 10.5
+  },
+  "sessions/idle.test.ts": {
+    "old": 4,
+    "p95_ms": 498,
+    "new": 4
+  },
+  "sessions/landed-cleanup.test.ts": {
+    "old": 3.5,
+    "p95_ms": 1091,
+    "new": 3.5
+  },
+  "cli/card-ready-spawn.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "sessions/launch-effort-inherit.test.ts": {
+    "old": 3,
+    "p95_ms": 300,
+    "new": 3
+  },
+  "sessions/launch-effort-engineer.test.ts": {
+    "old": 3,
+    "p95_ms": 700,
+    "new": 3
+  },
+  "sessions/launch-effort-class.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "sessions/spawn-tester-phase.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "sessions/spawn-verifier.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "sessions/launch-model-engineer.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "sessions/lifecycle.test.ts": {
+    "old": 5,
+    "p95_ms": 1421,
+    "new": 5
+  },
+  "sessions/macos-detach-survives.test.ts": {
+    "old": 3,
+    "p95_ms": 500,
+    "new": 10,
+    "override": {
+      "budget_s": 10,
+      "reason": "the longest chain of waits in one test is the 5 s parent deadline plus the 3 s kill-and-reap poll, and setup adds under 1 s"
+    }
+  },
+  "sessions/macos-launcher-run.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "sessions/macos-start-log.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "sessions/owner-prompt.test.ts": {
+    "old": 8,
+    "p95_ms": 1076,
+    "new": 8
+  },
+  "sessions/preflight-git.test.ts": {
+    "old": 2,
+    "p95_ms": 272,
+    "new": 2
+  },
+  "sessions/preflight-sibling-config.test.ts": {
+    "old": 6,
+    "p95_ms": 1300,
+    "new": 6
+  },
+  "sessions/standalone-spawn.test.ts": {
+    "old": 2,
+    "p95_ms": 600,
+    "new": 2
+  },
+  "sessions/preflight.test.ts": {
+    "old": 6,
+    "p95_ms": 1299,
+    "new": 6
+  },
+  "sessions/run-manifest-spawn.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 130,
+    "override": {
+      "budget_s": 130,
+      "reason": "the longest chain of waits in one spawn is its git deadlines: 2 worktree checks at 60 s + 1 manifest call at 10 s = 130 s, the tier ceiling; none is reached, the file runs in well under a second"
+    }
+  },
+  "sessions/spawn-card-stamp.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "sessions/spawn-brief-file.test.ts": {
+    "old": 3,
+    "p95_ms": 734,
+    "new": 3
+  },
+  "sessions/spawn-brief.test.ts": {
+    "old": 3,
+    "p95_ms": 387,
+    "new": 3
+  },
+  "sessions/remote-lifecycle.test.ts": {
+    "old": 2,
+    "p95_ms": 387,
+    "new": 2
+  },
+  "sessions/stopped-stays-stopped.test.ts": {
+    "old": 8,
+    "p95_ms": 2000,
+    "new": 8
+  },
+  "sessions/auto-resume-wake.test.ts": {
+    "old": 2,
+    "p95_ms": 800,
+    "new": 2
+  },
+  "sessions/resume-wake.test.ts": {
+    "old": 2,
+    "p95_ms": 500,
+    "new": 2
+  },
+  "sessions/spawn-engineers-flag.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "sessions/machine-ensure-sync.test.ts": {
+    "old": 3,
+    "p95_ms": 500,
+    "new": 3
+  },
+  "sessions/landed-squash-sweep.test.ts": {
+    "old": 4,
+    "p95_ms": 4000,
+    "new": 8
+  },
+  "sessions/canceled-card-sweep.test.ts": {
+    "old": 4,
+    "p95_ms": 4000,
+    "new": 8
+  },
+  "sessions/done-card-branch-push.test.ts": {
+    "old": 8,
+    "p95_ms": 1000,
+    "new": 8
+  },
+  "sessions/config-sync-spawn.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "sessions/spawn-stale-worker.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "sessions/spawn-remote.test.ts": {
+    "old": 4,
+    "p95_ms": 616,
+    "new": 4
+  },
+  "sessions/spawn-reconcile.test.ts": {
+    "old": 3.5,
+    "p95_ms": 976,
+    "new": 3.5
+  },
+  "sessions/worker-start.test.ts": {
+    "old": 4,
+    "p95_ms": 853,
+    "new": 4
+  },
+  "sessions/worker-stop-left-unit.test.ts": {
+    "old": 4,
+    "p95_ms": 500,
+    "new": 4
+  },
+  "sessions/live-box-notice.test.ts": {
+    "old": 6,
+    "p95_ms": 1500,
+    "new": 6
+  },
+  "sessions/worker-verbs.test.ts": {
+    "old": 7.5,
+    "p95_ms": 2587,
+    "new": 7.5
+  },
+  "sessions/send-keys-fakes.test.ts": {
+    "old": 2,
+    "p95_ms": 155,
+    "new": 2
+  },
+  "sessions/spawn.test.ts": {
+    "old": 4,
+    "p95_ms": 1539,
+    "new": 4
+  },
+  "sessions/stalled-verify.test.ts": {
+    "old": 6,
+    "p95_ms": 732,
+    "new": 6
+  },
+  "sessions/stalled-verify-dead.test.ts": {
+    "old": 6,
+    "p95_ms": 504,
+    "new": 6
+  },
+  "sessions/pane-check-poll.test.ts": {
+    "old": 8,
+    "p95_ms": 622,
+    "new": 8
+  },
+  "sessions/poll-single-classifier.test.ts": {
+    "old": 4,
+    "p95_ms": 1145,
+    "new": 4
+  },
+  "sessions/settled-ask-wake.test.ts": {
+    "old": 5,
+    "p95_ms": 1900,
+    "new": 5
+  },
+  "sessions/stalled-wake.test.ts": {
+    "old": 6,
+    "p95_ms": 3283,
+    "new": 7
+  },
+  "sessions/stalled-wake-limits.test.ts": {
+    "old": 5,
+    "p95_ms": 2200,
+    "new": 5
+  },
+  "sessions/trust.test.ts": {
+    "old": 3,
+    "p95_ms": 537,
+    "new": 3
+  },
+  "sessions/versions.test.ts": {
+    "old": 3,
+    "p95_ms": 988,
+    "new": 3
+  },
+  "sessions/worktree-remove-machine.test.ts": {
+    "old": 3,
+    "p95_ms": 3000,
+    "new": 120,
+    "override": {
+      "budget_s": 120,
+      "reason": "the longest test makes 14 child calls with an 8 s deadline each (112 s); measured p95 is 3 s"
+    }
+  },
+  "sessions/worktrees.test.ts": {
+    "old": 6,
+    "p95_ms": 1313,
+    "new": 6
+  },
+  "ship/keyless.test.ts": {
+    "old": 3,
+    "p95_ms": 1193,
+    "new": 3
+  },
+  "ship/ship-hq-ledger.test.ts": {
+    "old": 2,
+    "p95_ms": 800,
+    "new": 2
+  },
+  "ship/ship-api.test.ts": {
+    "old": 2.5,
+    "p95_ms": 1300,
+    "new": 3
+  },
+  "ship/ship-closes-blocked-session.test.ts": {
+    "old": 15,
+    "p95_ms": 800,
+    "new": 15
+  },
+  "ship/ship-brief-stale.test.ts": {
+    "old": 120,
+    "p95_ms": 4000,
+    "new": 120
+  },
+  "ship/ship-worker-inbox.test.ts": {
+    "old": 120,
+    "p95_ms": 4000,
+    "new": 120
+  },
+  "ship/ship-stale-read.test.ts": {
+    "old": 30,
+    "p95_ms": 1500,
+    "new": 30
+  },
+  "ship/rebase-conflict.test.ts": {
+    "old": 60,
+    "p95_ms": 1000,
+    "new": 60
+  },
+  "ship/ship-tl-waiver.test.ts": {
+    "old": 40,
+    "p95_ms": 1000,
+    "new": 40
+  },
+  "ship/ship.test.ts": {
+    "old": 9,
+    "p95_ms": 3238,
+    "new": 9
+  },
+  "ship/ship-hook-deadline.test.ts": {
+    "old": 10,
+    "p95_ms": 1400,
+    "new": 10
+  },
+  "vcs/github-pr-created-at.test.ts": {
+    "old": 15,
+    "p95_ms": 600,
+    "new": 15
+  },
+  "vcs/github-ship-checks.test.ts": {
+    "old": 25,
+    "p95_ms": 1153,
+    "new": 25
+  },
+  "vcs/github.test.ts": {
+    "old": 1.5,
+    "p95_ms": 157,
+    "new": 1.5
+  },
+  "vcs/patch-id.test.ts": {
+    "old": 20,
+    "p95_ms": 389,
+    "new": 20
+  },
+  "verify/dead-row-release.test.ts": {
+    "old": 35,
+    "p95_ms": 500,
+    "new": 35
+  },
+  "verify/cause-after-any-failure.test.ts": {
+    "old": 8,
+    "p95_ms": 3500,
+    "new": 8
+  },
+  "verify/cause-needed.test.ts": {
+    "old": 3,
+    "p95_ms": 600,
+    "new": 3
+  },
+  "verify/gate-order.test.ts": {
+    "old": 5,
+    "p95_ms": 1000,
+    "new": 5
+  },
+  "verify/gate.test.ts": {
+    "old": 15,
+    "p95_ms": 1654,
+    "new": 15
+  },
+  "verify/marker.test.ts": {
+    "old": 15,
+    "p95_ms": 504,
+    "new": 15
+  },
+  "verify/marker-pid.test.ts": {
+    "old": 5,
+    "p95_ms": 156,
+    "new": 5
+  },
+  "verify/overrun.test.ts": {
+    "old": 15,
+    "p95_ms": 1078,
+    "new": 15
+  },
+  "verify/over-budget-load.test.ts": {
+    "old": 130,
+    "p95_ms": 1800,
+    "new": 130
+  },
+  "verify/verify.test.ts": {
+    "old": 15,
+    "p95_ms": 6924,
+    "new": 87,
+    "override": {
+      "budget_s": 87,
+      "reason": "15 s existing file budget plus a 30 s clone ownership test, a 32 s gate-hold test (4 commands at 8 s) and 10 s cleanup margin"
+    }
+  },
+  "scripts/budgets-4core.test.ts": {
+    "old": 2,
+    "p95_ms": 156,
+    "new": 2
+  },
+  "verify/load.test.ts": {
+    "old": 125,
+    "p95_ms": 1000,
+    "new": 125
+  },
+  "gates/review-reply.test.ts": {
+    "old": 25,
+    "p95_ms": 2500,
+    "new": 25
+  },
+  "gates/review-report.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "gates/review-waive-check.test.ts": {
+    "old": 35,
+    "p95_ms": 1500,
+    "new": 35
+  },
+  "gates/review-waive.test.ts": {
+    "old": 5,
+    "p95_ms": 1000,
+    "new": 5
+  },
+  "gates/raise-cap-revert.test.ts": {
+    "old": 90,
+    "p95_ms": 600,
+    "new": 90
+  },
+  "gates/review-hq.test.ts": {
+    "old": 8,
+    "p95_ms": 900,
+    "new": 8
+  },
+  "ship/ship-hq.test.ts": {
+    "old": 8,
+    "p95_ms": 1100,
+    "new": 8
+  },
+  "verify/overrun-hq.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "verify/verify-hq-events.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "machines/slot-lock-death.test.ts": {
+    "old": 30,
+    "p95_ms": 500,
+    "new": 30
+  },
+  "machines/slots-old.test.ts": {
+    "old": 50,
+    "p95_ms": 300,
+    "new": 50
+  },
+  "machines/slots-mutations.test.ts": {
+    "old": 100,
+    "p95_ms": 3400,
+    "new": 100
+  },
+  "machines/slots-concurrent.test.ts": {
+    "old": 30,
+    "p95_ms": 200,
+    "new": 30
+  },
+  "cli/poll-late-session.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "cli/poll-tick.test.ts": {
+    "old": 5,
+    "p95_ms": 2400,
+    "new": 5
+  },
+  "cli/poll-tick-pointers.test.ts": {
+    "old": 5,
+    "p95_ms": 2200,
+    "new": 5
+  },
+  "cli/poll-timing-log.test.ts": {
+    "old": 1,
+    "p95_ms": 600,
+    "new": 45,
+    "override": {
+      "budget_s": 45,
+      "reason": "Two poll children with a 20 s deadline each, plus 5 s of setup; the deadlines are never reached in a run (measured 0.5 s)."
+    }
+  },
+  "cli/poll-telemetry-prune.test.ts": {
+    "old": 1,
+    "p95_ms": 3500,
+    "new": 90,
+    "override": {
+      "budget_s": 90,
+      "reason": "The prune case allows 60 s (its appender child has a 50 s deadline) and the lock case 30 s; the deadlines are never reached in a run (measured 3.5 s)."
+    }
+  },
+  "cli/poll-followup-fresh-process.test.ts": {
+    "old": 32,
+    "p95_ms": 600,
+    "new": 45,
+    "override": {
+      "budget_s": 45,
+      "reason": "Busy-pane recovery adds a second 15-second worker deadline; the case allows 40 seconds for both passes and cleanup."
+    }
+  },
+  "cli/poll-followup-low-disk.test.ts": {
+    "old": 45,
+    "p95_ms": 1300,
+    "new": 45
+  },
+  "cli/pmv-waiver-stale.test.ts": {
+    "old": 4,
+    "p95_ms": 400,
+    "new": 4
+  },
+  "cli/pmv-reopen-next.test.ts": {
+    "old": 20,
+    "p95_ms": 900,
+    "new": 20
+  },
+  "cli/pmv-unwaive-reopen.test.ts": {
+    "old": 35,
+    "p95_ms": 700,
+    "new": 35
+  },
+  "cli/tick-done-landed.test.ts": {
+    "old": 4,
+    "p95_ms": 300,
+    "new": 4
+  },
+  "cli/config-recorded-real-run.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "cli/config-set-design-doc-real.test.ts": {
+    "old": 45,
+    "p95_ms": 800,
+    "new": 45
+  },
+  "cli/config-set-sync-machines-real.test.ts": {
+    "old": 45,
+    "p95_ms": 800,
+    "new": 45
+  },
+  "cli/ready-low-gaps-real-run.test.ts": {
+    "old": 5,
+    "p95_ms": 1800,
+    "new": 5
+  },
+  "cli/tick-ready-low-parked.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "cli/tick-release-sync.test.ts": {
+    "old": 6,
+    "p95_ms": 700,
+    "new": 6
+  },
+  "cli/tick-stale.test.ts": {
+    "old": 2,
+    "p95_ms": 900,
+    "new": 2
+  },
+  "cli/tick-stale-flags.test.ts": {
+    "old": 2,
+    "p95_ms": 800,
+    "new": 2
+  },
+  "cli/tick-stale-spells.test.ts": {
+    "old": 2,
+    "p95_ms": 900,
+    "new": 2
+  },
+  "cli/tick-stale-clock.test.ts": {
+    "old": 2,
+    "p95_ms": 800,
+    "new": 2
+  },
+  "cli/tick-orphans.test.ts": {
+    "old": 6,
+    "p95_ms": 700,
+    "new": 6
+  },
+  "cli/tick-orphans-nonuuid.test.ts": {
+    "old": 30,
+    "p95_ms": 3800,
+    "new": 30
+  },
+  "cli/tick-finish.test.ts": {
+    "old": 4,
+    "p95_ms": 1700,
+    "new": 4
+  },
+  "cli/tick-finish-launch.test.ts": {
+    "old": 4,
+    "p95_ms": 1600,
+    "new": 4
+  },
+  "cli/tick-finish-closeout.test.ts": {
+    "old": 4,
+    "p95_ms": 2000,
+    "new": 4
+  },
+  "cli/tick-closeout-compare.test.ts": {
+    "old": 4,
+    "p95_ms": 200,
+    "new": 4
+  },
+  "cli/tick-start-without-tl.test.ts": {
+    "old": 6,
+    "p95_ms": 2700,
+    "new": 6
+  },
+  "helpers/tick-spawn-world.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "cli/tick-spawn-start.test.ts": {
+    "old": 3,
+    "p95_ms": 1400,
+    "new": 3
+  },
+  "cli/tick-spawn-tl-strict.test.ts": {
+    "old": 3,
+    "p95_ms": 1200,
+    "new": 3
+  },
+  "cli/tick-spawn-tl-fresh.test.ts": {
+    "old": 3,
+    "p95_ms": 1200,
+    "new": 3
+  },
+  "cli/tick-spawn-admission.test.ts": {
+    "old": 3,
+    "p95_ms": 1300,
+    "new": 3
+  },
+  "cli/tick-spawn-bounded.test.ts": {
+    "old": 3,
+    "p95_ms": 1000,
+    "new": 3
+  },
+  "cli/tick.test.ts": {
+    "old": 3,
+    "p95_ms": 700,
+    "new": 3
+  },
+  "cli/tick-blocked.test.ts": {
+    "old": 3,
+    "p95_ms": 900,
+    "new": 3
+  },
+  "cli/tick-records.test.ts": {
+    "old": 3,
+    "p95_ms": 800,
+    "new": 3
+  },
+  "cli/tick-notices.test.ts": {
+    "old": 3,
+    "p95_ms": 1200,
+    "new": 3
+  },
+  "cli/tick-power.test.ts": {
+    "old": 3,
+    "p95_ms": 900,
+    "new": 3
+  },
+  "cli/scan.test.ts": {
+    "old": 2,
+    "p95_ms": 500,
+    "new": 2
+  },
+  "cli/scan-entry.test.ts": {
+    "old": 22,
+    "p95_ms": 600,
+    "new": 22
+  },
+  "cli/tell-pane-rig-exit.test.ts": {
+    "old": 55,
+    "p95_ms": 3300,
+    "new": 55
+  },
+  "cli/tell-pane-tmux.test.ts": {
+    "old": 110,
+    "p95_ms": 2400,
+    "new": 110
+  },
+  "cli/session-clear-input-tmux.test.ts": {
+    "old": 55,
+    "p95_ms": 6000,
+    "new": 55
+  },
+  "cli/tell-pane-tmux-draft.test.ts": {
+    "old": 60,
+    "p95_ms": 1500,
+    "new": 60
+  },
+  "cli/tell-pane-tmux-busy.test.ts": {
+    "old": 85,
+    "p95_ms": 1400,
+    "new": 85
+  },
+  "core/session-usage-contention.test.ts": {
+    "old": 20,
+    "p95_ms": 7500,
+    "new": 20
+  },
+  "core/store-outcome-overlap.test.ts": {
+    "old": 15,
+    "p95_ms": 1800,
+    "new": 15
+  },
+  "tick/context-limit-tmux.test.ts": {
+    "old": 95,
+    "p95_ms": 1000,
+    "new": 95
+  },
+  "tick/early-stop-held-pass.test.ts": {
+    "old": 70,
+    "p95_ms": 4000,
+    "new": 70
+  },
+  "tick/early-stop-limit-pass.test.ts": {
+    "old": 110,
+    "p95_ms": 3000,
+    "new": 110
+  },
+  "tick/early-stop-pass.test.ts": {
+    "old": 100,
+    "p95_ms": 3000,
+    "new": 100
+  },
+  "tick/no-progress-idle-pass.test.ts": {
+    "old": 80,
+    "p95_ms": 1000,
+    "new": 80
+  },
+  "tick/no-progress-working-pass.test.ts": {
+    "old": 130,
+    "p95_ms": 1000,
+    "new": 130
+  },
+  "tick/start-across-install.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
+  "tick/verifier-wait-slot.test.ts": {
+    "old": 2,
+    "p95_ms": 600,
+    "new": 2
+  },
+  "tick/tl-wake.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "tick/waiting-wake.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "tick/resume-refused-cap-real.test.ts": {
+    "old": 3,
+    "p95_ms": 700,
+    "new": 3
+  },
+  "tick/resume-wake.test.ts": {
+    "old": 3,
+    "p95_ms": 340,
+    "new": 3
+  },
+  "tick/tag-fetch.test.ts": {
+    "old": 60,
+    "p95_ms": 600,
+    "new": 60
+  },
+  "tick/release-in-tag.test.ts": {
+    "old": 60,
+    "p95_ms": 300,
+    "new": 60
+  },
+  "cli/tick-matrix.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "scripts/test-run-fast-refusal.test.ts": {
+    "old": 90,
+    "p95_ms": 1500,
+    "new": 90
+  },
+  "scripts/test-run-hook.test.ts": {
+    "old": 12,
+    "p95_ms": 1900,
+    "new": 80,
+    "override": {
+      "budget_s": 80,
+      "reason": "the bounded real hung-child test takes the 20 s bound by design, and the file's other tests can each wait up to their 20 s bound with cleanup; the longest single test is 50 s, and the budget leaves room for the 20 s test beside the normal runs"
+    }
+  },
+  "scripts/test-run-cpu-share.test.ts": {
+    "old": 25,
+    "p95_ms": 500,
+    "new": 25
+  },
+  "scripts/test-run-file-jobs.test.ts": {
+    "old": 60,
+    "p95_ms": 5000,
+    "new": 60
+  },
+  "verify/file-jobs.test.ts": {
+    "old": 70,
+    "p95_ms": 1000,
+    "new": 70
+  },
+  "scripts/test-run-slots.test.ts": {
+    "old": 110,
+    "p95_ms": 8300,
+    "new": 110
+  },
+  "claude-login.test.ts": {
+    "old": 8,
+    "p95_ms": 600,
+    "new": 8
+  },
+  "cli/spec-cap-routing.test.ts": {
+    "old": 10,
+    "p95_ms": 600,
+    "new": 10
+  },
+  "cli/review-spec-codex-process.test.ts": {
+    "old": 85,
+    "p95_ms": 3227,
+    "new": 85
+  },
+  "cli/review-spec-evidence.test.ts": {
+    "old": 15,
+    "p95_ms": 2230,
+    "new": 15
+  },
+  "cli/review-spec-cap-binary.test.ts": {
+    "old": 130,
+    "p95_ms": 900,
+    "new": 130
+  },
+  "cli/repeat-ask-binary.test.ts": {
+    "old": 130,
+    "p95_ms": 2000,
+    "new": 130
+  },
+  "cli/message-refusals.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "cli/review-spec-proof-class.test.ts": {
+    "old": 5,
+    "p95_ms": 600,
+    "new": 5
+  },
+  "cli/review-spec-override.test.ts": {
+    "old": 70,
+    "p95_ms": 600,
+    "new": 70
+  },
+  "core/store-answer-claim-overlap.test.ts": {
+    "old": 25,
+    "p95_ms": 3000,
+    "new": 25
+  },
+  "core/store-auto-reply-race.test.ts": {
+    "old": 45,
+    "p95_ms": 800,
+    "new": 45
+  },
+  "core/store-answer-contention.test.ts": {
+    "old": 10,
+    "p95_ms": 900,
+    "new": 10
+  },
+  "messages/auto-address.test.ts": {
+    "old": 6,
+    "p95_ms": 300,
+    "new": 6
+  },
+  "cli/decision-processes.test.ts": {
+    "old": 40,
+    "p95_ms": 2500,
+    "new": 40
+  },
+  "cli/card-next-persist.test.ts": {
+    "old": 4,
+    "p95_ms": 300,
+    "new": 4
+  },
+  "gates/outcome-events.test.ts": {
+    "old": 8,
+    "p95_ms": 400,
+    "new": 8
+  },
+  "gates/failure-line.test.ts": {
+    "old": 30,
+    "p95_ms": 3600,
+    "new": 30
+  },
+  "cli/verify-reset-stale-binary.test.ts": {
+    "old": 12,
+    "p95_ms": 900,
+    "new": 25,
+    "override": {
+      "budget_s": 25,
+      "reason": "the longest chain of waits: 2 s setup + one reset call at an 8 s deadline + 10 s cleanup = 20 s; none is reached, the file runs in well under a second"
+    }
+  },
+  "tick/verify-back-running-engineer.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "tick/verify-reset-tick.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "ship/quality-judge-ship.test.ts": {
+    "old": 60,
+    "p95_ms": 800,
+    "new": 90,
+    "override": {
+      "budget_s": 90,
+      "reason": "the longest test makes two ship calls with the 30 s ship deadline each, plus setup; a call ends within a second when it runs"
+    }
+  },
+  "cli/groom-wake-config.test.ts": {
+    "old": 4,
+    "p95_ms": 200,
+    "new": 4
+  },
+  "cli/answerer-ops-real-run.test.ts": {
+    "old": 5,
+    "p95_ms": 500,
+    "new": 5
+  },
+  "cli/arbiter-claude-only.test.ts": {
+    "old": 20,
+    "p95_ms": 2000,
+    "new": 20
+  },
+  "cli/answerer-model-route.test.ts": {
+    "old": 60,
+    "p95_ms": 8000,
+    "new": 60
+  },
+  "cli/grooming-notice-parent.test.ts": {
+    "old": 4,
+    "p95_ms": 700,
+    "new": 4
+  },
+  "cli/rank-keys-live.test.ts": {
+    "old": 4,
+    "p95_ms": 200,
+    "new": 4
+  },
+  "cli/owner-tell-reply-target.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "cli/owner-em-reads.test.ts": {
+    "old": 10,
+    "p95_ms": 2500,
+    "new": 10
+  },
+  "cli/answer-decider-hold.test.ts": {
+    "old": 5,
+    "p95_ms": 1000,
+    "new": 5
+  },
+  "cli/inbox-acks-shown.test.ts": {
+    "old": 5,
+    "p95_ms": 1000,
+    "new": 5
+  },
+  "cli/owner-refused-push.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "messages/coordination-crossflow.test.ts": {
+    "old": 2,
+    "p95_ms": 869,
+    "new": 2
+  },
+  "messages/tl-start-replay.test.ts": {
+    "old": 5,
+    "p95_ms": 600,
+    "new": 5
+  },
+  "cli/inbox-wait.test.ts": {
+    "old": 30,
+    "p95_ms": 3000,
+    "new": 30
+  },
+  "pmv/staging-evidence-no-file.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "pmv/web-version.test.ts": {
+    "old": 3,
+    "p95_ms": 400,
+    "new": 3
+  },
+  "poll/cos-digest-interval.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "poll/page-link.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "poll/digest-page.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "poll/page-answers.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "poll/weekly-page.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "poll/owner-blocker-reminder-loop.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "poll/owner-listen.test.ts": {
+    "old": 60,
+    "p95_ms": 1000,
+    "new": 60
+  },
+  "verify/base-flag.test.ts": {
+    "old": 130,
+    "p95_ms": 500,
+    "new": 130
+  },
+  "verify/base-border.test.ts": {
+    "old": 30,
+    "p95_ms": 500,
+    "new": 130,
+    "override": {
+      "budget_s": 130,
+      "reason": "3 s template + 41.5 s existing test + 77.25 s pytest test + 5 s shared cleanup = 126.75 s"
+    }
+  },
+  "verify/base-failure-report.test.ts": {
+    "old": 44,
+    "p95_ms": 300,
+    "new": 44
+  },
+  "verify/pytest-base-head.test.ts": {
+    "old": 92,
+    "p95_ms": 300,
+    "new": 92
+  },
+  "sessions/stuck-frees-slot.test.ts": {
+    "old": 4,
+    "p95_ms": 500,
+    "new": 4
+  },
+  "sessions/resume-reopened.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "cli/improve-apply-processes.test.ts": {
+    "old": 12,
+    "p95_ms": 800,
+    "new": 12
+  },
+  "sessions/sessions-hq-shape.test.ts": {
+    "old": 130,
+    "p95_ms": 7200,
+    "new": 130
+  },
+  "cli/source-run-store-guard.test.ts": {
+    "old": 70,
+    "p95_ms": 3000,
+    "new": 70
+  },
+  "scripts/test-run-admission.test.ts": {
+    "old": 60,
+    "p95_ms": 1000,
+    "new": 60
+  },
+  "scripts/test-run-binary-cache.test.ts": {
+    "old": 80,
+    "p95_ms": 4500,
+    "new": 80
+  },
+  "scripts/test-run-busy-order.test.ts": {
+    "old": 30,
+    "p95_ms": 4000,
+    "new": 30
+  },
+  "scripts/test-run-order.test.ts": {
+    "old": 60,
+    "p95_ms": 2400,
+    "new": 60
+  },
+  "scripts/test-run-batch.test.ts": {
+    "old": 80,
+    "p95_ms": 20000,
+    "new": 80
+  },
+  "scripts/test-run-part1.test.ts": {
+    "old": 45,
+    "p95_ms": 5300,
+    "new": 45
+  },
+  "scripts/test-run-part2.test.ts": {
+    "old": 45,
+    "p95_ms": 5900,
+    "new": 45
+  },
+  "scripts/test-run-part3.test.ts": {
+    "old": 45,
+    "p95_ms": 3700,
+    "new": 45
+  },
+  "scripts/test-run-shm-sweep.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
+  "scripts/test-run-silent-failure.test.ts": {
+    "old": 80,
+    "p95_ms": 3000,
+    "new": 80
+  },
+  "scripts/test-run-reap-next.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
+  "scripts/test-run-repo-report.test.ts": {
+    "old": 30,
+    "p95_ms": 4000,
+    "new": 30
+  },
+  "scripts/test-run-attempt-report.test.ts": {
+    "old": 60,
+    "p95_ms": 4000,
+    "new": 60
+  },
+  "scripts/test-run-why.test.ts": {
+    "old": 25,
+    "p95_ms": 3000,
+    "new": 25
+  },
+  "scripts/test-run-part4.test.ts": {
+    "old": 45,
+    "p95_ms": 6100,
+    "new": 45
+  },
+  "scripts/test-run-part5.test.ts": {
+    "old": 45,
+    "p95_ms": 5800,
+    "new": 45
+  },
+  "lint/gitleaks-range.test.ts": {
+    "old": 125,
+    "p95_ms": 5300,
+    "new": 125
+  },
+  "verify/gate-stamp.test.ts": {
+    "old": 120,
+    "p95_ms": 1600,
+    "new": 120
+  },
+  "ship/two-stage-gate.test.ts": {
+    "old": 120,
+    "p95_ms": 2000,
+    "new": 120
+  },
+  "ship/static-carry.test.ts": {
+    "old": 120,
+    "p95_ms": 2000,
+    "new": 120
+  },
+  "ship/full-carry.test.ts": {
+    "old": 120,
+    "p95_ms": 2000,
+    "new": 120
+  },
+  "ship/after-clean-rebase.test.ts": {
+    "old": 120,
+    "p95_ms": 2000,
+    "new": 120
+  },
+  "tick/preflight-all-paths.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "tick/preflight-launch.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
+  "tick/preflight-srt-checkout.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "tick/preflight-false-access.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "tick/preflight-todo-pass.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "tick/landed-stop-after-closeout.test.ts": {
+    "old": 15,
+    "p95_ms": 1500,
+    "new": 15
+  },
+  "tick/refill-free-slots.test.ts": {
+    "old": 20,
+    "p95_ms": 3500,
+    "new": 20
+  },
+  "tick/skip-no-machine-card.test.ts": {
+    "old": 15,
+    "p95_ms": 1500,
+    "new": 15
+  },
+  "tick/triage-pass.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "verify/targeted-cmd-run.test.ts": {
+    "old": 15,
+    "p95_ms": 300,
+    "new": 15
+  },
+  "sessions/session-secret.test.ts": {
+    "old": 30,
+    "p95_ms": 400,
+    "new": 30
+  },
+  "sessions/remote-start-secret-hash.test.ts": {
+    "old": 4,
+    "p95_ms": 900,
+    "new": 4
+  },
+  "sessions/resume-new-secret.test.ts": {
+    "old": 12,
+    "p95_ms": 900,
+    "new": 12
+  },
+  "sessions/done-handoff-secret-file.test.ts": {
+    "old": 10,
+    "p95_ms": 400,
+    "new": 10
+  },
+  "lint/gitignore-test-gate-files.test.ts": {
+    "old": 12,
+    "p95_ms": 100,
+    "new": 12
+  },
+  "ship/clean-rebase-biome.test.ts": {
+    "old": 25,
+    "p95_ms": 1000,
+    "new": 25
+  },
+  "cli/spend-binary.test.ts": {
+    "old": 45,
+    "p95_ms": 4000,
+    "new": 45
+  },
+  "cli/tl-wakes.test.ts": {
+    "old": 130,
+    "p95_ms": 4000,
+    "new": 130
+  },
+  "sessions/spawn-card-class.test.ts": {
+    "old": 2,
+    "p95_ms": 900,
+    "new": 130,
+    "override": {
+      "budget_s": 130,
+      "reason": "the longest chain of waits in one spawn is its git deadlines: 2 worktree checks at 60 s + 1 manifest call at 10 s = 130 s, the tier ceiling; none is reached, the file runs in well under a second"
+    }
+  },
+  "cli/done-team-key.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "tick/done-moved-events-cli.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "metrics/verify-causes-command.test.ts": {
+    "old": 25,
+    "p95_ms": 1500,
+    "new": 25
+  },
+  "verify/attempt-tree.test.ts": {
+    "old": 40,
+    "p95_ms": 1500,
+    "new": 40
+  },
+  "verify/tree-state-report.test.ts": {
+    "old": 10,
+    "p95_ms": 600,
+    "new": 10
+  },
+  "cli/owner-prompt-engineer.test.ts": {
+    "old": 5,
+    "p95_ms": 600,
+    "new": 5
+  },
+  "eval/role.test.ts": {
+    "old": 12,
+    "p95_ms": 800,
+    "new": 12
+  },
+  "cli/replay-set-cli.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "core/manager-executor.test.ts": {
+    "old": 10,
+    "p95_ms": 1137,
+    "new": 10
+  },
+  "core/manager-executor-escaped.test.ts": {
+    "old": 10,
+    "p95_ms": 1725,
+    "new": 10
+  },
+  "metrics/escalations.test.ts": {
+    "old": 15,
+    "p95_ms": 547,
+    "new": 15
+  },
+  "sessions/resume-authority.test.ts": {
+    "old": 8,
+    "p95_ms": 2371,
+    "new": 8
+  },
+  "scripts/test-run-every-test.test.ts": {
+    "old": 10,
+    "p95_ms": 3166,
+    "new": 10
+  },
+  "vcs/check-file-untracked.test.ts": {
+    "old": 25,
+    "p95_ms": 1000,
+    "new": 25
+  },
+  "scripts/test-run-soft-total.test.ts": {
+    "old": 90,
+    "p95_ms": 8000,
+    "new": 90
+  },
+  "cli/sessions-unreachable-clear.test.ts": {
+    "old": 125,
+    "p95_ms": 5000,
+    "new": 125
+  },
+  "cli/idle-notice-held.test.ts": {
+    "old": 2,
+    "p95_ms": 500,
+    "new": 2
+  },
+  "cli/tick-canceled-engineer.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
+  "ship/unread-message.test.ts": {
+    "old": 120,
+    "p95_ms": 1500,
+    "new": 120
+  },
+  "verify/sync-before-gate.test.ts": {
+    "old": 60,
+    "p95_ms": 1000,
+    "new": 60
+  },
+  "cli/source-show.test.ts": {
+    "old": 120,
+    "p95_ms": 1500,
+    "new": 120
+  },
+  "cli/metrics-cost-binary.test.ts": {
+    "old": 20,
+    "p95_ms": 999,
+    "new": 35,
+    "override": {
+      "budget_s": 35,
+      "reason": "two clock cases, each 5 s setup + one 10 s compiled CLI child limit = 15 s, so 30 s of test timeouts plus 5 s runner startup; the measured p95 stays 0.999 s"
+    }
+  },
+  "messages/quiet-landed-binary.test.ts": {
+    "old": 20,
+    "p95_ms": 1300,
+    "new": 60,
+    "override": {
+      "budget_s": 60,
+      "reason": "5 s setup + two 15 s compiled tick limits + four 5 s CLI limits = 55 s, plus 5 s runner startup; the measured p95 stays 1.3 s"
+    }
+  },
+  "cli/metrics-coordination-window.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "tick/closeout-missing-daily.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "tick/blocker-ending-events.test.ts": {
+    "old": 1,
+    "p95_ms": 400,
+    "new": 1
+  },
+  "tick/undeployable-stale-head.test.ts": {
+    "old": 2,
+    "p95_ms": 600,
+    "new": 2
+  },
+  "tick/undeployable-once-and-clear.test.ts": {
+    "old": 2,
+    "p95_ms": 600,
+    "new": 2
+  },
+  "poll/tracker-reads.test.ts": {
+    "old": 5,
+    "p95_ms": 1200,
+    "new": 5
+  },
+  "core/store-key-reads-migrate.test.ts": {
+    "old": 60,
+    "p95_ms": 5502,
+    "new": 60
+  },
+  "core/fold-processes.test.ts": {
+    "old": 35,
+    "p95_ms": 15400,
+    "new": 35
+  },
+  "core/run-timeout-grace.test.ts": {
+    "old": 3,
+    "p95_ms": 1000,
+    "new": 3
+  },
+  "core/fold-poll.test.ts": {
+    "old": 10,
+    "p95_ms": 3230,
+    "new": 10
+  },
+  "core/store-backup-writes.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
+  "core/fold-versions.test.ts": {
+    "old": 2,
+    "p95_ms": 102,
+    "new": 2
+  },
+  "core/fold-chunks.test.ts": {
+    "old": 35,
+    "p95_ms": 15800,
+    "new": 35
+  },
+  "cli/read-only-preload.test.ts": {
+    "old": 35,
+    "p95_ms": 700,
+    "new": 35
+  },
+  "scripts/e2e-fixture-reset.test.ts": {
+    "old": 45,
+    "p95_ms": 200,
+    "new": 45
+  },
+  "scripts/e2e-hono-check.test.ts": {
+    "old": 65,
+    "p95_ms": 1500,
+    "new": 65
+  },
+  "scripts/e2e-ky-check.test.ts": {
+    "old": 65,
+    "p95_ms": 1500,
+    "new": 65
+  },
+  "scripts/e2e-click-check.test.ts": {
+    "old": 65,
+    "p95_ms": 1500,
+    "new": 65
+  },
+  "e2e/collect.test.ts": {
+    "old": 100,
+    "p95_ms": 2000,
+    "new": 100
+  },
+  "scripts/e2e-live-check.test.ts": {
+    "old": 25,
+    "p95_ms": 1500,
+    "new": 25
+  },
+  "sessions/engineer-env-loader.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "sessions/spawn-several-repos.test.ts": {
+    "old": 8,
+    "p95_ms": 7000,
+    "new": 14
+  },
+  "gates/review-several-repos.test.ts": {
+    "old": 3,
+    "p95_ms": 2500,
+    "new": 5
+  },
+  "gates/review-several-repos-budget.test.ts": {
+    "old": 4,
+    "p95_ms": 3500,
+    "new": 7
+  },
+  "verify/verify-several-repos.test.ts": {
+    "old": 4,
+    "p95_ms": 6500,
+    "new": 13
+  },
+  "ship/ship-several-repos.test.ts": {
+    "old": 3,
+    "p95_ms": 1500,
+    "new": 3
+  },
+  "sessions/first-message-tmux.test.ts": {
+    "old": 90,
+    "p95_ms": 300,
+    "new": 90
+  },
+  "ship/ship-several-landings.test.ts": {
+    "old": 6,
+    "p95_ms": 13000,
+    "new": 26
+  },
+  "sessions/worker-start-several-repos.test.ts": {
+    "old": 8,
+    "p95_ms": 2400,
+    "new": 8
+  },
+  "sessions/stop-stacks-busy.test.ts": {
+    "old": 3,
+    "p95_ms": 1400,
+    "new": 3
+  },
+  "sessions/idle-stacks.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "eval/role-owner-text.test.ts": {
+    "old": 60,
+    "p95_ms": 800,
+    "new": 60
+  },
+  "eval/eval-guard-entry.test.ts": {
+    "old": 2,
+    "p95_ms": 933,
+    "new": 2
+  },
+  "eval/review-eval.test.ts": {
+    "old": 15,
+    "p95_ms": 8500,
+    "new": 17
+  },
+  "gates/review-checkout.test.ts": {
+    "old": 5,
+    "p95_ms": 2240,
+    "new": 5
+  },
+  "gates/review-spec-fetch.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "gates/review-other-callers.test.ts": {
+    "old": 2,
+    "p95_ms": 650,
+    "new": 2
+  },
+  "cli/machine-bootstrap-gate.test.ts": {
+    "old": 25,
+    "p95_ms": 300,
+    "new": 65,
+    "override": {
+      "budget_s": 65,
+      "reason": "twelve gate-script runs of 5 s each (60 s) plus 5 s setup; the measured p95 stays 0.3 s"
+    }
+  },
+  "cli/repo-add-seeded-config.test.ts": {
+    "old": 8,
+    "p95_ms": 1500,
+    "new": 8
+  },
+  "cli/repo-add-install-before-lint.test.ts": {
+    "old": 8,
+    "p95_ms": 1500,
+    "new": 8
+  },
+  "remote/reach-hold-processes.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "scripts/disk-cleanup.test.ts": {
+    "old": 65,
+    "p95_ms": 1400,
+    "new": 65
+  },
+  "scripts/disk-cleanup-recent-done.test.ts": {
+    "old": 75,
+    "p95_ms": 300,
+    "new": 75
+  },
+  "scripts/disk-cleanup-deploys.test.ts": {
+    "old": 72,
+    "p95_ms": 35800,
+    "new": 72
+  },
+  "scripts/disk-cleanup-coord-marker.test.ts": {
+    "old": 60,
+    "p95_ms": 5000,
+    "new": 60
+  },
+  "scripts/disk-cleanup-large-old.test.ts": {
+    "old": 100,
+    "p95_ms": 5000,
+    "new": 100
+  },
+  "scripts/disk-cleanup-coord-floor.test.ts": {
+    "old": 40,
+    "p95_ms": 5000,
+    "new": 40
+  },
+  "scripts/disk-cleanup-ended-id.test.ts": {
+    "old": 45,
+    "p95_ms": 1000,
+    "new": 45
+  },
+  "scripts/disk-cleanup-target.test.ts": {
+    "old": 120,
+    "p95_ms": 1000,
+    "new": 120
+  },
+  "scripts/disk-cleanup-snapshot.test.ts": {
+    "old": 35,
+    "p95_ms": 3000,
+    "new": 35
+  },
+  "scripts/disk-cleanup-failed-output.test.ts": {
+    "old": 40,
+    "p95_ms": 1000,
+    "new": 40
+  },
+  "scripts/disk-cleanup-tmp-age.test.ts": {
+    "old": 70,
+    "p95_ms": 2000,
+    "new": 70
+  },
+  "scripts/disk-cleanup-tmp-link.test.ts": {
+    "old": 40,
+    "p95_ms": 1000,
+    "new": 40
+  },
+  "scripts/disk-cleanup-tmp-low-space.test.ts": {
+    "old": 35,
+    "p95_ms": 1000,
+    "new": 35
+  },
+  "scripts/disk-cleanup-tmp.test.ts": {
+    "old": 72,
+    "p95_ms": 5000,
+    "new": 72
+  },
+  "scripts/disk-cleanup-worktree-owner.test.ts": {
+    "old": 45,
+    "p95_ms": 2000,
+    "new": 45
+  },
+  "scripts/disk-cleanup-worker-file.test.ts": {
+    "old": 40,
+    "p95_ms": 3000,
+    "new": 40
+  },
+  "scripts/disk-cleanup-projects.test.ts": {
+    "old": 45,
+    "p95_ms": 3000,
+    "new": 45
+  },
+  "scripts/disk-cleanup-blind-helper.test.ts": {
+    "old": 125,
+    "p95_ms": 6000,
+    "new": 125
+  },
+  "scripts/disk-cleanup-card-rules.test.ts": {
+    "old": 60,
+    "p95_ms": 3000,
+    "new": 60
+  },
+  "scripts/disk-cleanup-personal.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "scripts/disk-cleanup-sockets.test.ts": {
+    "old": 10,
+    "p95_ms": 1000,
+    "new": 10
+  },
+  "scripts/disk-cleanup-settled.test.ts": {
+    "old": 75,
+    "p95_ms": 3000,
+    "new": 75
+  },
+  "scripts/disk-cleanup-owned-tmp.test.ts": {
+    "old": 45,
+    "p95_ms": 3000,
+    "new": 45
+  },
+  "machines/cleanup-install.test.ts": {
+    "old": 65,
+    "p95_ms": 500,
+    "new": 65
+  },
+  "cli/worker-key-entry.test.ts": {
+    "old": 45,
+    "p95_ms": 1100,
+    "new": 45
+  },
+  "sessions/rerun-key-loader.test.ts": {
+    "old": 25,
+    "p95_ms": 300,
+    "new": 25
+  },
+  "tick/ask-card.test.ts": {
+    "old": 4,
+    "p95_ms": 600,
+    "new": 4
+  },
+  "tick/block-decider.test.ts": {
+    "old": 8,
+    "p95_ms": 600,
+    "new": 8
+  },
+  "cli/repo-command-env.test.ts": {
+    "old": 8,
+    "p95_ms": 1000,
+    "new": 8
+  },
+  "eval/block-replay.test.ts": {
+    "old": 8,
+    "p95_ms": 600,
+    "new": 8
+  },
+  "gates/review-key.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "sessions/context-limit-restart-verify.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "sessions/resume-continuation-several.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "tick/send-back-removed-worktree.test.ts": {
+    "old": 80,
+    "p95_ms": 1000,
+    "new": 80
+  },
+  "tick/send-back-kept-worktree.test.ts": {
+    "old": 110,
+    "p95_ms": 3000,
+    "new": 110
+  },
+  "tick/send-back-open-wait.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "tick/send-back-hold-record.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "tick/send-back-keeps-slot.test.ts": {
+    "old": 8,
+    "p95_ms": 300,
+    "new": 8
+  },
+  "tick/refuse-todo-no-blocker-real.test.ts": {
+    "old": 8,
+    "p95_ms": 1100,
+    "new": 8
+  },
+  "tick/tick-run-version-cli.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "tick/scope-parts-landed.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "eval/roadmap-replay-skill-setup.test.ts": {
+    "old": 30,
+    "p95_ms": 4000,
+    "new": 30
+  },
+  "eval/roadmap-replay-setup-failure.test.ts": {
+    "old": 30,
+    "p95_ms": 4000,
+    "new": 30
+  },
+  "eval/roadmap-replay-real.test.ts": {
+    "old": 90,
+    "p95_ms": 7000,
+    "new": 90
+  },
+  "eval/release-shim.test.ts": {
+    "old": 20,
+    "p95_ms": 500,
+    "new": 20
+  },
+  "sessions/planner-role.test.ts": {
+    "old": 10,
+    "p95_ms": 2000,
+    "new": 10
+  },
+  "cli/init-browser-probe.test.ts": {
+    "old": 5,
+    "p95_ms": 100,
+    "new": 15,
+    "override": {
+      "budget_s": 15,
+      "reason": "the longest chain of waits: two probe calls at a 5 s deadline each = 10 s plus setup; none is reached, the file runs in well under a second"
+    }
+  },
+  "sessions/codex-role-launch.test.ts": {
+    "old": 25,
+    "p95_ms": 900,
+    "new": 25
+  },
+  "sessions/codex-staging-keyed-branch.test.ts": {
+    "old": 15,
+    "p95_ms": 250,
+    "new": 15
+  },
+  "sessions/codex-staging.test.ts": {
+    "old": 15,
+    "p95_ms": 602,
+    "new": 15
+  },
+  "sessions/macos-sandbox-git.test.ts": {
+    "old": 15,
+    "p95_ms": 300,
+    "new": 15
+  },
+  "sessions/codex-once-large-output.test.ts": {
+    "old": 25,
+    "p95_ms": 600,
+    "new": 25
+  },
+  "cli/verify-has-pass.test.ts": {
+    "old": 60,
+    "p95_ms": 2000,
+    "new": 60
+  },
+  "cli/verify-e2e-no-self-skip.test.ts": {
+    "old": 60,
+    "p95_ms": 3000,
+    "new": 60
+  },
+  "cli/prices-update-process.test.ts": {
+    "old": 45,
+    "p95_ms": 1500,
+    "new": 45
+  },
+  "needs/needs-wiring.test.ts": {
+    "old": 10,
+    "p95_ms": 1000,
+    "new": 10
+  },
+  "sessions/worker-start-machine-needs.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
+  "cli/review-spec-fresh-checkout.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
+  "cli/review-spec-fetch.test.ts": {
+    "old": 40,
+    "p95_ms": 6000,
+    "new": 40
+  },
+  "cli/review-spec-names-real.test.ts": {
+    "old": 12,
+    "p95_ms": 1000,
+    "new": 12
+  },
+  "metrics/machine-lines-command.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "checks/old-verify-code-removed.test.ts": {
+    "old": 35,
+    "p95_ms": 1500,
+    "new": 35
+  },
+  "eval/verifier-containment.test.ts": {
+    "old": 25,
+    "p95_ms": 300,
+    "new": 25
+  },
+  "cli/tick-canceled-scan-row.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
+  "cli/tick-failure-output.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
+  "cli/tick-no-session-once.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
+  "sessions/spawn-verifier-start.test.ts": {
+    "old": 130,
+    "p95_ms": 1500,
+    "new": 130
+  },
+  "cli/resume-no-engineers-machine.test.ts": {
+    "old": 75,
+    "p95_ms": 4500,
+    "new": 75
+  },
+  "cli/park-role-lift.test.ts": {
+    "old": 5,
+    "p95_ms": 1500,
+    "new": 5
+  },
+  "cli/tick-lift-after-park.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "cli/unpark-operator-park.test.ts": {
+    "old": 2,
+    "p95_ms": 400,
+    "new": 2
+  },
+  "scripts/dco-check.test.ts": {
+    "old": 50,
+    "p95_ms": 600,
+    "new": 50
+  },
+  "sessions/issue-allowlist-worker-resume.test.ts": {
+    "old": 8,
+    "p95_ms": 2400,
+    "new": 8
+  },
+  "sessions/issue-allowlist-worker-offline.test.ts": {
+    "old": 8,
+    "p95_ms": 2800,
+    "new": 8
+  },
+  "cli/session-port-env.test.ts": {
+    "old": 30,
+    "p95_ms": 1200,
+    "new": 30
+  },
+  "sessions/session-port-concurrent.test.ts": {
+    "old": 40,
+    "p95_ms": 2000,
+    "new": 40
+  },
+  "sessions/waiting-slot.test.ts": {
+    "old": 4,
+    "p95_ms": 600,
+    "new": 4
+  },
+  "cli/review-spec-origin-blocker.test.ts": {
+    "old": 60,
+    "p95_ms": 3000,
+    "new": 60
+  },
+  "cli/review-spec-origin-check.test.ts": {
+    "old": 125,
+    "p95_ms": 500,
+    "new": 125
+  },
+  "cli/review-spec-origin-project.test.ts": {
+    "old": 125,
+    "p95_ms": 500,
+    "new": 125
+  },
+  "cli/review-spec-path-tokens.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "sessions/done-already-satisfied.test.ts": {
+    "old": 125,
+    "p95_ms": 2500,
+    "new": 125
+  },
+  "sessions/held-keeps-worktree.test.ts": {
+    "old": 125,
+    "p95_ms": 3000,
+    "new": 125
+  },
+  "sessions/em-role-file.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
+  "sessions/relocate-landed-branch.test.ts": {
+    "old": 4,
+    "p95_ms": 300,
+    "new": 4
+  },
+  "sessions/relocate-push-git.test.ts": {
+    "old": 4,
+    "p95_ms": 300,
+    "new": 4
+  },
+  "sessions/tick-move-push.test.ts": {
+    "old": 6,
+    "p95_ms": 2500,
+    "new": 6
+  },
+  "cli/owner-answer-routes.test.ts": {
+    "old": 10,
+    "p95_ms": 2000,
+    "new": 10
+  },
+  "core/lock-follow-holder.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
+  "vcs/push-gate.test.ts": {
+    "old": 8,
+    "p95_ms": 3600,
+    "new": 8
+  },
+  "sessions/verifier-own-session.test.ts": {
+    "old": 4,
+    "p95_ms": 500,
+    "new": 4
+  },
+  "tick/verifier-checkout-settled.test.ts": {
+    "old": 4,
+    "p95_ms": 500,
+    "new": 4
+  },
+  "scripts/binary-autoload.test.ts": {
+    "old": 20,
+    "p95_ms": 2000,
+    "new": 20
+  },
+  "scripts/disk-cleanup-landed.test.ts": {
+    "old": 20,
+    "p95_ms": 5000,
+    "new": 20
+  },
+  "scripts/disk-cleanup-marked.test.ts": {
+    "old": 10,
+    "p95_ms": 3000,
+    "new": 10
+  },
+  "scripts/disk-cleanup-macos.test.ts": {
+    "old": 15,
+    "p95_ms": 4000,
+    "new": 15
+  },
+  "scripts/disk-cleanup-docker-bins.test.ts": {
+    "old": 15,
+    "p95_ms": 4000,
+    "new": 15
+  },
+  "scripts/disk-cleanup-no-proc.test.ts": {
+    "old": 20,
+    "p95_ms": 5000,
+    "new": 20
+  },
+  "sessions/devd-origin-marks.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "helpers/lasting-temp-dir.test.ts": {
+    "old": 25,
+    "p95_ms": 1500,
+    "new": 25
+  },
+  "cli/staging-signin.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "cli/staging-signin-keys.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
+  "trackers/app-token.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "cli/tracker-whoami.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "tick/unknown-deploy-read.test.ts": {
+    "old": 20,
+    "p95_ms": 300,
+    "new": 20
+  },
+  "tick/stuck-parked-real.test.ts": {
+    "old": 5,
+    "p95_ms": 1200,
+    "new": 5
+  },
+  "tick/tag-fetch-failed.test.ts": {
+    "old": 20,
+    "p95_ms": 150,
+    "new": 20
+  },
+  "tick/release-wait-no-blocker-real.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "tick/no-blocker-done-parked-real.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "tick/unknown-deploy-real-tick.test.ts": {
+    "old": 20,
+    "p95_ms": 1300,
+    "new": 20
+  },
+  "cli/version-build-date.test.ts": {
+    "old": 60,
+    "p95_ms": 4000,
+    "new": 60
+  },
+  "cli/card-keys-spawn.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  },
+  "cli/card-edit-key.test.ts": {
+    "old": 4,
+    "p95_ms": 400,
+    "new": 4
+  },
+  "cli/card-keys-resolve.test.ts": {
+    "old": 8,
+    "p95_ms": 700,
+    "new": 8
+  },
+  "cli/resume-card-keys.test.ts": {
+    "old": 8,
+    "p95_ms": 700,
+    "new": 8
+  },
+  "core/card-key-ref.test.ts": {
+    "old": 3,
+    "p95_ms": 150,
+    "new": 3
+  },
+  "core/log-rotation.test.ts": {
+    "old": 30,
+    "p95_ms": 3000,
+    "new": 30
+  },
+  "core/log-retry-plain.test.ts": {
+    "old": 40,
+    "p95_ms": 8000,
+    "new": 40
+  },
+  "sessions/verifier-secrets-start.test.ts": {
+    "old": 60,
+    "p95_ms": 1500,
+    "new": 60
+  },
+  "cli/stall-minutes.test.ts": {
+    "old": 6,
+    "p95_ms": 4400,
+    "new": 9
+  },
+  "cli/worktree-done-prune.test.ts": {
+    "old": 10,
+    "p95_ms": 300,
+    "new": 10
+  },
+  "e2e/groom-unit-real.test.ts": {
+    "old": 90,
+    "p95_ms": 22000,
+    "new": 90
+  },
+  "tick/idle-resume-chain.test.ts": {
+    "old": 60,
+    "p95_ms": 1500,
+    "new": 60
+  },
+  "cli/hq-disk-pause.test.ts": {
+    "old": 60,
+    "p95_ms": 3000,
+    "new": 60
+  },
+  "card-list-age-cli.test.ts": {
+    "old": 20,
+    "p95_ms": 800,
+    "new": 20
+  },
+  "core/symptom-run.test.ts": {
+    "old": 10,
+    "p95_ms": 1300,
+    "new": 10
+  },
+  "cli/spec-removal-check.test.ts": {
+    "old": 10,
+    "p95_ms": 1000,
+    "new": 10
+  },
+  "tick/standalone-engineer-start.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
+  "tick/standalone-verifier-start.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
+  "tick/first-turn-exit.test.ts": {
+    "old": 2,
+    "p95_ms": 320,
+    "new": 2
+  },
+  "sessions/verifier-tracker-key-spawn.test.ts": {
+    "old": 30,
+    "p95_ms": 1500,
+    "new": 30
+  },
+  "cli/repo-add-gate-env.test.ts": {
+    "old": 8,
+    "p95_ms": 400,
+    "new": 8
+  },
+  "tick/unresolved-key-no-blocker-real.test.ts": {
+    "old": 5,
+    "p95_ms": 300,
+    "new": 5
+  },
+  "tick/deploy-ancestry-real-git.test.ts": {
+    "old": 30,
+    "p95_ms": 1200,
+    "new": 30
+  },
+  "core/store-lock-keep-load.test.ts": {
+    "old": 30,
+    "p95_ms": 600,
+    "new": 30
+  },
+  "tick/pass-snapshot-calls.test.ts": {
+    "old": 5,
+    "p95_ms": 600,
+    "new": 5
+  },
+  "tick/pass-store-reads.test.ts": {
+    "old": 20,
+    "p95_ms": 8000,
+    "new": 20
+  },
+  "tick/pass-table-reads.test.ts": {
+    "old": 20,
+    "p95_ms": 8000,
+    "new": 20
+  },
+  "tick/pass-table-reads-other-table.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "tick/pass-store-writes.test.ts": {
+    "old": 5,
+    "p95_ms": 400,
+    "new": 5
+  },
+  "tick/pass-snapshot-live-guards.test.ts": {
+    "old": 5,
+    "p95_ms": 600,
+    "new": 5
+  },
+  "tick/reopened-session-survives.test.ts": {
+    "old": 12,
+    "p95_ms": 1000,
+    "new": 12
+  },
+  "cli/origin-fetch-no-temp-ref.test.ts": {
+    "old": 30,
+    "p95_ms": 1500,
+    "new": 30
+  },
+  "cli/origin-fetch-own-commit.test.ts": {
+    "old": 30,
+    "p95_ms": 6000,
+    "new": 30
+  },
+  "cli/worker-resume-login.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "cli/worker-resume-rebuild.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "core/script-tmux-caller.test.ts": {
+    "old": 30,
+    "p95_ms": 300,
+    "new": 30
+  },
+  "pmv/live-check-rehearsal-flow.test.ts": {
+    "old": 20,
+    "p95_ms": 1500,
+    "new": 20
+  },
+  "sessions/provider-shim-session.test.ts": {
+    "old": 60,
+    "p95_ms": 8000,
+    "new": 60
+  },
+  "sessions/provider-shim.test.ts": {
+    "old": 30,
+    "p95_ms": 8000,
+    "new": 30
+  },
+  "cli/verify-srt-base.test.ts": {
+    "old": 30,
+    "p95_ms": 2000,
+    "new": 30
+  },
+  "core/repo-config-primary.test.ts": {
+    "old": 5,
+    "p95_ms": 1500,
+    "new": 5
+  },
+  "cli/relay-publish.test.ts": {
+    "old": 30,
+    "p95_ms": 1000,
+    "new": 30
+  },
+  "sessions/private-cleanup.test.ts": {
+    "old": 20,
+    "p95_ms": 1000,
+    "new": 20
+  },
+  "sessions/private-publish.test.ts": {
+    "old": 30,
+    "p95_ms": 1000,
+    "new": 30
+  },
+  "sessions/private-amend.test.ts": {
+    "old": 30,
+    "p95_ms": 1000,
+    "new": 30
+  },
+  "gates/review-checkout-own-commit.test.ts": {
+    "old": 8,
+    "p95_ms": 200,
+    "new": 8
+  },
+  "tick/retro-start-once.test.ts": {
+    "old": 10,
+    "p95_ms": 1500,
+    "new": 10
+  },
+  "tick/proposal-decider.test.ts": {
+    "old": 4,
+    "p95_ms": 800,
+    "new": 4
+  },
+  "tick/waiting-reply-ask.test.ts": {
+    "old": 8,
+    "p95_ms": 500,
+    "new": 8
+  }
+}

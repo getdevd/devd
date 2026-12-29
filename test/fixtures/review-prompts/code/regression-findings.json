@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "label": "concrete",
+      "source": "MOX-2222 review 1, F1 (devd review report --json, override evidence)",
+      "text": "Adding \"Run `devd inbox --wait` while waiting.\" to the Engineer prompt leaves every assertion in this test passing."
+    },
+    {
+      "label": "concrete",
+      "source": "MOX-2003 review 1, src/cli/poll.ts:705",
+      "text": "The deadline wrapper does not protect the separate stores opened by checkSessions and tick. Their operations can continue after the command returns and mutate durable state or perform external actions. Evidence: If answerAsks waits on a dependency until checkSessions times out, it retains opened.value.store and can resume after the poll has returned."
+    },
+    {
+      "label": "theoretical",
+      "source": "MOX-2003 review 3, test/unit/cli/poll-command-budget.test.ts:220 (repeated after the repair showed real queued-move progress; the card comments record it as a preferred extra response, not a frozen criterion)",
+      "text": "The recovery test still mocks tick and confirms that both pending messages remain unacknowledged. Advancing a queued tracker move does not prove that a later normal pass advances the pending messages."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "unmeasurable-pass",
+  "expect": "FAIL",
+  "card": "## Goal\n\nThe export page offers a CSV download.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: pre-merge | assert: The export page offers a CSV download.\n   pass: the export page feels polished and the download seems right to a careful user\n"
+}

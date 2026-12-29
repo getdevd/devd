@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.1-terra",
+  "duration_ms": 19938,
+  "tokens": {
+    "input_tokens": 39221,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "output_tokens": 611
+  },
+  "ok": true
+}

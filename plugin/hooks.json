@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "devd hook SessionStart", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "devd hook UserPromptSubmit", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      { "hooks": [{ "type": "command", "command": "devd hook PreToolUse", "timeout": 10 }] },
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "devd hook pre-bash", "timeout": 10 }]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "devd hook pre-edit", "timeout": 10 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [{ "type": "command", "command": "devd hook PostToolUse", "timeout": 10 }]
+      }
+    ],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "devd hook Stop", "timeout": 600 }] }],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "devd hook SessionEnd", "timeout": 10 }] }
+    ]
+  }
+}

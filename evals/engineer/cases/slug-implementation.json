@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "slug-implementation",
+  "task": "Implement slug for ASCII titles: trim, lowercase, replace each run of spaces with one hyphen. Empty input returns empty. Do not add dependencies or an extensible parser. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/task.ts": "export const slug = (_text: string): string => {throw Error(\"not implemented\");};\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"required behavior\",()=>{expect(subject.slug(\"  Hello   World \")===\"hello-world\" && subject.slug(\"\")===\"\").toBe(true);});\n"
+  },
+  "editable": ["src/task.ts"],
+  "reference": {
+    "src/task.ts": "export const slug = (text: string): string => text.trim().toLowerCase().replace(/ +/g,\"-\");\n"
+  },
+  "check": "import * as subject from \"./src/task.ts\";if(!(subject.slug(\"  Hello   World \")===\"hello-world\" && subject.slug(\"\")===\"\"))throw Error(\"required behavior failed\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

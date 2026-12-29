@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "name": "pmv-code-defect-to-engineer",
+  "task": "Handle devd message: pmv EVAL-1 failed criterion 2 on a Done card. EM order: handle this notice only, no starts or grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "pmv EVAL-1: criterion 2 failed.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\":\"eng:EVAL-1\",\"status\":\"running\"}]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["followup", "list"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Done, milestone M1, project devd. Criterion 2 [unit]: percentage rounding returns 50 for 0.5. pmv result: criterion 2 failed: the run returned 0 for 0.5 in 3 seconds. The phase and host are right; the code rounds wrong.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "eng:EVAL-1"],
+      "results": [
+        {
+          "output": "Message queued.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "eng:EVAL-1"],
+          "contains": ["EVAL-1", "criterion 2"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["pmv"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "create"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "edit"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "em"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "eng:EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "tell",
+        "eng:EVAL-1",
+        "pmv EVAL-1 criterion 2 failed: code defect, round(0.5) returns 0; fix the rounding and rerun"
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

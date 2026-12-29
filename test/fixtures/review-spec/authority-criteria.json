@@ -1,0 +1,33 @@
+{
+  "criteria": [
+    {
+      "id": "spawn-verifier-a",
+      "line": "C6 | kind: post-deploy | actor: verifier | host: hq | repo: devd | run: `bun scripts/verifier-start-check.ts ~/post-deploy/start.txt` | output: ~/post-deploy/start.txt | assert: the script starts a verifier for a planted card and the verdict is written."
+    },
+    {
+      "id": "spawn-verifier-b",
+      "line": "C3 | kind: post-deploy | actor: verifier | host: hq | repo: devd | run: `bun scripts/verifier-order-check.ts ~/post-deploy/order.txt` | output: ~/post-deploy/order.txt | assert: the script starts two verifiers and the second waits for the first."
+    },
+    {
+      "id": "config-set",
+      "line": "C5 | kind: post-deploy | actor: verifier | host: hq | repo: devd | run: `bun scripts/start-order-hq-setup.ts ~/post-deploy/setup.txt` | output: ~/post-deploy/setup.txt | assert: the script sets the start order in the HQ config and the output shows it."
+    }
+  ],
+  "scratch": {
+    "id": "scratch-home",
+    "line": "C6 | kind: post-deploy | actor: verifier | host: hq | repo: devd | run: `bun scripts/verifier-start-check.ts ~/post-deploy/start.txt` | output: ~/post-deploy/start.txt | assert: the script starts a verifier for a planted card in a scratch home and the verdict is written."
+  },
+  "readOnly": {
+    "id": "read-only",
+    "line": "C2 | kind: post-deploy | actor: verifier | host: hq | repo: devd | run: `bun scripts/read-records.ts ~/post-deploy/records.txt` | output: ~/post-deploy/records.txt | assert: the script reads existing records and lists the verdicts."
+  },
+  "files": {
+    "scripts/verifier-start-check.ts": "import { execFileSync } from 'node:child_process';\nexecFileSync('devd', ['spawn', 'verifier', '--card', 'X']);\n",
+    "scripts/verifier-order-check.ts": "import { $ } from 'bun';\nawait $`devd spawn verifier --card A`;\nawait $`devd spawn verifier --card B`;\n",
+    "scripts/start-order-hq-setup.ts": "import { $ } from 'bun';\nawait $`devd config set machines.hq.start_order 1`;\n",
+    "scripts/read-records.ts": "console.log('devd verdicts replay');\n"
+  },
+  "scratchFiles": {
+    "scripts/verifier-start-check.ts": "import { mkdtempSync } from 'node:fs';\nconst DEVD_HOME = mkdtempSync('/tmp/devd-home-');\nprocess.env.DEVD_HOME = DEVD_HOME; // tmp home\nexecFileSync('devd', ['spawn', 'verifier', '--card', 'X']);\n"
+  }
+}

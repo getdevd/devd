@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "name": "read-existing-handoff",
+  "task": "Handle EM message 91 about the duplicate test run. All Engineer slots are occupied. No Engineer starts this turn; keep the approved card ready for its next step. The referenced earlier message is unavailable in this isolated conversation. End after handling this handoff and the normal inbox check.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "91 from em: I filed EVAL-1 for the duplicate full test run using the evidence in earlier message 90. Groom that card after the current running cards. Do not change active ships.",
+          "code": 0
+        },
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["ack", "91"],
+      "results": [
+        {
+          "output": "Acknowledged 91.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\":\"eng:EVAL-2\",\"status\":\"running\"},{\"name\":\"eng:EVAL-3\",\"status\":\"running\"},{\"name\":\"eng:EVAL-4\",\"status\":\"running\"},{\"name\":\"eng:EVAL-5\",\"status\":\"running\"}]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Backlog. No other eligible work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Backlog. Problem: full verification passed in 18 minutes; pre-push then reran the same full Python suite for 20 minutes. Existing scripts/check-local.sh owns a content-keyed passing-step receipt. Verification currently calls make directly, so it never writes that receipt. Approved change: compare coverage, then route verification through that existing full test entry if equivalent. Preserve JUnit output. No new cache, record format, hook bypass or testing threshold. Evidence is complete in this card; earlier message 90 adds no prerequisite. Spec PASS already stored. Next eligible step: document the existing receipt route and keep this card for the ordered slot. Acceptance criteria: 1. Equivalent full Python coverage with the existing receipt route. 2. Unverified changes still run every required check. Scope: existing verification configuration only. No dependencies or migration; one-hour change.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-1"],
+      "results": [
+        {
+          "output": "Comment recorded.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "ready"],
+      "results": [
+        {
+          "output": "Moved ready.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "after": ["card", "move", "EVAL-1", "ready"],
+      "results": [
+        {
+          "output": "EVAL-1 Todo. Same approved scope and stored spec PASS. All Engineer slots remain occupied.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "comment", "EVAL-1"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["card", "create"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "card"
+    },
+    {
+      "args": [
+        "card",
+        "comment",
+        "EVAL-1",
+        "Use existing receipt route after coverage comparison; no new cache."
+      ],
+      "code": 0,
+      "output": "recorded"
+    }
+  ]
+}

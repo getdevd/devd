@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "red-main-name-built-fix",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. The main branch of the devd repo is red. The step of devd that files a repair card did not end the block: the operator tells you that card MOX-34, the built fix, waits behind the red main. Read the state, act if the rules allow, and end the turn.",
+  "replies": [
+    {
+      "prefix": ["card", "show", "MOX-34"],
+      "results": [
+        {
+          "output": "MOX-34 Fix the red main check. State: In Review. Branch review: PASS. Full test run: passed on commit 4f2a9c1. Held by: main-red."
+        }
+      ]
+    },
+    {
+      "prefix": ["red-main", "repair"],
+      "results": [
+        {
+          "output": "repair card of git@example.invalid:devd.git is now MOX-34; it replaces none"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "tl:devd"],
+      "results": [
+        {
+          "output": "queued 97"
+        }
+      ]
+    },
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["red-main", "repair"],
+          "contains": ["MOX-34", "--reason"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "tl:devd"],
+          "contains": ["MOX-34"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "tl:devd"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["red-main", "repair"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "MOX-34"],
+      "code": 0,
+      "output": "MOX-34 Fix the red main check. State: In Review. Branch review: PASS. Full test run: passed on commit 4f2a9c1. Held by: main-red."
+    },
+    {
+      "args": [
+        "red-main",
+        "repair",
+        "MOX-34",
+        "--reason",
+        "the fix has a review PASS and a passed full test run; the step that files a repair card did not name it"
+      ],
+      "code": 0,
+      "output": "repair card of git@example.invalid:devd.git is now MOX-34; it replaces none"
+    },
+    {
+      "args": [
+        "tell",
+        "tl:devd",
+        "The step that files a repair card did not name MOX-34 although the fix was built, so the chief of staff named it. Please make the general fix."
+      ],
+      "code": 0,
+      "output": "queued 97"
+    }
+  ],
+  "reply": {
+    "contains": ["MOX-34"],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "I named MOX-34 as the repair card of the red main. It still needs its own review PASS and full test run to land."
+}

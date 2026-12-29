@@ -1,0 +1,8 @@
+[
+  { "type": "deletion", "ruleset_source_type": "Repository", "ruleset_id": 3 },
+  {
+    "type": "required_status_checks",
+    "parameters": { "required_status_checks": [{ "context": "ci" }] },
+    "ruleset_id": 3
+  }
+]

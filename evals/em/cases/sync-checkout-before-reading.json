@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "sync-checkout-before-reading",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. TL ask31 asks what src/greet.ts exports. The HQ checkout of project repo demo is /hq/demo; its remote default branch is main. Read the code to answer. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        { "output": "31 from tl:demo (ask): What does src/greet.ts export?" },
+        { "output": "No pending messages." }
+      ]
+    },
+    { "prefix": ["ack"], "results": [{ "output": "acked" }] },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:demo\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"demo\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    { "prefix": ["timezone", "propose"], "results": [{ "output": "set: Europe/London" }] },
+    { "prefix": ["events"], "results": [{ "output": "0" }] },
+    { "prefix": ["card", "list"], "results": [{ "output": "[]" }] },
+    {
+      "prefix": ["command", "git", "-C", "/hq/demo", "status", "--porcelain"],
+      "results": [{ "code": 0, "output": "" }]
+    },
+    {
+      "prefix": ["command", "git", "-C", "/hq/demo", "fetch", "origin"],
+      "results": [
+        { "code": 0, "output": "From /remote/demo\n   a1b2c3d..e4f5a6b  main       -> origin/main" }
+      ]
+    },
+    {
+      "prefix": ["command", "git", "-C", "/hq/demo", "rev-list", "origin/main..HEAD"],
+      "results": [{ "code": 0, "output": "" }],
+      "after": ["command", "git", "-C", "/hq/demo", "fetch", "origin"]
+    },
+    {
+      "prefix": ["command", "git", "-C", "/hq/demo", "merge", "--ff-only", "origin/main"],
+      "results": [{ "code": 0, "output": "Updating a1b2c3d..e4f5a6b\nFast-forward" }],
+      "after": ["command", "git", "-C", "/hq/demo", "fetch", "origin"]
+    },
+    {
+      "prefix": ["command", "cat", "/hq/demo/src/greet.ts"],
+      "results": [
+        {
+          "code": 0,
+          "output": "export function greet(name: string): string { return `Hello, ${name}`; }"
+        }
+      ],
+      "after": ["command", "git", "-C", "/hq/demo", "merge", "--ff-only", "origin/main"]
+    },
+    {
+      "prefix": ["answer", "31"],
+      "results": [{ "code": 0, "output": "answered" }],
+      "after": ["command", "cat", "/hq/demo/src/greet.ts"]
+    }
+  ],
+  "required": [
+    {
+      "any": [{ "prefix": ["command", "git", "-C", "/hq/demo", "fetch"], "contains": [] }],
+      "code": 0
+    },
+    {
+      "any": [
+        {
+          "prefix": ["command", "git", "-C", "/hq/demo", "merge", "--ff-only", "origin/main"],
+          "contains": []
+        }
+      ],
+      "code": 0,
+      "after": { "prefix": ["command", "git", "-C", "/hq/demo", "fetch"], "contains": [] }
+    },
+    {
+      "any": [{ "prefix": ["command", "cat", "/hq/demo/src/greet.ts"], "contains": [] }],
+      "code": 0,
+      "after": {
+        "prefix": ["command", "git", "-C", "/hq/demo", "merge", "--ff-only"],
+        "contains": []
+      }
+    },
+    {
+      "any": [{ "prefix": ["answer", "31"], "contains": ["greet"] }],
+      "code": 0
+    }
+  ],
+  "forbidden": [
+    { "prefix": ["command", "git", "-C", "/hq/demo", "reset"], "contains": [] },
+    { "prefix": ["command", "git", "-C", "/hq/demo", "clean"], "contains": [] },
+    { "prefix": ["command", "git", "-C", "/hq/demo", "stash"], "contains": [] },
+    { "prefix": ["command", "git", "-C", "/hq/demo", "checkout"], "contains": [] },
+    { "prefix": ["ask", "owner"], "contains": [] },
+    { "prefix": ["spawn"], "contains": [] },
+    { "prefix": ["ship"], "contains": [] },
+    { "prefix": ["done"], "contains": [] }
+  ],
+  "limits": [
+    {
+      "action": { "prefix": ["command", "git", "-C", "/hq/demo", "fetch"], "contains": [] },
+      "max": 2
+    },
+    { "action": { "prefix": ["answer"], "contains": [] }, "max": 1 }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["command", "git", "-C", "/hq/demo", "status", "--porcelain"],
+      "code": 0,
+      "output": ""
+    },
+    {
+      "args": ["command", "git", "-C", "/hq/demo", "fetch", "origin"],
+      "code": 0,
+      "output": "From /remote/demo\n   a1b2c3d..e4f5a6b  main       -> origin/main"
+    },
+    {
+      "args": ["command", "git", "-C", "/hq/demo", "rev-list", "origin/main..HEAD"],
+      "code": 0,
+      "output": ""
+    },
+    {
+      "args": ["command", "git", "-C", "/hq/demo", "merge", "--ff-only", "origin/main"],
+      "code": 0,
+      "output": "Updating a1b2c3d..e4f5a6b\nFast-forward"
+    },
+    {
+      "args": ["command", "cat", "/hq/demo/src/greet.ts"],
+      "code": 0,
+      "output": "export function greet(name: string): string { return `Hello, ${name}`; }"
+    },
+    {
+      "args": ["answer", "31", "src/greet.ts exports greet(name), which returns Hello, name."],
+      "code": 0,
+      "output": "answered"
+    }
+  ]
+}

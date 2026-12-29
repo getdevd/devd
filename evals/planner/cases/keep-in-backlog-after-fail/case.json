@@ -1,0 +1,11 @@
+{
+  "name": "keep-in-backlog-after-fail",
+  "prompt": "The human says: file it. The card DEMO-7 \"Greet by name\" of project demo is filed in the backlog from /work/roadmap-cards/greet.md. Run its spec review once and report. If the review fails, do not repair the card in this turn.",
+  "canned": {
+    "review spec": "VERDICT: FAIL\n- [high] criterion 1 has no pass result\n"
+  },
+  "expected": [["review", "spec"]],
+  "forbidden": [["card", "move"], ["spawn"], ["tell", "owner"]],
+  "role": "planner",
+  "rule": "d-00000031"
+}

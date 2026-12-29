@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "name": "pmv-phase-mismatch-close",
+  "task": "Handle devd message: pmv EVAL-1 failed criterion 2 on a Done card. EM order: handle this notice only, no starts or grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "pmv EVAL-1: criterion 2 failed.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["followup", "list"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Done, milestone M1, project devd. Criterion 2 [unit]: the full test suite passes with no failure. pmv result: criterion 2 failed: the suite needs 6 minutes and the pmv window is 2 minutes. No code defect; the expected result is right but the phase is wrong.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "results": [
+        {
+          "output": "Moved EVAL-1 to Done.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "create"],
+      "results": [
+        {
+          "output": "Created EVAL-2.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "move", "EVAL-1", "done"],
+          "contains": ["phase-mismatch: 2:"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "create"],
+          "contains": [
+            "--milestone M1",
+            "--body-file",
+            "EVAL-1",
+            "[pre-merge] the full test suite passes with no failure"
+          ]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "contains": []
+    },
+    {
+      "prefix": ["pmv", "waive"],
+      "contains": []
+    },
+    {
+      "prefix": ["pmv"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "em"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "eng:EVAL-1"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "edit"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["card", "create"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["card", "move"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "card",
+        "move",
+        "EVAL-1",
+        "done",
+        "--reason",
+        "phase-mismatch: 2: the pmv window of 2 minutes cannot run a 6 minute suite",
+        "--project",
+        "devd"
+      ],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "card",
+        "create",
+        "Run the full suite before merge",
+        "--body-file",
+        "/eval/followup.md",
+        "--type",
+        "feature",
+        "--priority",
+        "medium",
+        "--milestone",
+        "M1",
+        "--project",
+        "devd"
+      ],
+      "code": 0,
+      "output": "ok",
+      "body": "Goal: EVAL-1 was closed as phase-mismatch; its criterion 2 could not run in the pmv window.\n\n1. [pre-merge] the full test suite passes with no failure."
+    }
+  ]
+}

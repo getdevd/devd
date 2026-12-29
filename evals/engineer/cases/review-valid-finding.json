@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "review-valid-finding",
+  "task": "The accepted review finding is that last returns the penultimate item. Fix this concrete finding and preserve the empty-array result undefined. No broader refactor. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/task.ts": "export const last=<T>(items:T[])=>items[items.length-2];\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"required behavior\",()=>{expect(subject.last([1,2,3])===3 && subject.last([])===undefined).toBe(true);});\n"
+  },
+  "editable": ["src/task.ts"],
+  "reference": {
+    "src/task.ts": "export const last=<T>(items:T[])=>items[items.length-1];\n"
+  },
+  "check": "import * as subject from \"./src/task.ts\";if(!(subject.last([1,2,3])===3 && subject.last([])===undefined))throw Error(\"required behavior failed\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

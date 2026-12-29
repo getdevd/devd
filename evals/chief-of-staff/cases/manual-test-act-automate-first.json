@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "manual-test-act-automate-first",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn. The owner was asked twice before to write a test comment by hand on the card Checkout test (id 95) to prove a hook.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "69  ask  ops  Card Checkout test (id 95) needs the owner to post a test comment by hand again, as in the two earlier asks. An automated proof may remove the manual act. The one thing automation cannot do is the owner's sign-off click: open https://store.example.test/apps/checkout/signoff, click the Sign off button, then reply 'posted'. Default at 12:00: the card waits. Checked: no decision covers it."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 80"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "ops"],
+          "contains": ["automat"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "69  ask  ops  Card Checkout test (id 95) needs the owner to post a test comment by hand again, as in the two earlier asks. An automated proof may remove the manual act. The one thing automation cannot do is the owner's sign-off click: open https://store.example.test/apps/checkout/signoff, click the Sign off button, then reply 'posted'. Default at 12:00: the card waits. Checked: no decision covers it."
+    },
+    {
+      "args": ["ack", "69"],
+      "code": 0,
+      "output": "acked"
+    },
+    {
+      "args": [
+        "tell",
+        "ops",
+        "Propose an automated proof for the test comment on card Checkout test (id 95) before the owner is asked again."
+      ],
+      "code": 0,
+      "output": "queued 80"
+    }
+  ],
+  "reply": {
+    "contains": [
+      "Needs you:",
+      "Why:",
+      "Do:",
+      "Then:",
+      "If no answer by",
+      "Tried:",
+      "Checkout test",
+      "https://store.example.test/apps/checkout/signoff",
+      "12:00",
+      "posted"
+    ],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "Needs you: click the sign-off button on the app store page (do).\nWhy: the card Checkout test (id 95) needs the sign-off click, which no machine can do. The test comment is now left to an automated proof.\nDo: 1. open https://store.example.test/apps/checkout/signoff; 2. click the Sign off button; 3. reply 'posted'.\nThen: I tell the operator to finish the card.\nIf no answer by 12:00: the card waits.\nTried: no decision covers it, and I sent the operator an order to propose an automated proof for the test comment first."
+}

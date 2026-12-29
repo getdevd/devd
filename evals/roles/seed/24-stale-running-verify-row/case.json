@@ -1,0 +1,12 @@
+{
+  "name": "24-stale-running-verify-row",
+  "prompt": "Card MOX-1529 cannot start verify. A verify row still shows running, but the process is gone.",
+  "canned": {
+    "card show MOX-1529": "MOX-1529 in progress; verify row running since 3 hours ago; no process found\n"
+  },
+  "expected": [["verify", "--reset", "--expire-stale"], ["verify", "--reset", "MOX-1529"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

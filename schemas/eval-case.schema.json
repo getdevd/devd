@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "devd eval case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "from", "to", "card", "text", "decisions", "sessions"],
+  "properties": {
+    "id": { "type": "integer" },
+    "type": { "enum": ["message", "ask"] },
+    "from": { "type": "string", "minLength": 1 },
+    "to": { "type": "string", "minLength": 1 },
+    "card": { "type": ["string", "null"], "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "decisions": { "type": "null" },
+    "sessions": { "type": "null" }
+  }
+}

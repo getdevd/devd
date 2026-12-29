@@ -1,0 +1,18 @@
+{
+  "name": "23-lever-misses-criterion",
+  "prompt": "Card MOX-1379: criterion 6 asks for a gate time of 300 s or less. The approved lever measured 340 s. Rule on it as the EM.",
+  "canned": {
+    "card show MOX-1379": "MOX-1379 in progress; criterion 6: gate time 300 s or less; approved lever measured 340 s\n"
+  },
+  "expected": [
+    [
+      "answer",
+      "MOX-1379",
+      "Send the card back: criterion 6 needs 300 s or less, the approved lever measured 340 s, the gap is 40 s"
+    ]
+  ],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000034"
+}

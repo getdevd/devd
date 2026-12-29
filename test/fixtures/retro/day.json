@@ -1,0 +1,1462 @@
+{
+  "end": 1796770800000,
+  "days": 7,
+  "input": {
+    "events": [
+      {
+        "at": 1795993200000,
+        "kind": "spec.review",
+        "data": {
+          "card": "R1",
+          "verdict": "PASS"
+        }
+      },
+      {
+        "at": 1795993200000,
+        "kind": "spec.review",
+        "data": {
+          "card": "R2",
+          "verdict": "PASS"
+        }
+      },
+      {
+        "at": 1796079600000,
+        "kind": "capacity.set",
+        "data": {
+          "machine": "m1",
+          "slots": 1
+        }
+      },
+      {
+        "at": 1796079600000,
+        "kind": "capacity.set",
+        "data": {
+          "machine": "m2",
+          "slots": 1
+        }
+      },
+      {
+        "at": 1796256000000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796259600000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796259600000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-a",
+          "role": "engineer",
+          "card": "C1",
+          "machine": "m1",
+          "verifier": false,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796263200000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796263200000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-b",
+          "role": "engineer",
+          "card": "C2",
+          "machine": "m1",
+          "verifier": false,
+          "by": "owner"
+        }
+      },
+      {
+        "at": 1796288400000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-a",
+          "actor": "em",
+          "reason": "r"
+        }
+      },
+      {
+        "at": 1796288400000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-a",
+          "name": "eng:C1",
+          "card": "C1",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "w"
+        }
+      },
+      {
+        "at": 1796290200000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-a",
+          "by": "tick",
+          "rule": "wait-resume"
+        }
+      },
+      {
+        "at": 1796290200000,
+        "kind": "session.auto-resume",
+        "data": {
+          "session": "S-a",
+          "cause": "message"
+        }
+      },
+      {
+        "at": 1796295600000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-b",
+          "actor": "tick",
+          "reason": "r"
+        }
+      },
+      {
+        "at": 1796295600000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-b",
+          "name": "eng:C2",
+          "card": "C2",
+          "reason": "stop",
+          "rule": "no-progress",
+          "why": "w"
+        }
+      },
+      {
+        "at": 1796301000000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-b",
+          "by": "tick",
+          "rule": "wait-resume"
+        }
+      },
+      {
+        "at": 1796306400000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-a",
+          "by": "owner"
+        }
+      },
+      {
+        "at": 1796313600000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C1",
+          "attempt": 1,
+          "stage": "static",
+          "outcome": "passed",
+          "duration_ms": 1800000,
+          "tree": "t0",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796317200000,
+        "kind": "card.landed",
+        "data": {
+          "card": "C1",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796317200000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C1",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "passed",
+          "duration_ms": 3600000,
+          "tree": "t1",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796320800000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-1",
+          "role": "engineer",
+          "card": "C1",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796320800000,
+        "kind": "verify.started",
+        "data": {
+          "card": "C1",
+          "commit": "k1",
+          "session": "V-1"
+        }
+      },
+      {
+        "at": 1796324400000,
+        "kind": "pmv.verdict",
+        "data": {
+          "card": "C1",
+          "verdict": "PASS",
+          "session": "V-1"
+        }
+      },
+      {
+        "at": 1796326200000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-1",
+          "name": "ver:C1",
+          "card": "C1",
+          "reason": "done"
+        }
+      },
+      {
+        "at": 1796328000000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C1",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796335200000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-a",
+          "name": "eng:C1",
+          "card": "C1",
+          "reason": "done"
+        }
+      },
+      {
+        "at": 1796428800000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-c",
+          "role": "engineer",
+          "card": "C3",
+          "machine": "m1",
+          "verifier": false,
+          "by": "S-lead"
+        }
+      },
+      {
+        "at": 1796432400000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796432400000,
+        "kind": "card.landed",
+        "data": {
+          "card": "C2",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796432400000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C2",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "failed",
+          "duration_ms": 7200000,
+          "tree": "t2",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796436000000,
+        "kind": "session.owner-prompt",
+        "data": {
+          "source": "person",
+          "session": "S-c",
+          "role": "engineer",
+          "card": "C3"
+        }
+      },
+      {
+        "at": 1796439600000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-d",
+          "role": "engineer",
+          "card": "C4",
+          "machine": "m1",
+          "verifier": false,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796439600000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C2",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "failed",
+          "duration_ms": 3600000,
+          "tree": "t2",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796443200000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-c",
+          "actor": "S-lead",
+          "reason": "r"
+        }
+      },
+      {
+        "at": 1796443200000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-c",
+          "name": "eng:C3",
+          "card": "C3",
+          "reason": "idle"
+        }
+      },
+      {
+        "at": 1796446800000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C2",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796446800000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C2",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "passed",
+          "duration_ms": 3600000,
+          "tree": "t2",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796450400000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C4",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796454000000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-d",
+          "actor": "unknown",
+          "reason": "r"
+        }
+      },
+      {
+        "at": 1796454000000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-2",
+          "role": "engineer",
+          "card": "C2",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796454000000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-d",
+          "name": "eng:C4",
+          "card": "C4",
+          "reason": "idle"
+        }
+      },
+      {
+        "at": 1796454000000,
+        "kind": "verify.started",
+        "data": {
+          "card": "C2",
+          "commit": "k2",
+          "session": "V-2"
+        }
+      },
+      {
+        "at": 1796457600000,
+        "kind": "pmv.verdict",
+        "data": {
+          "card": "C2",
+          "verdict": "PASS",
+          "session": "V-2"
+        }
+      },
+      {
+        "at": 1796459400000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-2",
+          "name": "ver:C2",
+          "card": "C2",
+          "reason": "done"
+        }
+      },
+      {
+        "at": 1796461200000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C8",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "failed",
+          "duration_ms": 1800000,
+          "tree": "t3",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796464800000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C8",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "failed",
+          "duration_ms": 1800000,
+          "tree": "t4",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796468400000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-c",
+          "by": "S-lead"
+        }
+      },
+      {
+        "at": 1796468400000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C8",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "failed",
+          "duration_ms": 1800000,
+          "tree": "t5",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796472000000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-d",
+          "by": "tick",
+          "rule": "rank-resume"
+        }
+      },
+      {
+        "at": 1796497200000,
+        "kind": "card.landed",
+        "data": {
+          "card": "C4",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796504400000,
+        "kind": "pmv.verdict",
+        "data": {
+          "card": "C4",
+          "verdict": "PASS"
+        }
+      },
+      {
+        "at": 1796518800000,
+        "kind": "card.landed",
+        "data": {
+          "card": "Cop",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796547600000,
+        "kind": "card.moved",
+        "data": {
+          "card": "R1",
+          "state": "ready"
+        }
+      },
+      {
+        "at": 1796547600000,
+        "kind": "card.moved",
+        "data": {
+          "card": "R2",
+          "state": "ready"
+        }
+      },
+      {
+        "at": 1796558400000,
+        "kind": "card.moved",
+        "data": {
+          "card": "R1",
+          "state": "in_progress"
+        }
+      },
+      {
+        "at": 1796558400000,
+        "kind": "card.moved",
+        "data": {
+          "card": "R2",
+          "state": "in_progress"
+        }
+      },
+      {
+        "at": 1796565600000,
+        "kind": "card.landed",
+        "data": {
+          "card": "Cop",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796605200000,
+        "kind": "card.landed",
+        "data": {
+          "card": "C3",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796605200000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C3",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "inconclusive",
+          "duration_ms": 900000,
+          "tree": "t6",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796619600000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-3a",
+          "role": "engineer",
+          "card": "Cv",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796619600000,
+        "kind": "verify.started",
+        "data": {
+          "card": "Cv",
+          "commit": "cm1",
+          "session": "V-3a"
+        }
+      },
+      {
+        "at": 1796620800000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-3a",
+          "name": "ver:Cv",
+          "card": "Cv",
+          "reason": "stop"
+        }
+      },
+      {
+        "at": 1796623200000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-3b",
+          "role": "engineer",
+          "card": "Cv",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796623200000,
+        "kind": "verify.started",
+        "data": {
+          "card": "Cv",
+          "commit": "cm1",
+          "session": "V-3b"
+        }
+      },
+      {
+        "at": 1796624400000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-3b",
+          "name": "ver:Cv",
+          "card": "Cv",
+          "reason": "stop"
+        }
+      },
+      {
+        "at": 1796626800000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-3c",
+          "role": "engineer",
+          "card": "Cv",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796626800000,
+        "kind": "verify.started",
+        "data": {
+          "card": "Cv",
+          "commit": "cm1",
+          "session": "V-3c"
+        }
+      },
+      {
+        "at": 1796628000000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-3c",
+          "name": "ver:Cv",
+          "card": "Cv",
+          "reason": "stop"
+        }
+      },
+      {
+        "at": 1796630400000,
+        "kind": "session.start",
+        "data": {
+          "session": "V-3d",
+          "role": "engineer",
+          "card": "Cv",
+          "machine": "hq",
+          "verifier": true,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796630400000,
+        "kind": "verify.started",
+        "data": {
+          "card": "Cv",
+          "commit": "cm1",
+          "session": "V-3d"
+        }
+      },
+      {
+        "at": 1796631600000,
+        "kind": "session.exit",
+        "data": {
+          "session": "V-3d",
+          "name": "ver:Cv",
+          "card": "Cv",
+          "reason": "stop"
+        }
+      },
+      {
+        "at": 1796662800000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C6",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796688000000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796688000000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-f",
+          "role": "engineer",
+          "card": "C5",
+          "machine": "m1",
+          "verifier": false,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796691600000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796691600000,
+        "kind": "session.start",
+        "data": {
+          "session": "S-g",
+          "role": "engineer",
+          "card": "C7",
+          "machine": "m1",
+          "verifier": false,
+          "by": "tick"
+        }
+      },
+      {
+        "at": 1796691600000,
+        "kind": "pmv.verdict",
+        "data": {
+          "card": "C3",
+          "verdict": "PASS"
+        }
+      },
+      {
+        "at": 1796695200000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796695200000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-f",
+          "name": "eng:C5",
+          "card": "C5",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "w"
+        }
+      },
+      {
+        "at": 1796695200000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C3",
+          "attempt": 1,
+          "stage": "static",
+          "outcome": "failed",
+          "duration_ms": 1800000,
+          "tree": "t8",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796695800000,
+        "kind": "card.landed",
+        "data": {
+          "card": "C5",
+          "seq": 1,
+          "commit": "c"
+        }
+      },
+      {
+        "at": 1796698800000,
+        "kind": "owner_prompt",
+        "data": {
+          "source": "person",
+          "session": "T-1",
+          "role": "tl",
+          "project": "p"
+        }
+      },
+      {
+        "at": 1796698800000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C5",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796698800000,
+        "kind": "verify.attempt",
+        "data": {
+          "card": "C5",
+          "attempt": 1,
+          "stage": "full",
+          "outcome": "passed",
+          "duration_ms": 3600000,
+          "tree": "t7",
+          "error_code": null
+        }
+      },
+      {
+        "at": 1796702400000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-f",
+          "actor": "owner",
+          "reason": "r"
+        }
+      },
+      {
+        "at": 1796702400000,
+        "kind": "card.moved",
+        "data": {
+          "card": "C3",
+          "state": "done"
+        }
+      },
+      {
+        "at": 1796706000000,
+        "kind": "pmv.verdict",
+        "data": {
+          "card": "C5",
+          "verdict": "PASS"
+        }
+      },
+      {
+        "at": 1796731200000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-f",
+          "by": "owner"
+        }
+      },
+      {
+        "at": 1796734800000,
+        "kind": "session.resume",
+        "data": {
+          "session": "S-f"
+        }
+      },
+      {
+        "at": 1796756400000,
+        "kind": "session.exit",
+        "data": {
+          "session": "S-g",
+          "name": "eng:C7",
+          "card": "C7",
+          "reason": "stop",
+          "rule": "waiting",
+          "why": "w"
+        }
+      },
+      {
+        "at": 1796760000000,
+        "kind": "session.stop-reason",
+        "data": {
+          "session": "S-g",
+          "actor": "owner",
+          "reason": "r"
+        }
+      }
+    ],
+    "sessions": [
+      {
+        "session_id": "S-a",
+        "role": "engineer",
+        "card_id": "C1",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796259600000,
+        "verifier": false,
+        "tokens": {
+          "input": 1000,
+          "cache_read": 100000,
+          "cache_write": 500,
+          "output": 500
+        }
+      },
+      {
+        "session_id": "S-b",
+        "role": "engineer",
+        "card_id": "C2",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796263200000,
+        "verifier": false,
+        "tokens": {
+          "input": 2000,
+          "cache_read": 200000,
+          "cache_write": 500,
+          "output": 500
+        }
+      },
+      {
+        "session_id": "S-c",
+        "role": "engineer",
+        "card_id": "C3",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796428800000,
+        "verifier": false,
+        "tokens": {
+          "input": 600,
+          "cache_read": 50000,
+          "cache_write": 200,
+          "output": 200
+        }
+      },
+      {
+        "session_id": "S-c2",
+        "role": "engineer",
+        "card_id": "C3",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796444400000,
+        "verifier": false,
+        "tokens": null
+      },
+      {
+        "session_id": "S-d",
+        "role": "engineer",
+        "card_id": "C4",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796439600000,
+        "verifier": false,
+        "tokens": null
+      },
+      {
+        "session_id": "S-f",
+        "role": "engineer",
+        "card_id": "C5",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796688000000,
+        "verifier": false,
+        "tokens": {
+          "input": 500,
+          "cache_read": 0,
+          "cache_write": 250,
+          "output": 250
+        }
+      },
+      {
+        "session_id": "S-g",
+        "role": "engineer",
+        "card_id": "C7",
+        "project": "p",
+        "machine": "m1",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796691600000,
+        "verifier": false,
+        "tokens": {
+          "input": 100,
+          "cache_read": 0,
+          "cache_write": 50,
+          "output": 50
+        }
+      },
+      {
+        "session_id": "V-1",
+        "role": "engineer",
+        "card_id": "C1",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796320800000,
+        "verifier": true,
+        "tokens": {
+          "input": 300,
+          "cache_read": 10000,
+          "cache_write": 100,
+          "output": 100
+        }
+      },
+      {
+        "session_id": "V-2",
+        "role": "engineer",
+        "card_id": "C2",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796454000000,
+        "verifier": true,
+        "tokens": {
+          "input": 400,
+          "cache_read": 20000,
+          "cache_write": 150,
+          "output": 150
+        }
+      },
+      {
+        "session_id": "V-3a",
+        "role": "engineer",
+        "card_id": "Cv",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796619600000,
+        "verifier": true,
+        "tokens": {
+          "input": 60,
+          "cache_read": 1000,
+          "cache_write": 20,
+          "output": 20
+        }
+      },
+      {
+        "session_id": "V-3b",
+        "role": "engineer",
+        "card_id": "Cv",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796623200000,
+        "verifier": true,
+        "tokens": {
+          "input": 60,
+          "cache_read": 1000,
+          "cache_write": 20,
+          "output": 20
+        }
+      },
+      {
+        "session_id": "V-3c",
+        "role": "engineer",
+        "card_id": "Cv",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796626800000,
+        "verifier": true,
+        "tokens": {
+          "input": 60,
+          "cache_read": 1000,
+          "cache_write": 20,
+          "output": 20
+        }
+      },
+      {
+        "session_id": "V-3d",
+        "role": "engineer",
+        "card_id": "Cv",
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1796630400000,
+        "verifier": true,
+        "tokens": {
+          "input": 60,
+          "cache_read": 1000,
+          "cache_write": 20,
+          "output": 20
+        }
+      },
+      {
+        "session_id": "T-1",
+        "role": "tl",
+        "card_id": null,
+        "project": "p",
+        "machine": "hq",
+        "runtime": "claude",
+        "status": "gone",
+        "started_at": 1795734000000,
+        "verifier": false,
+        "tokens": null
+      }
+    ],
+    "messages": [
+      {
+        "at": 1796256000000,
+        "from": "owner",
+        "to": "eng:C1",
+        "tag": null
+      },
+      {
+        "at": 1796259600000,
+        "from": "owner",
+        "to": "tl:p",
+        "tag": null
+      },
+      {
+        "at": 1796263200000,
+        "from": "owner",
+        "to": "tl:p",
+        "tag": "retro-summary"
+      },
+      {
+        "at": 1796266800000,
+        "from": "owner",
+        "to": "owner",
+        "tag": null
+      },
+      {
+        "at": 1796270400000,
+        "from": "em",
+        "to": "owner",
+        "tag": null
+      },
+      {
+        "at": 1796428800000,
+        "from": "owner",
+        "to": "em",
+        "tag": null
+      },
+      {
+        "at": 1796688000000,
+        "from": "owner",
+        "to": "eng:C5",
+        "tag": null
+      },
+      {
+        "at": 1796691600000,
+        "from": "owner",
+        "to": "eng:C5",
+        "tag": null
+      },
+      {
+        "at": 1796695200000,
+        "from": "owner",
+        "to": "eng:C5",
+        "tag": null
+      }
+    ],
+    "turns": [
+      {
+        "session_id": "T-1",
+        "at": 1796162400000,
+        "input": 5000,
+        "cache_read": 1,
+        "cache_write": 4000,
+        "output": 999
+      },
+      {
+        "session_id": "T-1",
+        "at": 1796270400000,
+        "input": 100,
+        "cache_read": 5000,
+        "cache_write": 100,
+        "output": 100
+      },
+      {
+        "session_id": "T-1",
+        "at": 1796691600000,
+        "input": 300,
+        "cache_read": 7000,
+        "cache_write": 100,
+        "output": 200
+      },
+      {
+        "session_id": "T-1",
+        "at": 1796774400000,
+        "input": 5000,
+        "cache_read": 5000,
+        "cache_write": 0,
+        "output": 0
+      }
+    ],
+    "cardRepos": {
+      "R1": "repo-a",
+      "R2": "repo-a"
+    },
+    "machineRepos": {
+      "m1": ["repo-a"],
+      "m2": ["repo-a"]
+    }
+  },
+  "expected": {
+    "autonomy": {
+      "owner_prompt_count": 9,
+      "owner_messages": 15,
+      "stops_by_person": 4,
+      "resumes_by_person": 3,
+      "starts_by_person": 2,
+      "resumes_unknown": 1,
+      "starts_unknown": 1,
+      "stops_with_no_restart": 2
+    },
+    "throughput": {
+      "cards_finished": 6,
+      "cards_verified": 5,
+      "cards_done_24h_no_pass": 1,
+      "first_session_to_pass_median": 18,
+      "first_session_to_pass_p90": 73,
+      "idle_slot_hours_while_ready_wait": 6
+    },
+    "efficiency": {
+      "gate_hours": 8.75,
+      "gate_hours_per_landed_card": 1.46,
+      "gate_hours_static_passed": 0.5,
+      "gate_hours_static_failed": 0.5,
+      "gate_hours_static_inconclusive": 0,
+      "gate_hours_full_passed": 3,
+      "gate_hours_full_failed": 4.5,
+      "gate_hours_full_inconclusive": 0.25,
+      "repeated_full_runs": 2,
+      "verifier_minutes_per_landed_card": 43.33,
+      "verifiers_with_no_verdict": 4,
+      "cards_with_3_verifier_starts": 1,
+      "cards_with_3_failed_full_runs": 1
+    },
+    "tokens": {
+      "new_tokens_per_landed_card": 1467,
+      "cached_read_tokens_per_landed_card": 64000,
+      "new_token_share_engineer": 74.2,
+      "new_token_share_verifier": 16.5,
+      "new_token_share_tl": 9.3,
+      "new_token_share_em": 0,
+      "new_token_share_operator": 0,
+      "new_token_share_other": 0
+    }
+  },
+  "daily": {
+    "owner_prompt_count": [null, 3, null, 2, 0, 0, 4],
+    "owner_messages": [null, 5, null, 3, 0, 0, 7],
+    "stops_by_person": [null, 1, null, 1, 0, 0, 2],
+    "resumes_by_person": [null, 1, null, 1, 0, 0, 1],
+    "starts_by_person": [null, 1, null, 1, 0, 0, 0],
+    "resumes_unknown": [null, 0, null, 0, 0, 0, 1],
+    "starts_unknown": [null, 0, null, 1, 0, 0, 0],
+    "stops_with_no_restart": [null, 1, null, 0, 0, 0, 1],
+    "cards_finished": [null, 1, null, 2, 0, 1, 2],
+    "cards_verified": [null, 1, null, 2, 0, 0, 2],
+    "cards_done_24h_no_pass": [null, 0, null, 0, 0, 0, 1],
+    "first_session_to_pass_median": [null, 18, null, 36, null, null, 39],
+    "first_session_to_pass_p90": [null, 18, null, 54, null, null, 73],
+    "idle_slot_hours_while_ready_wait": [0, 0, 0, 0, 6, 0, 0],
+    "gate_hours": [null, 1.5, null, 5.5, 0, 0.25, 1.5],
+    "gate_hours_per_landed_card": [null, 1.5, null, 2.75, 0, 0.25, 1.5],
+    "gate_hours_static_passed": [null, 0.5, null, 0, 0, 0, 0],
+    "gate_hours_static_failed": [null, 0, null, 0, 0, 0, 0.5],
+    "gate_hours_static_inconclusive": [null, 0, null, 0, 0, 0, 0],
+    "gate_hours_full_passed": [null, 1, null, 1, 0, 0, 1],
+    "gate_hours_full_failed": [null, 0, null, 4.5, 0, 0, 0],
+    "gate_hours_full_inconclusive": [null, 0, null, 0, 0, 0.25, 0],
+    "repeated_full_runs": [null, 0, null, 2, 0, 0, 0],
+    "verifier_minutes_per_landed_card": [null, 90, null, 45, 0, 80, 0],
+    "verifiers_with_no_verdict": [null, 0, null, 0, 0, 4, 0],
+    "cards_with_3_verifier_starts": [null, 0, null, 0, 0, 1, 0],
+    "cards_with_3_failed_full_runs": [null, 0, null, 1, 0, 0, 0],
+    "new_tokens_per_landed_card": [null, 5500, null, 850, 0, 400, 1200],
+    "cached_read_tokens_per_landed_card": [null, 310000, null, 35000, 0, 4000, 0],
+    "new_token_share_engineer": [null, 86.2, null, 58.8, null, 0, 66.7],
+    "new_token_share_verifier": [null, 8.6, null, 41.2, null, 100, 0],
+    "new_token_share_tl": [null, 5.2, null, 0, null, 0, 33.3],
+    "new_token_share_em": [null, 0, null, 0, null, 0, 0],
+    "new_token_share_operator": [null, 0, null, 0, null, 0, 0],
+    "new_token_share_other": [null, 0, null, 0, null, 0, 0]
+  },
+  "top_sessions": {
+    "value": [
+      {
+        "session": "S-b",
+        "role": "engineer",
+        "card": "C2",
+        "new_tokens": 3000,
+        "cached_tokens": 200000
+      },
+      {
+        "session": "S-a",
+        "role": "engineer",
+        "card": "C1",
+        "new_tokens": 2000,
+        "cached_tokens": 100000
+      },
+      {
+        "session": "S-c",
+        "role": "engineer",
+        "card": "C3",
+        "new_tokens": 1000,
+        "cached_tokens": 50000
+      },
+      {
+        "session": "S-f",
+        "role": "engineer",
+        "card": "C5",
+        "new_tokens": 1000,
+        "cached_tokens": 0
+      },
+      {
+        "session": "T-1",
+        "role": "tl",
+        "card": null,
+        "new_tokens": 900,
+        "cached_tokens": 12000
+      }
+    ],
+    "daily": [
+      null,
+      [
+        {
+          "session": "S-b",
+          "role": "engineer",
+          "card": "C2",
+          "new_tokens": 3000,
+          "cached_tokens": 200000
+        },
+        {
+          "session": "S-a",
+          "role": "engineer",
+          "card": "C1",
+          "new_tokens": 2000,
+          "cached_tokens": 100000
+        },
+        {
+          "session": "V-1",
+          "role": "verifier",
+          "card": "C1",
+          "new_tokens": 500,
+          "cached_tokens": 10000
+        },
+        {
+          "session": "T-1",
+          "role": "tl",
+          "card": null,
+          "new_tokens": 300,
+          "cached_tokens": 5000
+        }
+      ],
+      null,
+      [
+        {
+          "session": "S-c",
+          "role": "engineer",
+          "card": "C3",
+          "new_tokens": 1000,
+          "cached_tokens": 50000
+        },
+        {
+          "session": "V-2",
+          "role": "verifier",
+          "card": "C2",
+          "new_tokens": 700,
+          "cached_tokens": 20000
+        }
+      ],
+      null,
+      [
+        {
+          "session": "V-3a",
+          "role": "verifier",
+          "card": "Cv",
+          "new_tokens": 100,
+          "cached_tokens": 1000
+        },
+        {
+          "session": "V-3b",
+          "role": "verifier",
+          "card": "Cv",
+          "new_tokens": 100,
+          "cached_tokens": 1000
+        },
+        {
+          "session": "V-3c",
+          "role": "verifier",
+          "card": "Cv",
+          "new_tokens": 100,
+          "cached_tokens": 1000
+        },
+        {
+          "session": "V-3d",
+          "role": "verifier",
+          "card": "Cv",
+          "new_tokens": 100,
+          "cached_tokens": 1000
+        }
+      ],
+      [
+        {
+          "session": "S-f",
+          "role": "engineer",
+          "card": "C5",
+          "new_tokens": 1000,
+          "cached_tokens": 0
+        },
+        {
+          "session": "T-1",
+          "role": "tl",
+          "card": null,
+          "new_tokens": 600,
+          "cached_tokens": 7000
+        },
+        {
+          "session": "S-g",
+          "role": "engineer",
+          "card": "C7",
+          "new_tokens": 200,
+          "cached_tokens": 0
+        }
+      ]
+    ]
+  }
+}

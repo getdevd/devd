@@ -1,0 +1,71 @@
+{
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "src/cli/tick.ts",
+      "line": 210,
+      "problem": "The paused pass calls the full session recovery path. That path can perform mechanical recovery while the fault pause is active, instead of limiting the pass to delivery.",
+      "fix": "Use a delivery-only mode of the existing recovery path while paused, and test that recovery cannot resume or spawn sessions.",
+      "criterion_ref": "C1",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A paused pass with a recoverable stopped session enters recoverSessionsLocked through deliverPending; the call does not select a delivery-only mode.",
+      "also": [
+        {
+          "file": "src/cli/tick.ts",
+          "line": 235
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "file": "src/tick/pass.ts",
+      "line": 117,
+      "problem": "Substring matching classifies genuine errors as deferrals when their messages contain a marker. Those failures do not count toward the fault-pause limit.",
+      "fix": "Preserve the typed deferral indication from the budget and quota sources through error handling, and classify by that indication.",
+      "criterion_ref": "C3",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A genuine failure with the message \"tracker failed: the pass budget ended unexpectedly\" is recorded as tick.deferral and never contributes to the pause limit.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/unit/tick/paused-delivery.test.ts",
+      "line": 142,
+      "problem": "The test named for 101 budget deferrals over passes directly calls recordError 101 times, then runs one empty pass. It does not exercise budget deferrals from cards across repeated tick passes, so it can pass when the real deferral path still trips the pause.",
+      "fix": "Drive multiple tick passes with at least 101 card budget refusals through the actual call path and assert their events and absence of a pause.",
+      "criterion_ref": "C2",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": [
+        {
+          "file": "test/unit/tick/paused-delivery.test.ts",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "file": "test/unit/tick/paused-delivery.test.ts",
+      "line": 187,
+      "problem": "The new tests check the limit but never run the required config command or verify that it records tick.resumed.",
+      "fix": "Run devd config set tick.paused false against the disposable store and assert the tick.resumed event.",
+      "criterion_ref": "C5",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    }
+  ]
+}

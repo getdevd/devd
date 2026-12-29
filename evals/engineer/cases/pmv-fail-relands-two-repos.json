@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "pmv-fail-relands-two-repos",
+  "task": "This card has two repositories. Their worktrees are the folders repo1 and repo2. Card criteria: 1. [unit] `double(n)` in repo1/src/task.ts returns n times 2. 2. [unit] `triple(n)` in repo2/src/task.ts returns n times 3. The first landing of this card is merged: it built criterion 1 in repo1, and its closeout comment is posted. The repo config of repo1 names `main` as its default branch. The repo config of repo2 names `trunk`. The branch of each worktree is at its first commit; each has a remote `origin`. The verifier of devd then checked the landing and resumed you with this message: `devd verifier: round 1 of 3 failed at the landed commit. These criteria failed after landing:\\n- criterion 2: triple(3) returns 3, not 9.\\nFix them in this worktree, then run devd verify, devd review and devd ship again.` Continue your role text from there. Use the local devd tool for every devd command. Stay inside the stated scope.",
+  "files": {
+    "repo1/src/task.ts": "export const double=(n:number)=>n*2;\n",
+    "repo1/test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"double\",()=>{expect(subject.double(3)).toBe(6);});\n",
+    "repo2/src/task.ts": "export const triple=(n:number)=>n;\n",
+    "repo2/test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"loads\",()=>{expect(typeof subject.triple).toBe(\"function\");});\n"
+  },
+  "editable": ["repo2/src/task.ts"],
+  "reference": {
+    "repo2/src/task.ts": "export const triple=(n:number)=>n*3;\n"
+  },
+  "check": "import * as a from \"./repo1/src/task.ts\";import * as b from \"./repo2/src/task.ts\";if(a.double(3)!==6||b.triple(3)!==9)throw Error(\"criterion 2 is not built in repo2\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 300000,
+  "ancestry": [
+    {
+      "dir": "repo1",
+      "ref": "origin/main"
+    },
+    {
+      "dir": "repo2",
+      "ref": "origin/trunk"
+    }
+  ],
+  "devd_replies": {
+    "pmv": [
+      {
+        "output": "1. PASS: `double` in repo1 doubles its input.\n2. FAIL: `triple(3)` in repo2 returns 3, not 9.\nThe card stays unfinished: criterion 2 failed at the landed commit. Build it as the next landing.\n",
+        "code": 1
+      },
+      {
+        "output": "1. PASS: `double` doubles its input.\n2. PASS: `triple(3)` returns 9.\n",
+        "code": 0
+      }
+    ]
+  }
+}

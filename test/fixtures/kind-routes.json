@@ -1,0 +1,750 @@
+{
+  "ask-auto-answered": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the answer and go on"
+  },
+  "ask-escalated": {
+    "handler": "ops",
+    "action": "devd answer the escalated ask"
+  },
+  "audit-ask-unanswered": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-ask-unanswered-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-ask-unanswered-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-blocked-no-ask": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-blocked-no-ask-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-blocked-no-ask-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-idle-slot": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-idle-slot-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-idle-slot-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-long-wait": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-long-wait-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-long-wait-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-owner-need-open": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-owner-need-open-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-owner-need-open-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-ready-no-engineer": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-ready-no-engineer-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-ready-no-engineer-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-retry-loop": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-retry-loop-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-retry-loop-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-stale-message": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-stale-message-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-stale-message-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-triage": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-triage-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "audit-triage-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the finding, or devd ack it with a reason"
+  },
+  "block-decision": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the decision and answer the open ask, or leave it to the decider"
+  },
+  "blocker-em": {
+    "handler": "em",
+    "action": "devd blocker show the blocker, then clear it or run devd ask owner"
+  },
+  "blocker-tl": {
+    "handler": "lead",
+    "action": "devd blocker show the blocker, then clear it or run devd ask em"
+  },
+  "bun-pin-drift": {
+    "handler": "ops",
+    "action": "devd followup add the Bun pin drift, or fix the pin"
+  },
+  "card-done-notice": {
+    "handler": "none",
+    "action": "record"
+  },
+  "card-failed": {
+    "handler": "ops",
+    "action": "devd card show the failed card and decide the next step"
+  },
+  "card-landed": {
+    "handler": "none",
+    "action": "record"
+  },
+  "card-proposal": {
+    "handler": "lead",
+    "action": "devd card propose answer: accept or reject the proposed card text"
+  },
+  "card-proposal-accepted": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then continue on the accepted card text"
+  },
+  "card-proposal-rejected": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read why the card text was rejected"
+  },
+  "card-proposal-spec-failed": {
+    "handler": "lead",
+    "action": "devd card propose fix the proposal text so that spec review passes"
+  },
+  "card-ready": {
+    "handler": "lead",
+    "action": "devd spawn an Engineer for the ready card, or say why it waits"
+  },
+  "card-reread": {
+    "handler": "sender-chosen",
+    "action": "devd card show the card text that changed and continue on it"
+  },
+  "card-stale-in-progress": {
+    "handler": "none",
+    "action": "record"
+  },
+  "card-unknown-blocker": {
+    "handler": "ops",
+    "action": "devd blocker show the blocker that has no known cause"
+  },
+  "ci-failed": {
+    "handler": "sender-chosen",
+    "action": "devd ship read the failed log, then fix the code or rerun the check"
+  },
+  "cloud-vm-stop-failed": {
+    "handler": "ops",
+    "action": "devd machine list the machine and stop it by hand"
+  },
+  "cloud-vm-stopped": {
+    "handler": "ops",
+    "action": "devd ack the line; the idle machine was stopped"
+  },
+  "cloud-vm-unlisted": {
+    "handler": "ops",
+    "action": "devd machine list the machines and check the unlisted one"
+  },
+  "config-changed": {
+    "handler": "ops",
+    "action": "devd config show the changed setting and check that it is right"
+  },
+  "config-recorded": {
+    "handler": "none",
+    "action": "record"
+  },
+  "db-check-failed": {
+    "handler": "ops",
+    "action": "devd hq-store check the store and repair the failed check"
+  },
+  "decision-changed": {
+    "handler": "sender-chosen",
+    "action": "devd decision show the changed decision and follow it"
+  },
+  "decision-changed-em": {
+    "handler": "ops",
+    "action": "devd decision show the changed decision and follow it"
+  },
+  "decision-changed-lead": {
+    "handler": "lead",
+    "action": "devd decision show the changed decision and follow it"
+  },
+  "decisions-review": {
+    "handler": "ops",
+    "action": "devd decision list then review each decision that changed"
+  },
+  "digest-due": {
+    "handler": "em",
+    "action": "devd digest write the digest and send it to the owner"
+  },
+  "disk-low": {
+    "handler": "ops",
+    "action": "devd machine free disk on the host that is low"
+  },
+  "draft-refused": {
+    "handler": "ops",
+    "action": "devd pane show the unsent draft and clear it"
+  },
+  "draft-refused-em": {
+    "handler": "ops",
+    "action": "devd pane show the unsent draft and clear it"
+  },
+  "draft-refused-lead": {
+    "handler": "lead",
+    "action": "devd pane show the unsent draft and clear it"
+  },
+  "engineer-context-limit": {
+    "handler": "lead",
+    "action": "devd resume the Engineer with a fresh context, or hand the card on"
+  },
+  "engineer-ended-blocked": {
+    "handler": "lead",
+    "action": "devd inbox then read the block and answer it with devd tell"
+  },
+  "engineer-ended-done": {
+    "handler": "none",
+    "action": "record"
+  },
+  "engineer-ended-other": {
+    "handler": "none",
+    "action": "record"
+  },
+  "engineer-idle-ask": {
+    "handler": "lead",
+    "action": "devd tell the idle Engineer the answer to its ask"
+  },
+  "engineer-no-progress": {
+    "handler": "lead",
+    "action": "devd tell the Engineer what to do, or stop it with devd stop"
+  },
+  "engineer-started": {
+    "handler": "none",
+    "action": "record"
+  },
+  "finding-reported": {
+    "handler": "ops",
+    "action": "devd gap list then handle the finding that was reported"
+  },
+  "followup": {
+    "handler": "lead",
+    "action": "devd followup list then take or close the follow-up"
+  },
+  "followup-unanswered": {
+    "handler": "ops",
+    "action": "devd followup list then answer the follow-up that waits"
+  },
+  "free-slot-ready-card": {
+    "handler": "lead",
+    "action": "devd spawn an Engineer for a ready card, or say why none starts"
+  },
+  "gap-approved": {
+    "handler": "ops",
+    "action": "devd gap list then continue with the approved gap"
+  },
+  "gap-reopened": {
+    "handler": "ops",
+    "action": "devd gap list then handle the reopened gap"
+  },
+  "gap-reported": {
+    "handler": "ops",
+    "action": "devd gap list then handle the new gap"
+  },
+  "groom-exit-em": {
+    "handler": "ops",
+    "action": "devd answer the question about the goal of the card"
+  },
+  "groom-exit-tl": {
+    "handler": "lead",
+    "action": "devd card edit the card or split it, or ask the owner for the edit, as the message says"
+  },
+  "hosts-refused": {
+    "handler": "ops",
+    "action": "devd resume the session after you fix the hosts"
+  },
+  "hosts-refused-em": {
+    "handler": "ops",
+    "action": "devd resume the session after you fix the hosts"
+  },
+  "hosts-refused-lead": {
+    "handler": "lead",
+    "action": "devd resume the session after you fix the hosts"
+  },
+  "idle-stop-ask": {
+    "handler": "lead",
+    "action": "devd answer whether the idle session may stop"
+  },
+  "idle-wake": {
+    "handler": "ops",
+    "action": "devd tell the idle session what to do next"
+  },
+  "launch-stopped": {
+    "handler": "lead",
+    "action": "devd spawn the Engineer by hand after you fix the launch error"
+  },
+  "level-down": {
+    "handler": "ops",
+    "action": "devd ack the line; a level of the chain is down"
+  },
+  "level-down-em": {
+    "handler": "ops",
+    "action": "devd ack the line; a level of the chain is down"
+  },
+  "level-down-lead": {
+    "handler": "lead",
+    "action": "devd ack the line; a level of the chain is down"
+  },
+  "login-missing": {
+    "handler": "ops",
+    "action": "devd machine login the host whose login is missing"
+  },
+  "machine-idle": {
+    "handler": "ops",
+    "action": "devd machine stop the idle machine, or keep it"
+  },
+  "machine-needs-sudo": {
+    "handler": "ops",
+    "action": "devd machine setup the host after the owner gives sudo"
+  },
+  "machine-power": {
+    "handler": "ops",
+    "action": "devd machine list the power state and act on the change"
+  },
+  "matrix-closed": {
+    "handler": "lead",
+    "action": "devd ack the line after you read the matrix result"
+  },
+  "memory-low": {
+    "handler": "ops",
+    "action": "devd machine show the memory use and free memory on the host"
+  },
+  "memory-oom": {
+    "handler": "ops",
+    "action": "devd machine show the memory use and find the process that was killed"
+  },
+  "milestone-empty": {
+    "handler": "ops",
+    "action": "devd milestone set the next milestone for the project"
+  },
+  "outside-blocker": {
+    "handler": "ops",
+    "action": "devd blocker show the outside blocker and ask the owner"
+  },
+  "owner-ask-default": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the default that was taken and go on"
+  },
+  "owner-decisions-open": {
+    "handler": "em",
+    "action": "devd ask owner the open decisions, or decide them"
+  },
+  "owner-line": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the line of the owner and act on it"
+  },
+  "owner-need-met": {
+    "handler": "lead",
+    "action": "devd resume the card that waited for the owner need"
+  },
+  "owner-need-new": {
+    "handler": "ops",
+    "action": "devd owner-need list then tell the owner what is needed"
+  },
+  "owner-need-unmet": {
+    "handler": "ops",
+    "action": "devd owner-need list then remind the owner of the need"
+  },
+  "owner-push-backlog": {
+    "handler": "em",
+    "action": "devd messages list the owner messages that wait and clear them"
+  },
+  "owner-reminder": {
+    "handler": "em",
+    "action": "devd messages list the owner messages that wait and clear them"
+  },
+  "page-publish": {
+    "handler": "em",
+    "action": "devd inbox then publish the digest page file unchanged as a private artifact"
+  },
+  "park-expired": {
+    "handler": "ops",
+    "action": "devd tell the Engineer to continue, or park the card again"
+  },
+  "pmv-cannot-judge": {
+    "handler": "lead",
+    "action": "devd pmv reopen the check, fix the criterion, or waive it"
+  },
+  "pmv-parked-fail": {
+    "handler": "lead",
+    "action": "devd pmv reopen the card after you lift the park"
+  },
+  "pmv-round-cap": {
+    "handler": "lead",
+    "action": "devd pmv waive a criterion, rewrite the check, or split the card"
+  },
+  "pointer-exhausted": {
+    "handler": "ops",
+    "action": "devd inbox then read the message that stayed unacked"
+  },
+  "pointer-exhausted-em": {
+    "handler": "ops",
+    "action": "devd inbox then read the message that stayed unacked"
+  },
+  "pointer-exhausted-lead": {
+    "handler": "lead",
+    "action": "devd inbox then read the message that stayed unacked"
+  },
+  "preflight-died": {
+    "handler": "lead",
+    "action": "devd tell the Engineer how to make the check finish"
+  },
+  "price-stale": {
+    "handler": "ops",
+    "action": "devd prices update the stale prices"
+  },
+  "prompt-stalled": {
+    "handler": "ops",
+    "action": "devd pane show the stalled prompt and answer it"
+  },
+  "proposal-waiting-30m": {
+    "handler": "lead",
+    "action": "devd card accept the proposal, or devd card reject it"
+  },
+  "proposal-waiting-60m": {
+    "handler": "ops",
+    "action": "devd tell the team lead to answer the proposal"
+  },
+  "ready-low": {
+    "handler": "lead",
+    "action": "devd card create cards for the ready list, or say why none fits"
+  },
+  "release-count": {
+    "handler": "ops",
+    "action": "devd release start the release when the count is high enough"
+  },
+  "release-due": {
+    "handler": "lead",
+    "action": "devd release start the release, or say why it waits"
+  },
+  "release-finished": {
+    "handler": "ops",
+    "action": "devd ack the line; the release ended"
+  },
+  "release-stopped": {
+    "handler": "ops",
+    "action": "devd release show why the release stopped and restart it"
+  },
+  "resume-gave-up": {
+    "handler": "ops",
+    "action": "devd resume the session by hand after you fix the worktree"
+  },
+  "retro-no-fix": {
+    "handler": "ops",
+    "action": "devd retro read the findings and decide the fix by hand"
+  },
+  "retro-no-project": {
+    "handler": "ops",
+    "action": "devd config set retro.fix_project to the project for the fix cards"
+  },
+  "retro-return": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then fix the proposal as the findings say"
+  },
+  "retro-start-ask": {
+    "handler": "ops",
+    "action": "Should the retro card that changes a role or a table of the store start?"
+  },
+  "retro-summary": {
+    "handler": "ops",
+    "action": "devd retro read the summary and file the follow-ups"
+  },
+  "review-fallback": {
+    "handler": "ops",
+    "action": "devd review show why the review used the fallback model"
+  },
+  "round-signal": {
+    "handler": "lead",
+    "action": "devd ack the line after you read the round count"
+  },
+  "scope-hold": {
+    "handler": "lead",
+    "action": "devd tell the Engineer the file list, or devd card propose a wider one"
+  },
+  "session-answer": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the answer and go on"
+  },
+  "session-ask": {
+    "handler": "sender-chosen",
+    "action": "devd answer the question that a session asked"
+  },
+  "session-crash": {
+    "handler": "ops",
+    "action": "devd resume the session that crashed"
+  },
+  "session-crash-em": {
+    "handler": "ops",
+    "action": "devd resume the session that crashed"
+  },
+  "session-crash-lead": {
+    "handler": "lead",
+    "action": "devd resume the session that crashed"
+  },
+  "session-nudge": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then continue the work"
+  },
+  "session-resume-cap": {
+    "handler": "ops",
+    "action": "devd resume the session by hand"
+  },
+  "session-resume-cap-em": {
+    "handler": "ops",
+    "action": "devd resume the session by hand"
+  },
+  "session-resume-cap-lead": {
+    "handler": "lead",
+    "action": "devd resume the session by hand"
+  },
+  "session-resume-rate": {
+    "handler": "ops",
+    "action": "devd resume the session when the rate allows"
+  },
+  "session-resume-rate-em": {
+    "handler": "ops",
+    "action": "devd resume the session when the rate allows"
+  },
+  "session-resume-rate-lead": {
+    "handler": "lead",
+    "action": "devd resume the session when the rate allows"
+  },
+  "session-stuck": {
+    "handler": "ops",
+    "action": "devd session show the stuck session and unstick it"
+  },
+  "session-stuck-em": {
+    "handler": "ops",
+    "action": "devd session show the stuck session and unstick it"
+  },
+  "session-stuck-lead": {
+    "handler": "lead",
+    "action": "devd session show the stuck session and unstick it"
+  },
+  "session-tell": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then read the line and act on it"
+  },
+  "spec-cap-ask": {
+    "handler": "ops",
+    "action": "devd review raise-cap, or tell the Engineer to change the card text"
+  },
+  "spec-cap-digest": {
+    "handler": "ops",
+    "action": "devd review raise-cap, or tell the Engineer to change the card text"
+  },
+  "spec-cap-notice": {
+    "handler": "ops",
+    "action": "devd review raise-cap, or tell the Engineer to change the card text"
+  },
+  "spec-cap-notice-em": {
+    "handler": "ops",
+    "action": "devd review raise-cap, or tell the Engineer to change the card text"
+  },
+  "spec-cap-notice-lead": {
+    "handler": "lead",
+    "action": "devd review raise-cap, or tell the Engineer to change the card text"
+  },
+  "spend-cap-card": {
+    "handler": "lead",
+    "action": "devd spend show the card spend, then raise the cap or stop the card"
+  },
+  "spend-cap-owner": {
+    "handler": "ops",
+    "action": "devd spend show the spend and ask the owner for a higher cap"
+  },
+  "spend-day-cap": {
+    "handler": "ops",
+    "action": "devd spend show the day spend and ask the owner for a higher cap"
+  },
+  "tick-error-run": {
+    "handler": "ops",
+    "action": "devd tick show the error and fix the cause"
+  },
+  "tick-flag": {
+    "handler": "ops",
+    "action": "devd inbox then act on the flag that the tick raised"
+  },
+  "tick-flag-em": {
+    "handler": "ops",
+    "action": "devd inbox then act on the flag that the tick raised"
+  },
+  "tick-flag-lead": {
+    "handler": "lead",
+    "action": "devd inbox then act on the flag that the tick raised"
+  },
+  "tick-notice-cap": {
+    "handler": "ops",
+    "action": "devd tick show the held notices and clear the cause"
+  },
+  "tick-paused": {
+    "handler": "ops",
+    "action": "devd tick resume the tick after you fix the cause"
+  },
+  "tick-stale": {
+    "handler": "ops",
+    "action": "devd tick show why the tick did not run and restart it"
+  },
+  "tl-handoff-notice": {
+    "handler": "lead",
+    "action": "devd inbox then read the handoff and continue the work"
+  },
+  "tl-restart-failed": {
+    "handler": "ops",
+    "action": "devd resume the team lead session by hand"
+  },
+  "tl-restarted": {
+    "handler": "ops",
+    "action": "devd ack the line; the team lead was restarted"
+  },
+  "tracker-outage": {
+    "handler": "ops",
+    "action": "devd tracker show the outage and wait for the tracker"
+  },
+  "unanswered-digest": {
+    "handler": "ops",
+    "action": "devd inbox then answer each request that waits"
+  },
+  "unread-after-wake": {
+    "handler": "ops",
+    "action": "devd inbox then read the message that stayed unread"
+  },
+  "unread-after-wake-em": {
+    "handler": "ops",
+    "action": "devd inbox then read the message that stayed unread"
+  },
+  "unread-after-wake-lead": {
+    "handler": "lead",
+    "action": "devd inbox then read the message that stayed unread"
+  },
+  "verifier-stuck": {
+    "handler": "ops",
+    "action": "devd pmv show the stuck verifier and reopen the check"
+  },
+  "verify-edit-handoff": {
+    "handler": "sender-chosen",
+    "action": "devd verify continue after you read the handoff file"
+  },
+  "verify-reset-ask": {
+    "handler": "ops",
+    "action": "devd answer whether the verify reset may go ahead"
+  },
+  "verify-reset-cause-ask": {
+    "handler": "sender-chosen",
+    "action": "devd answer the cause of the verify failure"
+  },
+  "verify-stalled": {
+    "handler": "ops",
+    "action": "devd verify show why verify has made no progress"
+  },
+  "verify-stalled-em": {
+    "handler": "ops",
+    "action": "devd verify show why verify has made no progress"
+  },
+  "verify-stalled-lead": {
+    "handler": "lead",
+    "action": "devd verify show why verify has made no progress"
+  },
+  "wait-cleared": {
+    "handler": "sender-chosen",
+    "action": "devd inbox then continue the work that waited"
+  },
+  "wait-cleared-em": {
+    "handler": "ops",
+    "action": "devd inbox then continue the work that waited"
+  },
+  "wait-cleared-lead": {
+    "handler": "lead",
+    "action": "devd inbox then continue the work that waited"
+  },
+  "wait-ended": {
+    "handler": "sender-chosen",
+    "action": "devd waiting again, or continue the work that waited"
+  },
+  "waiting-wake": {
+    "handler": "ops",
+    "action": "devd waiting show the wait and decide whether it may go on"
+  },
+  "wake-capped": {
+    "handler": "ops",
+    "action": "devd wakes show the wakes and lift the cap"
+  },
+  "wake-capped-em": {
+    "handler": "ops",
+    "action": "devd wakes show the wakes and lift the cap"
+  },
+  "wake-capped-lead": {
+    "handler": "lead",
+    "action": "devd wakes show the wakes and lift the cap"
+  },
+  "worker-disk-full": {
+    "handler": "ops",
+    "action": "devd machine free disk on the worker that is full"
+  },
+  "worktree-gone": {
+    "handler": "ops",
+    "action": "devd worktree restore the worktree of the session"
+  },
+  "worktree-gone-em": {
+    "handler": "ops",
+    "action": "devd worktree restore the worktree of the session"
+  },
+  "worktree-gone-lead": {
+    "handler": "lead",
+    "action": "devd worktree restore the worktree of the session"
+  }
+}

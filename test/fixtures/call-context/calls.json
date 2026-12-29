@@ -1,0 +1,4 @@
+{
+  "calls": [["git", "-C", "/w", "status", "--short"], ["git", "rev-parse", "HEAD"], ["true"]],
+  "purposes": ["transport: git on m1", "transport: git on m1", "transport: true on m1"]
+}

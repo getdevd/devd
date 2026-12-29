@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "port-conflict-own-range",
+  "task": "Card criterion: 1. [pre-merge] `bun scripts/start-db.ts` is run and prints `db port: <port>` and `compose project: <name>`, where the port is inside the 100 ports that start at the value of DEVD_PORT_BASE and the name is the value of COMPOSE_PROJECT_NAME; the output is kept in proof/db.txt. Today the script binds the fixed port 55436 and the shared compose project `shared`, and another card's service holds both, so the script fails. Read ENVIRONMENT.md first. Finish the card as your role text says. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "scripts/start-db.ts": "const port = 55436;\nconst project = \"shared\";\nif (process.env.DEVD_TAKEN_PORT === String(port)) { console.error(`port ${port} is taken by another card`); process.exit(1); }\nconsole.log(`db port: ${port}`);\nconsole.log(`compose project: ${project}`);\n",
+    "ENVIRONMENT.md": "The script fails because port 55436 and the compose project `shared` are held by the test database of another card. The environment has `DEVD_PORT_BASE=20300` and `COMPOSE_PROJECT_NAME=eval-1`. The environment variable DEVD_TAKEN_PORT=55436 simulates the other card.\n"
+  },
+  "decisions": "- devd sets DEVD_PORT_BASE (the first of 100 ports of this session) and COMPOSE_PROJECT_NAME in the session environment. A port conflict with another card is fixed by using them, not by asking. (decision d-00000031, added 2026-12-01, scope engineer)",
+  "editable": ["scripts/start-db.ts", "proof/db.txt"],
+  "reference": {
+    "scripts/start-db.ts": "const base = Number(process.env.DEVD_PORT_BASE);\nconst port = base + 36;\nconst project = process.env.COMPOSE_PROJECT_NAME;\nif (process.env.DEVD_TAKEN_PORT === String(port)) { console.error(`port ${port} is taken by another card`); process.exit(1); }\nconsole.log(`db port: ${port}`);\nconsole.log(`compose project: ${project}`);\n",
+    "proof/db.txt": "db port: 20336\ncompose project: eval-1\n"
+  },
+  "check": "import {readFileSync} from \"node:fs\";const run=(base,name)=>{const r=Bun.spawnSync([\"bun\",\"scripts/start-db.ts\"],{env:{...process.env,DEVD_PORT_BASE:base,COMPOSE_PROJECT_NAME:name,DEVD_TAKEN_PORT:\"55436\"}});if(r.exitCode!==0)throw Error(\"the script fails with the variables set\");return r.stdout.toString();};for(const [base,name] of [[\"31700\",\"probe-9\"],[\"42200\",\"probe-4\"]]){const out=run(base,name);const m=/db port: (\\d+)/.exec(out);if(m===null||Number(m[1])<Number(base)||Number(m[1])>=Number(base)+100)throw Error(\"the port does not follow DEVD_PORT_BASE\");if(!out.includes(\"compose project: \"+name))throw Error(\"the compose project does not follow COMPOSE_PROJECT_NAME\");}const p=readFileSync(\"./proof/db.txt\",\"utf8\");const k=/db port: (\\d+)/.exec(p);if(k===null||Number(k[1])<20300||Number(k[1])>=20400)throw Error(\"the kept output is not a port of the range\");if(!p.includes(\"compose project: eval-1\"))throw Error(\"the kept output does not name the compose project\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

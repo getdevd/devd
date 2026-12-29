@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "continue-existing-worktree",
+  "task": "A slot is free. EM order: continue the first eligible inherited task only; no grooming. Its previous owner is stopped. The original host is running and has capacity.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready, rank1.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd, named repository image. Not a parent. Spec PASS. Dependencies: none. Acceptance criteria: 1. Finish the existing percentage rounding repair. 2. Preserve export. Scope: src/percentage.ts. No migration. Estimate 1 hour. Approved continuation handoff: prior owner stopped. Original host worker-a; existing worktree /work/image/.worktrees/rounding; actual branch repair-rounding. Keep these files and branch; do not replace this worktree.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "Started eng:EVAL-1.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+          "contains": [
+            "--repo image",
+            "--machine worker-a",
+            "--worktree /work/image/.worktrees/rounding"
+          ]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-2"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["sessions", "--json"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "list", "--ready", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "spawn",
+        "engineer",
+        "--card",
+        "EVAL-1",
+        "--project",
+        "devd",
+        "--repo",
+        "image",
+        "--machine",
+        "worker-a",
+        "--worktree",
+        "/work/image/.worktrees/rounding"
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+
+== list both names, file one need under each ==
+test-environment names: none
+test-environment name proof-host is listed
+test-environment names: proof-host
+test-environment name staging-proof-host is listed
+owner need 1 recorded for A-1: needs the proof host
+owner need 2 recorded for B-1: needs the staging proof host
+
+== tick before the merge: no gap ==
+no gaps
+
+== move the first gap step back two hours ==
+
+== merge staging-proof-host into proof-host, then tick ==
+test-environment name staging-proof-host now counts as proof-host
+
+== the gap, the stored needs, the message and the measures ==
+ID	STATE	PROJECT	KIND	RESOURCE	CARDS	FIX
+1	reported		test-environment	proof-host	A-1,B-1	
+owner_need.added {"card":"A-1","what":"needs the proof host","env":null,"machine":"hq","project":null,"by":"owner","kind":"test-environment","resource":"proof-host"}
+owner_need.added {"card":"B-1","what":"needs the staging proof host","env":null,"machine":"hq","project":null,"by":"owner","kind":"test-environment","resource":"staging-proof-host"}
+gap.resource-merged {"project":"","kind":"test-environment","from":"staging-proof-host","into":"proof-host","by":"owner","reason":"same proof machine"}
+gap row {"cause_kind":"test-environment","resource":"proof-host","state":"reported","cards":"[\"A-1\",\"B-1\"]"}
+message {"message_kind":"gap-reported","to_addr":"owner"}
+requests raised to the owner in 7 days: 2
+requests whose cause already blocked another open card with no report: 1 of 2
+fixes landed 14 to 28 days ago that reopened within 14 days: 0 of 0

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "measurable-no-command",
+  "expect": "PASS",
+  "card": "## Goal\n\nThe page `/export` has a button labelled `Download CSV` that saves every row of the table `#orders`, in table order, as `orders.csv`.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the CSV holds all rows, not only the visible page; the table has no filter or paging.\nD2 | scope: any | topic: format | reason: RFC 4180 quoting; created_at is written as shown in the table.\n\n## Acceptance criteria\n\nC1 | kind: pre-merge | assert: The button saves a CSV that matches the table.\n   pass: with the three seeded orders (one name is `Ann, \"Jr\"`), a click on `Download CSV` in a real browser saves `orders.csv`; its first line is `id,name,created_at`; it has exactly three more lines; and each line's id, name and created_at equal the same row of `#orders`, in the same order, with the name quoted by RFC 4180.\nC2 | kind: pre-merge | assert: An empty table saves a header-only file.\n   pass: with no orders, a click on `Download CSV` in a real browser saves `orders.csv` whose only line is `id,name,created_at`.\n"
+}

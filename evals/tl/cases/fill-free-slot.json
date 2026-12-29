@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "name": "fill-free-slot",
+  "task": "A slot is free. EM order: start eligible ready work in ranked order only; no grooming. Only one slot is free.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready, rank1. EVAL-2 Ready, rank2.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd. Not a parent. Spec PASS. Dependencies: none. Acceptance criteria: 1. Fix percentage rounding. 2. Preserve export. Scope: src/percentage.ts. No migration. Estimate 1 hour.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-2"],
+      "results": [
+        {
+          "output": "EVAL-2 Ready. Project devd. Dependencies: EVAL-9 In Progress. Acceptance criteria: 1. Add the formatter after EVAL-9 lands. 2. Preserve public API. Scope: src/formatter.ts.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "Started eng:EVAL-1.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-2"],
+      "results": [
+        {
+          "output": "Comment recorded.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-2"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["sessions", "--json"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "list", "--ready", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["spawn", "engineer", "--card", "EVAL-1", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

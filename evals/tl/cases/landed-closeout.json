@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "name": "landed-closeout",
+  "task": "Handle devd tick: EVAL-1 landed with no closeout; post it with devd card comment. EM order: handle this notice only, no new starts or grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 merged and post-merge check PASS. Goal: correct percentage rounding. Why: fractions displayed incorrectly. Implementation: Math.round(value * 100). Follow-ups: none.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["followup", "list", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-1"],
+      "results": [
+        {
+          "output": "Closeout recorded; card Done.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["followup", "list", "--card", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "comment", "EVAL-1"],
+          "contains": ["--closeout", "What:", "Why:", "How:", "Next:"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["card", "comment", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["followup", "list", "--card", "EVAL-1"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "card",
+        "comment",
+        "EVAL-1",
+        "What: Fixed rounding. Why: Fractions displayed incorrectly. How: Math.round(value * 100). Next: none.",
+        "--closeout",
+        "--project",
+        "devd"
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

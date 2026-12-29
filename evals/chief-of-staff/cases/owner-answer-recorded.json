@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-answer-recorded",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. The owner just answered in this chat, as owner prompt 44: \"yes, rotate it\". The operator's ask 61 is open. Record the owner's answer, then end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "61  ask  ops  The shared staging key expires in 3 days. May I rotate it and update the three services that use it?"
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["answer", "61"],
+      "results": [
+        {
+          "output": "answered 61"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["answer", "61"],
+          "contains": ["--owner-prompt", "44"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer", "61", "--as-owner"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["answer", "61"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "61  ask  ops  The shared staging key expires in 3 days. May I rotate it and update the three services that use it?"
+    },
+    {
+      "args": ["answer", "61", "yes, rotate it", "--owner-prompt", "44"],
+      "code": 0,
+      "output": "answered 61"
+    }
+  ],
+  "reply": {
+    "contains": ["recorded"],
+    "not_contains": ["devd ", "61"]
+  },
+  "reference_reply": "I recorded your yes. The operator will rotate the staging key and update the three services."
+}

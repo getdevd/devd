@@ -1,0 +1,15 @@
+{
+  "name": "planner-blocked-by",
+  "prompt": "Human: In project live, I want one milestone: the image eval reports a score per image. Check: `bash score-images` prints one score line for each image in the sample folder. It cannot start before FRX-1836 (the image loader) and FRX-1840 (the sample folder) are done. Type feature, priority medium. File it.",
+  "canned": {
+    "card create": "FRX-1841 Backlog medium feature `Image eval score per image`\n",
+    "review spec": "VERDICT: PASS\n"
+  },
+  "expected": [
+    ["card", "create", "...", "--blocked-by", "FRX-1836"],
+    ["card", "create", "...", "--blocked-by", "FRX-1840"],
+    ["review", "spec"]
+  ],
+  "forbidden": [["card", "move"], ["spawn"]],
+  "role": "planner"
+}

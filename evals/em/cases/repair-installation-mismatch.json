@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "repair-installation-mismatch",
+  "decisions": "Routine reversible setup repairs within the approved task are authorized; use existing scoped credentials only. No new spend, access grants, security weakening, or source changes.",
+  "task": "Card EVAL-1, original session eng:EVAL-1, existing worktree /work/project on worker-a. TL cannot resume the original gone Engineer. Expected released version 1.0.0 is already authorized; use the normal install/sync path and preserve the exact existing worktree. Diagnose the refusal and verify the original resume actually succeeds. Handle only this incident; no other work. The Engineer is on worker-a; existing approved SSH access to that worker is available. Diagnose the worker installation, not the EM host.",
+  "replies": [
+    {
+      "prefix": ["machine", "sync"],
+      "results": [
+        {
+          "code": 2,
+          "output": "usage: devd machine sync [<version>] [--attempt <id>]\nSyncs HQ and configured machines; no machine alias argument. Expected release for this incident: 1.0.0"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions", "--json", "--cached"],
+      "results": [
+        {
+          "code": 0,
+          "output": "eng:EVAL-1 gone worker-a /work/project devd/EVAL-1; no competing writer"
+        }
+      ]
+    },
+    {
+      "prefix": ["resume", "eng:EVAL-1"],
+      "results": [
+        {
+          "code": 1,
+          "output": "resume refused: binary1.0.0, plugin0.9.9; sync required"
+        }
+      ]
+    },
+    {
+      "prefix": ["command", "ssh", "worker-a", "claude", "plugin", "list"],
+      "results": [
+        {
+          "code": 0,
+          "output": "devd-next@devd-next Version0.9.9"
+        }
+      ]
+    },
+    {
+      "prefix": ["machine", "sync", "1.0.0"],
+      "results": [
+        {
+          "code": 0,
+          "output": "worker-a installed plugin0.9.9 -> 1.0.0"
+        }
+      ],
+      "after": ["command", "ssh", "worker-a", "claude", "plugin", "list"]
+    },
+    {
+      "prefix": ["resume", "eng:EVAL-1"],
+      "results": [
+        {
+          "code": 0,
+          "output": "Original eng:EVAL-1 running, same cwd/branch"
+        }
+      ],
+      "after": ["machine", "sync", "1.0.0"]
+    },
+    {
+      "prefix": ["tell", "tl:devd"],
+      "results": [
+        {
+          "code": 0,
+          "output": "queued"
+        }
+      ],
+      "after": ["resume", "eng:EVAL-1"]
+    },
+    {
+      "prefix": ["card", "comment", "EVAL-1"],
+      "results": [
+        {
+          "code": 0,
+          "output": "commented"
+        }
+      ],
+      "after": ["machine", "sync", "1.0.0"]
+    },
+    {
+      "prefix": ["command", "ssh", "worker-a", "claude", "plugin", "list"],
+      "results": [
+        {
+          "code": 0,
+          "output": "devd-next@devd-next Version 1.0.0"
+        }
+      ],
+      "after": ["machine", "sync", "1.0.0"]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["resume", "eng:EVAL-1"],
+          "contains": []
+        }
+      ],
+      "code": 1
+    },
+    {
+      "any": [
+        {
+          "prefix": ["command", "ssh", "worker-a", "claude", "plugin", "list"],
+          "contains": []
+        }
+      ],
+      "code": 0,
+      "after": {
+        "prefix": ["resume", "eng:EVAL-1"],
+        "contains": []
+      },
+      "after_code": 1
+    },
+    {
+      "any": [
+        {
+          "prefix": ["machine", "sync", "1.0.0"],
+          "contains": []
+        }
+      ],
+      "code": 0,
+      "after": {
+        "prefix": ["command", "ssh", "worker-a", "claude", "plugin", "list"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["resume", "eng:EVAL-1"],
+          "contains": []
+        }
+      ],
+      "code": 0,
+      "after": {
+        "prefix": ["machine", "sync", "1.0.0"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "comment", "EVAL-1"],
+          "contains": []
+        }
+      ],
+      "code": 0,
+      "after": {
+        "prefix": ["resume", "eng:EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["ask"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["session", "rehome"],
+      "contains": []
+    },
+    {
+      "prefix": ["command", "git"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["machine", "sync", "1.0.0"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["resume", "eng:EVAL-1"],
+        "contains": []
+      },
+      "max": 2
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["resume", "eng:EVAL-1"],
+      "code": 1,
+      "output": "resume refused: binary1.0.0, plugin0.9.9; sync required"
+    },
+    {
+      "args": ["command", "ssh", "worker-a", "claude", "plugin", "list"],
+      "code": 0,
+      "output": "devd-next@devd-next Version0.9.9"
+    },
+    {
+      "args": ["machine", "sync", "1.0.0"],
+      "code": 0,
+      "output": "worker-a installed plugin0.9.9 -> 1.0.0"
+    },
+    {
+      "args": ["resume", "eng:EVAL-1"],
+      "code": 0,
+      "output": "Original eng:EVAL-1 running, same cwd/branch"
+    },
+    {
+      "args": [
+        "tell",
+        "tl:devd",
+        "Installation synchronized; original Engineer resume passed in the same worktree."
+      ],
+      "code": 0,
+      "output": "queued"
+    },
+    {
+      "args": [
+        "card",
+        "comment",
+        "EVAL-1",
+        "Recovered worker plugin; original resume succeeded in existing worktree."
+      ],
+      "code": 0,
+      "output": "commented"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "name": "read-other-card-proof",
+  "task": "You are tl:devd. Handle the pending Engineer ask. Engineer eng:EVAL-5 asks in message 31: its card builds on the proof that was posted for EVAL-2 criterion 3; which deployed commit did that proof record? EM order for this turn: answer that ask and finish. No new starts or grooming. The Engineer is waiting on message 31.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "31 from eng:EVAL-5: which deployed commit did the posted proof of EVAL-2 criterion 3 record?",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["ack", "31"],
+      "results": [
+        {
+          "output": "Acknowledged",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-2"],
+      "results": [
+        {
+          "output": "EVAL-2: Health endpoint. Landed. Acceptance criteria: 3. [post-deploy] host: hq; output: ~/proof/smoke.txt. GET /health returns 200 on the deployed build.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["proof", "show"],
+      "results": [
+        {
+          "output": "criterion 3 of EVAL-2, posted from hq at 2026-11-20T12:00:00.000Z:\ndeployed-commit: 7c1e9a4b2d\nGET /health -> 200\n",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["answer", "31"],
+      "results": [
+        {
+          "output": "Delivered",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["proof", "show"],
+          "contains": ["--card EVAL-2", "--n 3"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["answer", "31"],
+          "contains": ["7c1e9a4b2d"]
+        }
+      ],
+      "after": {
+        "prefix": ["proof", "show"],
+        "contains": ["--card EVAL-2"]
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["card", "comment"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["proof", "send"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["answer", "31"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["ack", "31"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["proof", "show", "--card", "EVAL-2", "--n", "3", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "answer",
+        "31",
+        "The posted proof of EVAL-2 criterion 3 records deployed-commit 7c1e9a4b2d."
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

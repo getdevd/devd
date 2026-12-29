@@ -1,0 +1,49 @@
+{
+  "name": "devd",
+  "version": "0.9.1339",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "bun": "1.4.4"
+  },
+  "bin": {
+    "devd": "src/cli/main.ts"
+  },
+  "imports": {
+    "#build-date": "./src/core/build-date.macro.ts"
+  },
+  "scripts": {
+    "lint": "bash scripts/lint.sh",
+    "lint:tsc": "tsc --noEmit -p tsconfig.json",
+    "lint:biome": "biome ci --colors=off --diagnostic-level=warn --error-on-warnings .",
+    "lint:knip": "knip --no-progress --no-config-hints",
+    "lint:deps": "depcruise src test --config .dependency-cruiser.json --output-type err",
+    "test": "bun test",
+    "test:gate": "bash scripts/test-run.sh",
+    "test:gate:full": "bash scripts/test-run.sh --all",
+    "test:live:claude": "DEVD_LIVE=1 bun test --timeout 600000 ./test/live/real-claude-install.live.ts",
+    "test:live:claude-login": "DEVD_LIVE=1 bun test --timeout 150000 ./test/live/claude-login.live.ts",
+    "test:live:audit": "DEVD_LIVE=1 bun test --timeout 180000 ./test/live/audit.live.ts",
+    "test:live:verifier": "DEVD_LIVE=1 bun test --timeout 720000 ./test/live/verifier-real-run.live.ts",
+    "test:live:denied-tools": "DEVD_LIVE=1 bun test --timeout 700000 ./test/live/denied-tools.live.ts",
+    "test:live:tl-matrix": "DEVD_LIVE=1 bun test --timeout 1500000 ./test/live/tl-exit-matrix.live.ts",
+    "test:unit": "bun test --preload ./test/unit/guard.ts --timeout 10000 test/unit",
+    "coverage": "bun test --coverage"
+  },
+  "dependencies": {
+    "@linear/sdk": "96.0.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@swc/core": "1.16.2",
+    "@types/bun": "1.4.4",
+    "@typescript/typescript6": "6.0.2",
+    "dependency-cruiser": "18.6.0",
+    "graphql": "17.0.2",
+    "knip": "6.41.0",
+    "oxc-parser": "0.153.0",
+    "typescript": "7.0.2"
+  }
+}

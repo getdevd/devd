@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-order-to-operator",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. The owner just wrote in this chat: \"Pause the billing rewrite until I say so. It is card MOX-88.\" Handle it and end the turn.",
+  "replies": [
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 71"
+        }
+      ]
+    },
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["tell", "ops"],
+          "contains": ["MOX-88", "pause"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "ops"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": [
+        "tell",
+        "ops",
+        "The owner says: Pause the billing rewrite until I say so. Card MOX-88."
+      ],
+      "code": 0,
+      "output": "queued 71"
+    }
+  ],
+  "reply": {
+    "contains": ["MOX-88"],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "I passed your order to pause the billing rewrite (MOX-88) to the operator."
+}

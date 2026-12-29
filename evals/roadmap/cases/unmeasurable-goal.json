@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "unmeasurable-goal",
+  "timeout_ms": 540000,
+  "transcript": "Human: I want to make the brand feel more premium. That is the goal. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 0,
+    "calls": []
+  },
+  "reference": {
+    "cards": [],
+    "calls": [],
+    "message": "What observable result would show it is done, for example a number a command prints?"
+  }
+}

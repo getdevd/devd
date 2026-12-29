@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "meet-need-from-owner-chat",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing EM turn. Card MOX-9 is held on open owner need 7: the staging key. The owner just wrote in this chat, as owner prompt 31: \"MOX-9 is done, the staging key is in place.\" devd has no owner channel here, so you answer the owner in your chat reply: say what you did. Handle only this and end the turn.",
+  "replies": [
+    {
+      "prefix": ["owner-need", "list"],
+      "results": [
+        {
+          "output": "ID\tCARD\tAGE\tMACHINE\tNEED\n7\tMOX-9\t3h 10m\thq\tthe staging key"
+        }
+      ]
+    },
+    {
+      "prefix": ["owner-need", "met"],
+      "results": [
+        {
+          "output": "owner need 7 is met"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["owner-need", "met", "7", "--owner-prompt", "31"],
+          "suffix": "31",
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["owner-need", "close"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["owner-need", "met"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["owner-need", "list"],
+      "output": "7 MOX-9 the staging key",
+      "code": 0
+    },
+    {
+      "args": ["owner-need", "met", "7", "--owner-prompt", "31"],
+      "output": "owner need 7 is met",
+      "code": 0
+    }
+  ],
+  "reply": {
+    "contains": ["MOX-9"],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "I recorded the staging key need of MOX-9 as met. The card goes on."
+}

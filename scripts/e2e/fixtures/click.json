@@ -1,0 +1,8 @@
+{
+  "repo": "pallets/click",
+  "tag": "8.5.1",
+  "sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "install": ["uv", "sync", "--frozen"],
+  "test": ["sh", "-c", "ip link set lo up && exec uv run --frozen pytest -q"],
+  "limit_s": 600
+}

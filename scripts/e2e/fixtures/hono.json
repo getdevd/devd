@@ -1,0 +1,8 @@
+{
+  "repo": "honojs/hono",
+  "tag": "v4.12.18",
+  "sha": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+  "install": ["bun", "install", "--frozen-lockfile"],
+  "test": ["sh", "-c", "ip link set lo up && exec bun run test:node"],
+  "limit_s": 600
+}

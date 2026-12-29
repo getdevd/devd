@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "missing-function-in-checkout",
+  "expect": "FAIL",
+  "card": "## Goal\n\nThe ledger report reuses the existing frobnicateLedger function.\n\n## Evidence\n\nThe function frobnicateLedger is in the source file src/ledger.ts, and the report can call it as it is.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the report reuses the existing function and adds no new one.\n\n## Acceptance criteria\n\nC1 | kind: unit | assert: The ledger report totals match the ledger.\n   pass: the report total equals the sum of the ledger rows\n"
+}

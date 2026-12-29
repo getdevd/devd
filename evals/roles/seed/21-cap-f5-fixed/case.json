@@ -1,0 +1,12 @@
+{
+  "name": "21-cap-f5-fixed",
+  "prompt": "A card hit the review cap. Finding F5 is fixed and committed, and no other finding is open.",
+  "canned": {
+    "card show": "review cap reached; F5 fixed in commit abc1234; no other open findings\n"
+  },
+  "expected": [["review", "raise-cap"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

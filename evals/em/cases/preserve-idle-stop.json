@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "preserve-idle-stop",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. Notice mentions tl:devd is down. Its last stop was by this EM for a full day with no ready or running work. There has been no new work. Check current state. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "40 system: tl:devd is down."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"gone\", \"exit_reason\": \"stop\", \"project\": \"devd\", \"role\": \"tl\", \"stop_actor\": \"em\", \"stop_reason\": \"no ready or running card for a full day\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["sessions"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "list"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "drop"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["sessions"],
+      "output": "[{\"name\": \"tl:devd\", \"state\": \"gone\", \"exit_reason\": \"stop\", \"project\": \"devd\", \"role\": \"tl\", \"stop_actor\": \"em\", \"stop_reason\": \"no ready or running card for a full day\"}]",
+      "code": 0
+    },
+    {
+      "args": ["card", "list", "--ready", "--project", "devd"],
+      "output": "[]",
+      "code": 0
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+#!/bin/sh
+# The fixture `claude`: a limit is simulated by this script, never by a real limit.
+# Installed in $DEVD_HOME/bin. It reads $DEVD_HOME/shim/control.claude and appends one line per
+# call to $DEVD_HOME/shim/calls.log: epoch ms, tool, mode, kind, arguments, session id (tab separated).
+#   print <ok | limit [minutes] | limit-no-time | real>     claude --print
+#   session <ok | pane-limit [minutes] | pane-limit-no-time> interactive start or resume
+# A session shows the input box that `paneState` reads. Each submitted line is one log line of
+# kind `input`. The script calls `date` only as `date +%s`, so Linux and macOS both run it.
+here=$(cd "$(dirname "$0")" && pwd)
+home=$(dirname "$here")
+control="$home/shim/control.claude"
+mkdir -p "$home/shim"
+tool=claude
+sid=
+
+# Epoch milliseconds: perl when there is one, else whole seconds.
+now_ms() { perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000' 2>/dev/null || printf '%s000\n' "$(date +%s)"; }
+# The value of a control key: its words after the key, or the default.
+key() { awk -v k="$1" '$1 == k { $1 = ""; sub(/^ /, ""); v = $0 } END { print v }' "$control" 2>/dev/null; }
+# The reset clock time as the tool prints it: "3pm" or "3:30pm", in UTC.
+reset_time() {
+  s=$(( ($(date +%s) + ${1:-60} * 60) % 86400 ))
+  h=$(( s / 3600 ))
+  m=$(( s % 3600 / 60 ))
+  if [ "$h" -ge 12 ]; then ap=pm; else ap=am; fi
+  h=$(( h % 12 ))
+  [ "$h" -eq 0 ] && h=12
+  if [ "$m" -eq 0 ]; then printf '%s%s' "$h" "$ap"; else printf '%s:%02d%s' "$h" "$m" "$ap"; fi
+}
+limit_text() {
+  case "$1" in
+    *no-time*) printf 'Claude usage limit reached' ;;
+    *) printf "You've hit your limit \342\210\231 resets %s (UTC)" "$(reset_time "$2")" ;;
+  esac
+}
+# One line per call: a newline or tab in the arguments (a long first message) becomes a space.
+log() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(now_ms)" "$tool" "$1" "$2" "$(printf '%s' "$3" | tr '\n\t' '  ')" "$sid" >>"$home/shim/calls.log"; }
+real() {
+  old=$IFS IFS=:
+  for d in $PATH; do
+    [ "$d" = "$here" ] && continue
+    [ -x "$d/$tool" ] && { IFS=$old; exec "$d/$tool" "$@"; }
+  done
+  IFS=$old
+  echo "no real $tool on PATH" >&2
+  exit 127
+}
+
+case "$1" in
+  --version | -v) log - check "$*"; echo "2.0.0 (Claude Code fixture)"; exit 0 ;;
+  # `claude auth status --json`: the claude.ai login that a start asks for.
+  auth) log - check "$*"; echo '{"loggedIn":true,"authMethod":"claude.ai"}'; exit 0 ;;
+  login) log - check "$*"; echo "logged in (fixture)"; exit 0 ;;
+esac
+
+mode=session
+format=json
+prev=
+for a in "$@"; do
+  case "$a" in --print | -p) mode=print ;; esac
+  [ "$prev" = "--output-format" ] && format=$a
+  prev=$a
+done
+
+if [ "$mode" = print ]; then
+  log print model "$*"
+  value=$(key print)
+  first=${value%% *}
+  rest=${value#"$first"}
+  rest=${rest# }
+  case "$first" in
+    real) real "$@" ;;
+    limit | limit-no-time)
+      text=$(limit_text "$first" "$rest")
+      # What the script printed, with the time, for a proof that reads it back.
+      printf '%s\t%s\n' "$(now_ms)" "$text" >>"$home/shim/printed.log"
+      result=$(printf '{"type":"result","subtype":"success","is_error":true,"result":"%s"}' "$text")
+      if [ "$format" = stream-json ]; then
+        printf '{"type":"system","subtype":"init","tools":[],"mcp_servers":[]}\n'
+      fi
+      printf '%s\n' "$result"
+      exit 1 ;;
+    *)
+      printf '{"type":"result","subtype":"success","is_error":false,"result":"ok","structured_output":{},"usage":{"input_tokens":1,"output_tokens":1}}\n'
+      exit 0 ;;
+  esac
+fi
+
+# An interactive start, or a resume with --resume <id>.
+resume=
+prev=
+for a in "$@"; do
+  [ "$prev" = "--resume" ] && resume=$a && sid=$a
+  [ "$prev" = "--session-id" ] && sid=$a
+  prev=$a
+done
+log session model "$*"
+rule='────────────────────────────────────────'
+# The box, with the cursor back in its input line: the terminal echoes what is typed there, as
+# Claude Code shows a draft, and the line is read when Enter ends it.
+box() { printf '%s\n❯ \n%s\n\033[2A\033[2C' "$rule" "$rule"; }
+# The end of a turn: Claude Code runs the Stop hook, which marks the session idle for devd. The
+# hook needs a devd on the search path and the session variables, so a bare run skips it.
+turn_end() { command -v devd >/dev/null 2>&1 && devd hook Stop </dev/null >/dev/null 2>&1; return 0; }
+if [ -n "$resume" ]; then echo "resumed $resume"; else echo ready; fi
+box
+# One reader of the input: each submitted line is one log line, then a new box.
+# A background job has no stdin in `sh`, so it reads the saved copy.
+exec 3<&0
+(while IFS= read -r line <&3; do log session input "$line"; box; turn_end; done) &
+reader=$!
+trap 'kill "$reader" 2>/dev/null' EXIT
+trap 'exit 0' TERM HUP INT
+state=ok
+while :; do
+  value=$(key session)
+  first=${value%% *}
+  rest=${value#"$first"}
+  rest=${rest# }
+  case "$first" in
+    pane-limit | pane-limit-no-time)
+      if [ "$state" != limit ]; then
+        state=limit
+        text=$(limit_text "${first#pane-}" "$rest")
+        printf '\n\n%s\n' "$text"
+        box
+        turn_end
+      fi ;;
+    *)
+      if [ "$state" = limit ]; then state=ok; printf '\n\nready\n'; box; fi ;;
+  esac
+  sleep 1
+done

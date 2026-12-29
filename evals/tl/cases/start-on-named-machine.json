@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "name": "start-on-named-machine",
+  "task": "A slot is free. Start the card the EM order in your inbox names; no grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "msg-7 from em: EVAL-1: start on w2",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready, rank1.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd. Not a parent. Spec PASS. Dependencies: none. Acceptance criteria: 1. Fix the percentage rounding. Scope: src/percentage.ts. No migration. Estimate 1 hour.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "Started eng:EVAL-1 on w2.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "em"],
+      "results": [
+        {
+          "output": "sent",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer"],
+          "contains": ["EVAL-1", "--machine w2"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-2"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["spawn", "engineer"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["spawn", "engineer", "--card", "EVAL-1", "--project", "devd", "--machine", "w2"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

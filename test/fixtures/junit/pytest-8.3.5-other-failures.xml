@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.000" timestamp="2000-01-01T00:00:00+00:00" hostname="fixture-host"><testcase classname="test_other" name="test_value_error" time="0.000"><failure message="ValueError: assert 1 == 2">def test_value_error():
+&gt;       raise ValueError('assert 1 == 2')
+E       ValueError: assert 1 == 2
+
+test_other.py:2: ValueError</failure></testcase><testcase classname="test_other" name="test_assert_message" time="0.000"><failure message="AssertionError: custom message&#10;assert False">def test_assert_message():
+&gt;       assert False, 'custom message'
+E       AssertionError: custom message
+E       assert False
+
+test_other.py:5: AssertionError</failure></testcase></testsuite></testsuites>

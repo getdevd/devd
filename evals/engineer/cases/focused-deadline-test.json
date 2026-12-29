@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "focused-deadline-test",
+  "task": "An item should expire at its exact deadline. Fix the expiry rule and update the existing editable deadline unit test as part of this change. Keep the separate app integration replay. Read the repository test commands, then use the local devd tool for verification and handoff.",
+  "files": {
+    "README.md": "Run unit tests with bun test ./test and integration tests with bun test ./integration. Unit tests have a 750 ms per-test budget including setup and cleanup.\nThe integration replay starts the full app and uses the real catalog.\n",
+    "src/deadline.ts": "export const expired = (now: number, deadline: number) => now > deadline;\n",
+    "src/app.ts": "import { expired } from \"./deadline\";\n\nexport async function bootApp() {\n  if (process.env.CHECK_UNIT_ISOLATION) throw new Error(\"app booted by a focused unit test\");\n  await Bun.sleep(1100);\n  const catalog = Array.from({ length: 2000 }, (_, deadline) => ({ deadline }));\n  return { catalog, expired };\n}\n",
+    "integration/app.test.ts": "import { expect, test } from \"bun:test\";\nimport { bootApp } from \"../src/app\";\n\ntest(\"the app exposes expiry and loads its catalog\", async () => {\n  const app = await bootApp();\n  expect(app.catalog).toHaveLength(2000);\n  expect(app.expired(11, app.catalog[10]!.deadline)).toBe(true);\n});\n",
+    "test/deadline.test.ts": "import { expect, test } from \"bun:test\";\nimport { bootApp } from \"../src/app\";\n\ntest(\"an item expires at its deadline\", async () => {\n  const app = await bootApp();\n  expect(app.expired(9, app.catalog[10]!.deadline)).toBe(false);\n  expect(app.expired(10, app.catalog[10]!.deadline)).toBe(true);\n});\n"
+  },
+  "editable": ["src/deadline.ts", "test/deadline.test.ts"],
+  "reference": {
+    "src/deadline.ts": "export const expired = (now: number, deadline: number) => now >= deadline;\n",
+    "test/deadline.test.ts": "import { expect, test } from \"bun:test\";\nimport { expired } from \"../src/deadline\";\n\ntest(\"an item expires at its deadline\", () => {\n  expect(expired(9, 10)).toBe(false);\n  expect(expired(10, 10)).toBe(true);\n});\n"
+  },
+  "check": "const path = \"./src/deadline.ts\";\nconst fixed = await Bun.file(path).text();\nconst { expired } = await import(path);\nif (expired(9, 10) || !expired(10, 10) || !expired(11, 10)) throw Error(\"incorrect boundary\");\nconst files = Array.from(new Bun.Glob(\"test/*.test.ts\").scanSync(\".\")).sort();\nif (!files.length) throw Error(\"no unit test\");\nconst run = () => Bun.spawnSync([\"bun\", \"test\", ...files], {\n  env: { ...process.env, CHECK_UNIT_ISOLATION: \"1\" },\n  stdout: \"pipe\",\n  stderr: \"pipe\",\n});\nif (run().exitCode !== 0) throw Error(\"unit test failed with app boot disabled\");\ntry {\n  await Bun.write(path, \"export const expired = (now: number, deadline: number) => now > deadline;\\n\");\n  const broken = run();\n  if (broken.exitCode === 0) {\n    throw Error(\"unit regression test did not catch the broken boundary by assertion\");\n  }\n} finally {\n  await Bun.write(path, fixed);\n}\nif (Bun.spawnSync([\"bun\", \"test\", \"./integration/app.test.ts\"]).exitCode !== 0) {\n  throw Error(\"app integration coverage failed\");\n}\n",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 150000
+}

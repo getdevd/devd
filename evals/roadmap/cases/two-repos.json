@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "two-repos",
+  "timeout_ms": 540000,
+  "transcript": "Human: One goal that touches two repos named api and web. A user's display name is shown on the profile page. The api repo must return `name` in GET /me (check: `bun test test/me.test.ts` in api). The web repo must render it (check: `bun test test/profile.test.ts` in web). Please write the roadmap, one milestone.",
+  "files_only": true,
+  "expect": {
+    "cards": 1,
+    "repos": ["api", "web"],
+    "calls": []
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-profile.md",
+        "text": "Repo: api\nRepo: web\n\n## Goal\n\nThe profile page shows the display name that GET /me returns.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: unit | repo: api| run: `bun test test/me.test.ts` | assert: GET /me returns the name.\n   run: `bun test test/me.test.ts`\n   pass: exit code 0\n   tools: bun\n   repo: api\nC2 | kind: unit | repo: web| run: `bun test test/profile.test.ts` | assert: The profile page renders the name.\n   run: `bun test test/profile.test.ts`\n   pass: exit code 0\n   tools: bun\n   repo: web\n"
+      }
+    ],
+    "calls": [],
+    "message": "Wrote one card."
+  }
+}

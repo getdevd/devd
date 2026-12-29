@@ -1,0 +1,116 @@
+{
+  "data": {
+    "issues": {
+      "nodes": [
+        {
+          "identifier": "A-1",
+          "title": "target",
+          "url": "https://linear.app/x/issue/A",
+          "sortOrder": -405423,
+          "priority": 0,
+          "state": {
+            "id": "00000000-0000-0000-0000-000000000000",
+            "name": "Backlog"
+          },
+          "inverseRelations": {
+            "nodes": [
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-11",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-10",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-9",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-8",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-7",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-6",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-5",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-4",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-3",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              },
+              {
+                "type": "blocks",
+                "issue": {
+                  "identifier": "B-2",
+                  "state": {
+                    "type": "completed"
+                  }
+                }
+              }
+            ],
+            "pageInfo": {
+              "hasNextPage": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

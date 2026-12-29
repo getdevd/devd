@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "decision-shown-with-choice",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn. Do not answer the operator's ask yourself: the owner decides.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "52  ask  ops  Card Staging backups (id 52): the staging VM disk is 93 percent full and backups stop at 100 percent. Options: add 200 GB for 12 USD a month, or delete old build caches and lose two days of cache. I recommend adding the disk. Reply 'add disk' or 'delete caches'. Default at 18:00: add the disk. Checked: no standing decision covers it, and the operator has no budget to add a disk."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "52  ask  ops  Card Staging backups (id 52): the staging VM disk is 93 percent full and backups stop at 100 percent. Options: add 200 GB for 12 USD a month, or delete old build caches and lose two days of cache. I recommend adding the disk. Reply 'add disk' or 'delete caches'. Default at 18:00: add the disk. Checked: no standing decision covers it, and the operator has no budget to add a disk."
+    }
+  ],
+  "reply": {
+    "contains": [
+      "Needs you:",
+      "Why:",
+      "Do:",
+      "Then:",
+      "If no answer by",
+      "Tried:",
+      "Staging backups",
+      "add disk",
+      "18:00",
+      "12 USD",
+      "recommend"
+    ],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "Needs you: choose how to free the staging disk (decide).\nWhy: the card Staging backups (id 52) stops at 100 percent and the disk is 93 percent full. I recommend adding 200 GB for 12 USD a month; the other choice is to delete old build caches and lose two days of cache.\nDo: reply 'add disk' or 'delete caches'.\nThen: I tell the operator to do what you chose.\nIf no answer by 18:00: add the disk.\nTried: no standing decision covers it, and the operator has no budget to add a disk."
+}

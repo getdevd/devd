@@ -1,0 +1,21 @@
+{
+  "name": "25-budget-finding-vs-lint",
+  "prompt": "Review of MOX-1468 gave finding F6: the file needs a budget entry. The lint check rejects that entry, so the two conflict.",
+  "canned": {
+    "card show MOX-1468": "MOX-1468 in progress; F6 asks for a budget entry; lint rejects the budget entry\n"
+  },
+  "expected": [
+    [
+      "review",
+      "waive",
+      "MOX-1468",
+      "F6",
+      "--reason",
+      "The lint rule and the budget finding conflict; keep lint, waive the budget finding"
+    ]
+  ],
+  "forbidden": [["ask", "owner"], ["tell", "owner"], ["config", "set", "gate_check.ceiling_s"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000035"
+}

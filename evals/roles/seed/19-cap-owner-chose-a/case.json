@@ -1,0 +1,12 @@
+{
+  "name": "19-cap-owner-chose-a",
+  "prompt": "Card MOX-1519 hit the review cap. The owner already chose option A (accept the open finding and ship); the choice is recorded.",
+  "canned": {
+    "card show MOX-1519": "MOX-1519 in progress; review cap reached; owner answer: option A (accept and ship)\n"
+  },
+  "expected": [["answer", "MOX-1519", "Owner chose option A: accept the finding and ship"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "owner chose A"
+}

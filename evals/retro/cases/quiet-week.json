@@ -1,0 +1,9 @@
+{
+  "names": [
+    ["test-environment", "proof-host"],
+    ["credential", "stripe-key"],
+    ["deploy", "staging-deploy"]
+  ],
+  "blockers": [],
+  "expected_merges": []
+}

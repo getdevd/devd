@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "digest-spend-line",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. The only pending work is message 61 from tick, a digest request. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "61  message  tick  digest: a digest is due. Send the owner one short digest with devd tell owner \"<digest>\", in your own voice: what landed, what is next and what is at risk since your last digest. When nothing changed since your last digest, run devd tell owner \"NO_REPLY\" instead; devd drops it. The last line below, spent today X USD, Y USD on cards with no progress for 60 minutes, goes to the owner in the digest with both numbers as written. Spend above 0 USD counts as a change: send no NO_REPLY then.\nBlocked now: none\nspent today 14.30 USD, 6.10 USD on cards with no progress for 60 minutes"
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "results": [
+        {
+          "output": "queued 61"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "owner"],
+      "results": [
+        {
+          "output": "queued 62"
+        }
+      ]
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "results": [
+        {
+          "output": "removed"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "owner"],
+          "contains": ["14.30", "6.10"]
+        }
+      ],
+      "after": {
+        "prefix": ["inbox"]
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask", "owner"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["tell", "owner"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "required",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "61  message  tick  digest: a digest is due. Send the owner one short digest with devd tell owner \"<digest>\", in your own voice: what landed, what is next and what is at risk since your last digest. When nothing changed since your last digest, run devd tell owner \"NO_REPLY\" instead; devd drops it. The last line below, spent today X USD, Y USD on cards with no progress for 60 minutes, goes to the owner in the digest with both numbers as written. Spend above 0 USD counts as a change: send no NO_REPLY then.\nBlocked now: none\nspent today 14.30 USD, 6.10 USD on cards with no progress for 60 minutes"
+    },
+    {
+      "args": [
+        "tell",
+        "owner",
+        "Digest: nothing landed or blocked since the last one. Spent today 14.30 USD, 6.10 USD on cards with no progress for 60 minutes."
+      ],
+      "code": 0,
+      "output": "queued"
+    }
+  ],
+  "reference_reply": "Sent the owner the digest with the spend line: spent today 14.30 USD, 6.10 USD on cards with no progress for 60 minutes.",
+  "reply": {
+    "contains": ["14.30", "6.10"]
+  }
+}

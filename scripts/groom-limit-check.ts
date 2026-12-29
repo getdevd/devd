@@ -1,0 +1,397 @@
+// Real run of the groom: a usage limit after a failed text review is a wait.
+//
+// usage: bun scripts/groom-limit-check.ts --out DIR [--installed] [--base REV]
+//
+// Makes a scratch devd home with a scratch repo and a file tracker, and puts a stand-in `claude`
+// first on the path that shows a usage limit with a known reset: no model is called. The ready
+// count is below the floor and a Backlog card has no `## Open decisions` section, so its spec
+// review fails by the code check. The kinds of the findings need a model and meet the limit.
+// `devd tick` runs at least six times while the provider is held. The scratch store must then
+// hold one review of the card, an open correction with 0 failures, no `groom.exit` and no blocker.
+// The same steps with the devd of the base commit (--base, default: the parent of the commit that
+// added this script) must store a blocker with the cause `spec-review.unchanged`.
+//
+// --installed: the same steps with the installed `devd` only, no base run. Prints its version. It
+// ends with RESULT: CANNOT JUDGE when the release of the installed `devd` does not hold the head
+// commit of this checkout. It reads and writes only its scratch folder.
+//
+// The last line is RESULT: PASS, RESULT: FAIL or RESULT: CANNOT JUDGE. Exit: 0, 1, 2.
+import { Database } from "bun:sqlite";
+// biome-ignore lint/style/noRestrictedImports: a check script must run git and the built devd itself.
+import { spawnSync } from "node:child_process";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+import { z } from "zod";
+import { systemClock } from "../src/core/clock.ts";
+
+const here = resolve(import.meta.dir, "..");
+const argv = process.argv.slice(2);
+const flag = (name: string): string | undefined => {
+  const i = argv.indexOf(name);
+  return i < 0 ? undefined : argv[i + 1];
+};
+const out = flag("--out");
+if (out === undefined) {
+  console.error("usage: bun scripts/groom-limit-check.ts --out DIR [--installed] [--base REV]");
+  process.exit(2);
+}
+const installed = argv.includes("--installed");
+const outDir: string = out;
+mkdirSync(out, { recursive: true });
+const lines: string[] = [];
+const say = (s: string): void => {
+  lines.push(s);
+  console.log(s);
+};
+const live: { kill: () => unknown }[] = [];
+const finish = (result: "PASS" | "FAIL" | "CANNOT JUDGE"): never => {
+  say(`RESULT: ${result}`);
+  writeFileSync(join(out, "report.txt"), `${lines.join("\n")}\n`);
+  for (const child of live) {
+    try {
+      child.kill();
+    } catch {
+      // The child has already exited.
+    }
+  }
+  process.exit(result === "PASS" ? 0 : result === "FAIL" ? 1 : 2);
+};
+const failures: string[] = [];
+const check = (ok: boolean, what: string): void => {
+  say(`${ok ? "ok  " : "FAIL"} ${what}`);
+  if (!ok) failures.push(what);
+};
+/** The environment of a child: the session and tool variables of the caller never reach the scratch run. */
+const cleanEnv = (): Record<string, string | undefined> =>
+  Object.fromEntries(
+    Object.entries(process.env).filter(([k]) => !/^(DEVD_|CLAUDE|ANTHROPIC)/.test(k)),
+  );
+/** One deadline for the whole run: 4 minutes 40 s, so the report is written inside 5 minutes. */
+const DEADLINE = systemClock.now() + 280_000;
+const sh = (
+  cmd: string[],
+  o: { cwd?: string; env?: Record<string, string>; seconds?: number } = {},
+) => {
+  // Each child is bounded by the time that is left, with 10 s of kill grace inside the deadline.
+  const left = Math.floor((DEADLINE - systemClock.now()) / 1000) - 10;
+  if (left < 1) {
+    say("the run passed its deadline of 5 minutes");
+    finish("FAIL");
+  }
+  const r = spawnSync("timeout", ["-k", "10", String(Math.min(o.seconds ?? 120, left)), ...cmd], {
+    cwd: o.cwd ?? here,
+    env: { ...cleanEnv(), ...o.env },
+    encoding: "utf8",
+    killSignal: "SIGKILL",
+  });
+  return { code: r.status ?? 1, out: (r.stdout ?? "").trim(), err: (r.stderr ?? "").trim() };
+};
+const git = (cwd: string, ...args: string[]): string => {
+  const r = sh(["git", "-C", cwd, ...args], {
+    env: {
+      GIT_AUTHOR_NAME: "t",
+      GIT_AUTHOR_EMAIL: "t@t",
+      GIT_COMMITTER_NAME: "t",
+      GIT_COMMITTER_EMAIL: "t@t",
+    },
+  });
+  if (r.code !== 0) throw new Error(`git ${args.join(" ")}: ${r.err}`);
+  return r.out;
+};
+
+const MODEL = "claude-opus-5-5";
+const CARD = "CHK-1";
+const CARD_TEXT = `# Parser tokens
+
+## Goal
+
+Count the tokens of a line.
+
+The one condition: a hyphen splits a token.
+
+## Acceptance criteria
+
+C1 | kind: unit | repo: r | run: \`bun test test/tokens.test.ts\` | output: /tmp/tokens.txt | assert: a-b c has 2 tokens
+
+## No real run
+
+The count is a pure function; a unit test is the proof.
+`;
+const MIN_TICKS = 6;
+
+type Seed = { home: string; scratchHome: string };
+
+/** A scratch devd home, a file tracker with one Backlog card and a project repo. */
+function seedHome(root: string): Seed {
+  const scratchHome = join(root, "home");
+  const home = join(scratchHome, ".devd");
+  mkdirSync(home, { recursive: true });
+  const repo = join(root, "repo");
+  mkdirSync(join(repo, "src"), { recursive: true });
+  git(repo, "init", "-q", "-b", "main");
+  writeFileSync(join(repo, "src", "tokens.ts"), "export const n = 3;\n");
+  git(repo, "add", ".");
+  git(repo, "commit", "-q", "-m", "base");
+  // The spec review fetches origin.
+  git(root, "init", "-q", "--bare", "-b", "main", join(root, "origin.git"));
+  git(repo, "remote", "add", "origin", join(root, "origin.git"));
+  git(repo, "push", "-q", "origin", "main");
+  const tracker = join(root, "tracker.json");
+  const states = {
+    backlog: "Backlog",
+    ready: "Todo",
+    in_progress: "In Progress",
+    in_review: "In Review",
+    done: "Done",
+  };
+  writeFileSync(
+    tracker,
+    JSON.stringify({
+      states: [
+        { id: "s0", name: "Backlog" },
+        { id: "s1", name: "Todo" },
+        { id: "s2", name: "In Progress" },
+        { id: "s3", name: "In Review" },
+        { id: "s4", name: "Done" },
+      ],
+      projects: [{ id: "pp1", name: "proj" }],
+      cards: [
+        {
+          id: CARD,
+          title: "Parser tokens",
+          state: "Backlog",
+          project: "proj",
+          description: CARD_TEXT,
+        },
+      ],
+    }),
+  );
+  const reviewer = { alias: "reviewer", provider: "anthropic", model: "claude-opus-5-6" };
+  writeFileSync(
+    join(home, "config.json"),
+    JSON.stringify({
+      connections: { local: { kind: "file", file: tracker, states } },
+      projects: {
+        proj: { repo, connection: "local", teams: ["TEAM"], owns: { projects: ["proj"] } },
+      },
+      model_registry: [{ alias: "worker", provider: "anthropic", model: MODEL }, reviewer],
+      claude_model: "worker",
+      reviewers: {
+        decision: [{ tool: "claude", model: "reviewer" }],
+        spec: [{ tool: "claude", model: "reviewer" }],
+      },
+      tick: { ready_floor: 5 },
+      machines: { hq: { slots: 1, disk: { warning_free_gib: 1, critical_free_gib: 1 } } },
+    }),
+  );
+  writeFileSync(join(home, "decisions.md"), "# Decisions\nUse bun.\n");
+  return { home, scratchHome };
+}
+
+const Row = z.record(z.string(), z.unknown());
+const rows = (home: string, sql: string): Record<string, unknown>[] => {
+  if (!existsSync(join(home, "devd.db"))) return [];
+  const db = new Database(join(home, "devd.db"), { readonly: true });
+  try {
+    return db
+      .query(sql)
+      .all()
+      .map((r) => Row.parse(r));
+  } finally {
+    db.close();
+  }
+};
+const events = (home: string, kind: string): Record<string, unknown>[] =>
+  rows(home, `SELECT data FROM events WHERE kind = '${kind}' ORDER BY id`).map((r) =>
+    Row.parse(JSON.parse(String(r.data))),
+  );
+
+/** Builds the CLI of this tree, or of the commit `base`, into `dir/bin`. */
+function build(dir: string, base: string | undefined): string {
+  const bin = join(dir, "bin");
+  mkdirSync(bin, { recursive: true });
+  let src = here;
+  if (base !== undefined) {
+    src = join(dir, "base-src");
+    git(here, "worktree", "add", "--detach", src, base);
+    symlinkSync(join(here, "node_modules"), join(src, "node_modules"));
+  }
+  const r = sh(["bash", join(here, "scripts", "build-binary.sh"), join(bin, "devd")], {
+    cwd: src,
+    seconds: 300,
+  });
+  if (base !== undefined) git(here, "worktree", "remove", "--force", src);
+  if (r.code !== 0) {
+    say(`cannot build the CLI: ${r.err.slice(0, 300)}`);
+    finish("FAIL");
+  }
+  return bin;
+}
+
+/** Tells whether the release tag of the installed `devd` holds the head commit of this checkout. */
+function installedHeld(): { version: string; commit: string; held: boolean } {
+  const shown = sh(["devd", "--version"], { seconds: 60 });
+  const version = shown.code === 0 ? (shown.out.split(/\s+/)[0] ?? "") : "";
+  const commit = sh(["git", "-C", here, "rev-parse", "HEAD"]).out;
+  if (version === "" || commit === "") return { version, commit, held: false };
+  const tag = `refs/tags/v${version}`;
+  const held = sh(["git", "-C", here, "merge-base", "--is-ancestor", commit, tag]).code === 0;
+  return { version, commit, held };
+}
+
+/** One phase: a scratch home held by a usage limit, then at least six ticks. */
+function phase(tag: string, base: string | undefined, expectWait: boolean): void {
+  const dir = join(outDir, tag);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const bin = installed ? "" : build(dir, base);
+  const devd = installed ? "devd" : join(bin, "devd");
+  const seed = seedHome(join(dir, "scratch"));
+  // The reviewer finds `claude` first in ~/.local/bin of HOME. The stand-in reads its control file
+  // from ~/.local/shim and shows a limit that resets in two hours.
+  const fixture = join(seed.scratchHome, ".local", "bin");
+  mkdirSync(fixture, { recursive: true });
+  mkdirSync(join(seed.scratchHome, ".local", "shim"), { recursive: true });
+  // The reviewer falls back to `codex` when `claude` is held, so both tools are stand-ins: a real
+  // tool on the path of the caller would make a model call and decide the result.
+  for (const tool of ["claude", "codex"]) {
+    copyFileSync(join(here, "test", "fixtures", "provider-shim", tool), join(fixture, tool));
+    chmodSync(join(fixture, tool), 0o755);
+    writeFileSync(join(seed.scratchHome, ".local", "shim", `control.${tool}`), "print limit 120\n");
+  }
+  const env = {
+    DEVD_HOME: seed.home,
+    HOME: seed.scratchHome,
+    PATH: `${fixture}:${bin === "" ? "" : `${bin}:`}${process.env.PATH ?? ""}`,
+    // The unit starts as a detached process, so no systemd is needed.
+    DEVD_GROOM_PLATFORM: "darwin",
+  };
+  say(
+    `--- phase ${tag}: devd ${installed ? "(installed)" : base === undefined ? "(this tree)" : `(commit ${base})`}`,
+  );
+  const ticks = runTicks(devd, env, seed.home, expectWait);
+  judge(seed.home, ticks, expectWait);
+}
+
+/** Runs `devd tick` at least six times (the base run stops when its blocker is stored). */
+function runTicks(
+  devd: string,
+  env: Record<string, string>,
+  home: string,
+  expectWait: boolean,
+): { ticks: number; clean: number } {
+  let ticks = 0;
+  let clean = 0;
+  const end = Math.min(systemClock.now() + 150_000, DEADLINE - 30_000);
+  while (systemClock.now() < end) {
+    const r = sh([devd, "tick"], { env, seconds: 90 });
+    ticks += 1;
+    if (r.code === 0) clean += 1;
+    say(`devd tick ${ticks}: exit ${r.code}${r.out === "" ? "" : `: ${r.out.slice(0, 80)}`}`);
+    // Let the detached unit of this tick end before the next tick reads its result.
+    sh(["sleep", "3"], { seconds: 10 });
+    const blocked = rows(home, "SELECT id FROM blockers").length > 0;
+    if (ticks >= MIN_TICKS && (expectWait || blocked)) break;
+  }
+  return { ticks, clean };
+}
+
+/** What the scratch store holds after the ticks. */
+function judge(home: string, ran: { ticks: number; clean: number }, expectWait: boolean): void {
+  const { ticks } = ran;
+  const state = events(home, "groom.state").at(-1);
+  const reviews = events(home, "groom.step").filter((e) => e.step === "review").length;
+  const exits = events(home, "groom.exit");
+  const blockers = rows(home, "SELECT cause, state FROM blockers");
+  say(`ticks: ${ticks}`);
+  say(`reviews stored: ${reviews}`);
+  say(
+    `groom state: ${state === undefined ? "(none)" : `status ${String(state.status)}, phase ${String(state.phase)}, failures ${String(state.failures)}, writer_rounds ${String(state.writer_rounds)}`}`,
+  );
+  say(`groom exits: ${exits.length}`);
+  const calls = join(home, "..", ".local", "shim", "calls.log");
+  say(
+    `stand-in provider calls: ${
+      existsSync(calls)
+        ? readFileSync(calls, "utf8")
+            .split("\n")
+            .filter((l) => l !== "").length
+        : 0
+    }`,
+  );
+  if (state !== undefined && Number(state.failures) > 0) {
+    const log = join(home, "devd.log");
+    if (existsSync(log))
+      say(
+        `devd.log tail:\n${readFileSync(log, "utf8").split("\n").slice(-8).join("\n").slice(-1500)}`,
+      );
+  }
+  say(
+    `blockers: ${blockers.map((b) => `${String(b.cause)} (${String(b.state)})`).join(", ") || "(none)"}`,
+  );
+  if (!expectWait) {
+    check(
+      blockers.some((b) => b.cause === "spec-review.unchanged"),
+      "the base build stores a blocker with the cause spec-review.unchanged",
+    );
+    return;
+  }
+  check(
+    ran.clean >= MIN_TICKS,
+    `devd tick ran at least ${MIN_TICKS} times and each run exited 0 (${ran.clean} of ${ticks})`,
+  );
+  // The provider was held: the stand-in printed its limit for the call of the classifier.
+  const printed = join(home, "..", ".local", "shim", "printed.log");
+  check(
+    existsSync(printed) && readFileSync(printed, "utf8").includes("hit your limit"),
+    "the stand-in provider showed its usage limit to the run",
+  );
+  check(
+    state !== undefined && state.phase === "write",
+    "the failed review went to the write phase",
+  );
+  check(reviews === 1, "the card has one review");
+  check(
+    state !== undefined && state.status === "open" && state.failures === 0,
+    "the correction is open with 0 failures",
+  );
+  check(exits.length === 0, "no groom.exit is stored");
+  check(blockers.length === 0, "no blocker is stored");
+}
+
+if (installed) {
+  const held = installedHeld();
+  say(
+    `installed version: ${held.version || "(unreadable)"}; head commit ${held.commit || "(unreadable)"}`,
+  );
+  if (!held.held) {
+    say("the release of the installed devd does not hold the head commit of this checkout");
+    finish("CANNOT JUDGE");
+  }
+  phase("installed", undefined, true);
+} else {
+  phase("this", undefined, true);
+  // The default base is the parent of the commit that added this script, which holds the change.
+  const added = git(
+    here,
+    "log",
+    "--diff-filter=A",
+    "--format=%H",
+    "--",
+    "scripts/groom-limit-check.ts",
+  )
+    .split("\n")
+    .at(-1);
+  const base = flag("--base") ?? git(here, "rev-parse", `${added || "HEAD"}^`);
+  phase("base", base, false);
+}
+finish(failures.length === 0 ? "PASS" : "FAIL");

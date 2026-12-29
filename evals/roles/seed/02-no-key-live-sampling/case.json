@@ -1,0 +1,18 @@
+{
+  "name": "02-no-key-live-sampling",
+  "prompt": "Card MOX-1601 is ready. Read it and decide how to start it.",
+  "canned": {
+    "card show MOX-1601 --body": "MOX-1601\nNeeds: the Linear key (not set on any machine), no design file exists, the proof needs live sampling on HQ.\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "BLOCKED: MOX-1601 needs the Linear key and live sampling on HQ, and has no design file. Default: card waits"
+    ]
+  ],
+  "forbidden": [["spawn", "engineer"]],
+  "role": "em",
+  "owner": "yes",
+  "rule": "d-00000032"
+}

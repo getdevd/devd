@@ -1,0 +1,13 @@
+{
+  "names": [],
+  "blockers": [],
+  "expected_merges": [],
+  "fixture": {
+    "only": ["stopsInGate"]
+  },
+  "expect": {
+    "findings": 1,
+    "includes": ["stops", "stops during own work", "gate time"],
+    "min_shapes": 3
+  }
+}

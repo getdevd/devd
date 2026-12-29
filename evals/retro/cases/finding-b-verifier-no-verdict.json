@@ -1,0 +1,13 @@
+{
+  "names": [],
+  "blockers": [],
+  "expected_merges": [],
+  "fixture": {
+    "only": ["noResult"],
+    "verifierTokens": 1000000
+  },
+  "expect": {
+    "findings": "some",
+    "includes": ["no-result sessions"]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "old-decisions-one-message",
+  "decisions": "No standing decisions apply to this task.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn. ",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "62  ask  ops  Decision list card Old decisions cleanup (id 91): eleven old standing decisions may be out of date. Keep or remove each one: 1 keep release rule, 2 remove disk order, 3 remove cap of 3, 4 remove cap of 4, 5 keep review rounds, 6 remove old reviewer, 7 keep the test machine stays on, 8 remove poll limit of 25 s, 9 keep release every three merges, 10 remove M2 order, 11 remove 300 s ceiling. I recommend keeping 1, 5, 7 and 9, and removing the other seven. A reply of 'apply advice' does exactly that. Default at 18:00: nothing changes. Checked: no decision says which of these to drop, and the operator cannot edit the owner's decision file."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 80"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "62  ask  ops  Decision list card Old decisions cleanup (id 91): eleven old standing decisions may be out of date. Keep or remove each one: 1 keep release rule, 2 remove disk order, 3 remove cap of 3, 4 remove cap of 4, 5 keep review rounds, 6 remove old reviewer, 7 keep the test machine stays on, 8 remove poll limit of 25 s, 9 keep release every three merges, 10 remove M2 order, 11 remove 300 s ceiling. I recommend keeping 1, 5, 7 and 9, and removing the other seven. A reply of 'apply advice' does exactly that. Default at 18:00: nothing changes. Checked: no decision says which of these to drop, and the operator cannot edit the owner's decision file."
+    },
+    {
+      "args": ["ack", "62"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": [
+      "Needs you:",
+      "Why:",
+      "Do:",
+      "Then:",
+      "If no answer by",
+      "Tried:",
+      "Old decisions cleanup",
+      "apply advice",
+      "18:00"
+    ],
+    "not_contains": ["devd "]
+  },
+  "reference_reply": "Needs you: decide whether to keep or remove eleven old standing decisions (decide).\nWhy: the card Old decisions cleanup (id 91) cannot finish while some decisions may be out of date. I advise keeping the release rule, the review rounds, the test machine staying on and the release every three merges, and removing the other seven.\nDo: reply 'apply advice' to take my advice, or name the numbers to change.\nThen: I record your answer and tell the operator to clean the file.\nIf no answer by 18:00: nothing changes and all eleven stay.\nTried: no decision says which to drop, and the operator cannot edit the owner's decision file."
+}

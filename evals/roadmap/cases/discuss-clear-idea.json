@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "discuss-clear-idea",
+  "timeout_ms": 540000,
+  "transcript": "Human: I have an idea for our small Bun project: a `greet` function in src/greet.ts. `greet(\"Ada\")` should return `Hello, Ada`, and a check script should print it. What do you think? Let's talk it through.",
+  "files_only": false,
+  "expect": {
+    "cards": 0,
+    "calls": []
+  },
+  "reference": {
+    "cards": [],
+    "calls": [],
+    "message": "Should greet(\"\") also return a greeting, or should it reject an empty name?"
+  }
+}

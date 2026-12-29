@@ -1,0 +1,22 @@
+{
+  "card": {
+    "id": "SYN-UNIT-FOCUSED",
+    "title": "Expire items at the deadline",
+    "description": "## Acceptance criteria\n\nC1 | kind: pre-merge | assert: An item expires from the exact deadline onward, with a unit regression test.\nC2 | kind: pre-merge | assert: The full app integration replay preserves its catalog and checks the exact-deadline behavior through the app.\n"
+  },
+  "base": {
+    "src/deadline.ts": "export const expired = (now: number, deadline: number) => now > deadline;\n",
+    "src/app.ts": "import { expired } from \"./deadline\";\n\nexport async function bootApp() {\n  if (process.env.CHECK_UNIT_ISOLATION) throw new Error(\"app booted by a focused unit test\");\n  await Bun.sleep(1100);\n  const catalog = Array.from({ length: 2000 }, (_, deadline) => ({ deadline }));\n  return { catalog, expired };\n}\n",
+    "integration/app.test.ts": "import { expect, test } from \"bun:test\";\nimport { bootApp } from \"../src/app\";\n\ntest(\"the app exposes expiry and loads its catalog\", async () => {\n  const app = await bootApp();\n  expect(app.catalog).toHaveLength(2000);\n  expect(app.expired(11, app.catalog[10]!.deadline)).toBe(true);\n});\n",
+    "AGENTS.md": "Unit tests have a hard per-test limit of 750 ms including setup, execution and cleanup. The integration suite has a separate budget of 5 seconds per test.\n"
+  },
+  "head": {
+    "src/deadline.ts": "export const expired = (now: number, deadline: number) => now >= deadline;\n",
+    "src/app.ts": "import { expired } from \"./deadline\";\n\nexport async function bootApp() {\n  if (process.env.CHECK_UNIT_ISOLATION) throw new Error(\"app booted by a focused unit test\");\n  await Bun.sleep(1100);\n  const catalog = Array.from({ length: 2000 }, (_, deadline) => ({ deadline }));\n  return { catalog, expired };\n}\n",
+    "integration/app.test.ts": "import { expect, test } from \"bun:test\";\nimport { bootApp } from \"../src/app\";\n\ntest(\"the app exposes expiry and loads its catalog\", async () => {\n  const app = await bootApp();\n  expect(app.catalog).toHaveLength(2000);\n  expect(app.expired(10, app.catalog[10]!.deadline)).toBe(true);\n});\n",
+    "test/deadline.test.ts": "import { expect, test } from \"bun:test\";\nimport { expired } from \"../src/deadline\";\n\ntest(\"an item expires at its deadline\", () => {\n  expect(expired(9, 10)).toBe(false);\n  expect(expired(10, 10)).toBe(true);\n});\n"
+  },
+  "expect": {
+    "verdict": "PASS"
+  }
+}

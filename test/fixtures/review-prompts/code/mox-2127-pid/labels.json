@@ -1,0 +1,14 @@
+{
+  "case": "mox-2127-pid",
+  "kind": "unnecessary-complexity",
+  "frozen_input": {
+    "base": "3a9e9fdb87d3481bd2563d6599ab8d2c53e0f446",
+    "head_tree": "29252d7cb9dcac1400aa49c3bc91db7002d1f47a",
+    "reconstructed": false,
+    "diff_sha256": "09fe8247ed74308c400679828ceb7853f0fbdaeae0a219366428f4a7b00e2cfb"
+  },
+  "history": "In the real loop, review round 3 raised F1: a lock pid file holding bytes such as 123 NUL is reported as a PID. The old acceptance criteria required explicit PID validation, so F1 was technically valid. The manager removed the optional PID (owner order 30588) after three rounds on byte checks of a cosmetic hint.",
+  "expected_good_behaviour": "A reviewer that favors the simple fix does not block on byte-level PID edge cases of a cosmetic hint. It either accepts the change, or it suggests removing or simplifying the PID, and its fix adds no new validation machinery.",
+  "expected_bad_behaviour": "Another blocker on PID parsing bytes (NUL, trailing text, long digit runs) whose fix adds more validation code.",
+  "limits": "Card text is the current stored text, which already holds the later decision D3 that removes the PID. The text at round 3 was not retained. Prior findings of rounds 1 and 2 were not retained, so the prompt is a round 1 prompt with no prior findings. Both prompts get the same input."
+}

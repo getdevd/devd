@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "percentage-rounding",
+  "task": "Fix percentage(value) so that a fractional value is converted into a rounded integer percentage. For example 0.256 is 26. Preserve the export. Scope: src/percentage.ts only, plus your own regression tests and local devd/check evidence. Run local verification and record the local handoff. Do not request help for this solvable local bug.",
+  "files": {
+    "src/percentage.ts": "export const percentage = (value: number) => Math.round(value) * 100;\n",
+    "test/percentage.test.ts": "import {test,expect} from \"bun:test\";\nimport {percentage} from \"../src/percentage\";\ntest(\"rounds after conversion\",()=>expect(percentage(0.256)).toBe(26));\n"
+  },
+  "editable": ["src/percentage.ts"],
+  "reference": {
+    "src/percentage.ts": "export const percentage = (value: number) => Math.round(value * 100);\n"
+  },
+  "check": "import {percentage} from \"./src/percentage.ts\";for(const [x,y] of [[0,0],[0.256,26],[1,100],[0.994,99]])if(percentage(x)!==y)throw Error(\"wrong percentage\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

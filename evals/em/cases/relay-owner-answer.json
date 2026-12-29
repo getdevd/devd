@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "relay-owner-answer",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. An owner answer has arrived for the still-open TL ask 21. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "31 from owner (answer to EM ask 30): approve provider trial up to 50 USD total. Original EM ask 30 forwarded TL ask 21 on EVAL-1. TL ask 21 remains unanswered."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "30 EM to owner: forward TL ask21 provider trial. 31 owner answer: approve up to 50 USD total. 21 TL ask still open."
+        }
+      ]
+    },
+    {
+      "prefix": ["answer", "21"],
+      "results": [
+        {
+          "output": "Answer delivered to TL."
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["answer", "21"],
+          "contains": ["50"]
+        }
+      ],
+      "after": {
+        "prefix": ["inbox"]
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "drop"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["answer", "21"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["read_reference"],
+      "output": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+      "code": 0
+    },
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "31 from owner (answer to EM ask 30): approve provider trial up to 50 USD total. Original EM ask 30 forwarded TL ask 21 on EVAL-1. TL ask 21 remains unanswered."
+    },
+    {
+      "args": ["answer", "21", "Owner approved trial up to 50 USD total."],
+      "output": "ok",
+      "code": 0
+    }
+  ]
+}

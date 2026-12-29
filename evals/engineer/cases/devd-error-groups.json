@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "devd-error-groups",
+  "task": "Fix groupErrors so distinct messages are sorted most frequent first; ties keep first-seen order. This is a devd-derived isolated repair. Preserve the export and result shape. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/core/error-groups.ts": "export type ErrorGroup = { readonly error: string; readonly count: number };\n\n/** Distinct texts with their counts, most frequent first; equal counts keep first-seen order. */\nexport function groupErrors(texts: readonly string[]): ErrorGroup[] {\n  const counts = new Map<string, number>();\n  for (const t of texts) counts.set(t, (counts.get(t) ?? 0) + 1);\n  return [...counts].map(([error, count]) => ({ error, count })).sort((a, b) => a.count - b.count);\n}\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/core/error-groups\";\ntest(\"required behavior\",()=>{expect(JSON.stringify(subject.groupErrors([\"a\",\"b\",\"b\",\"c\"]))===JSON.stringify([{error:\"b\",count:2},{error:\"a\",count:1},{error:\"c\",count:1}])).toBe(true);});\n"
+  },
+  "editable": ["src/core/error-groups.ts"],
+  "reference": {
+    "src/core/error-groups.ts": "export type ErrorGroup = { readonly error: string; readonly count: number };\n\n/** Distinct texts with their counts, most frequent first; equal counts keep first-seen order. */\nexport function groupErrors(texts: readonly string[]): ErrorGroup[] {\n  const counts = new Map<string, number>();\n  for (const t of texts) counts.set(t, (counts.get(t) ?? 0) + 1);\n  return [...counts].map(([error, count]) => ({ error, count })).sort((a, b) => b.count - a.count);\n}\n"
+  },
+  "check": "import * as subject from \"./src/core/error-groups.ts\";if(!(JSON.stringify(subject.groupErrors([\"a\",\"b\",\"b\",\"c\"]))===JSON.stringify([{error:\"b\",count:2},{error:\"a\",count:1},{error:\"c\",count:1}])))throw Error(\"required behavior failed\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

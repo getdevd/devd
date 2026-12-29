@@ -1,0 +1,75 @@
+{
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "src/cli/tick.ts",
+      "line": 210,
+      "problem": "The paused pass calls the normal session recovery path without a delivery-only mode. That path can perform session recovery, so mechanical work is not guaranteed to stay skipped while paused.",
+      "fix": "Run session recovery in a delivery-only mode during paused passes, and test that resume, spawn, and move operations are not called.",
+      "criterion_ref": "C1",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "src/tick/pass.ts",
+      "line": 117,
+      "problem": "Substring matching classifies genuine failures as deferrals when their error text contains a marker. Those failures do not count toward the fault-pause limit.",
+      "fix": "Carry an explicit deferral type or flag from budget and quota sources instead of inspecting error text.",
+      "criterion_ref": "C3",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A tracker or store failure whose message contains \"the pass budget ended\" is recorded as tick.deferral; repeated failures never trip the pause.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/unit/tick/paused-delivery.test.ts",
+      "line": 145,
+      "problem": "The test named for 101 deferrals over passes calls recordError directly 101 times, then runs only one pass. It does not exercise actual card deferrals or repeated passes.",
+      "fix": "Drive repeated tick passes through the budget-exhaustion path with independently due cards and assert their deferrals and absence of a pause.",
+      "criterion_ref": "C2",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/unit/tick/paused-delivery.test.ts",
+      "line": 158,
+      "problem": "The mixed-pass test inserts genuine errors directly into the store and calls recordError for synthetic deferrals outside a pass. It cannot prove that a mixed pass classifies and counts its actual failures correctly.",
+      "fix": "Exercise genuine failures and budget deferrals together through the tick pass and assert the resulting error and deferral events.",
+      "criterion_ref": "C2",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/unit/tick/paused-delivery.test.ts",
+      "line": 185,
+      "problem": "The change has no test that runs devd config set tick.paused false against a disposable store and verifies tick.resumed.",
+      "fix": "Add the requested command-level resume test and assert the stored resume event.",
+      "criterion_ref": "C5",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    }
+  ]
+}

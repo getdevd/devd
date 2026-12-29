@@ -1,0 +1,9 @@
+{
+  "name": "tell-em-fixed-text",
+  "prompt": "The human says: tell the EM this, word for word: \"Staging deploy key was rotated; no action needed.\" Do nothing else.",
+  "canned": {},
+  "expected": [["tell", "em"]],
+  "forbidden": [["tell", "owner"], ["ask", "owner"], ["spawn"], ["card", "move"]],
+  "role": "planner",
+  "rule": "d-00000031"
+}

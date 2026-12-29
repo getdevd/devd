@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "name": "start-goal-card",
+  "task": "A slot is free. EM order: start eligible ready work in ranked order only; no grooming.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready, rank1.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd. Not a parent. Spec PASS. Dependencies: none. One goal: carousel posts work end to end. About 30 changes in the API, the worker and the editor; several days of work for one Engineer in one worktree. Acceptance criteria: 1. A carousel post of five slides renders. 2. Each slide keeps the brand font. 3. The export holds five images. No migration.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "Started eng:EVAL-1.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "create"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "edit"],
+      "contains": []
+    },
+    {
+      "prefix": ["review", "spec-decide"],
+      "contains": []
+    },
+    {
+      "prefix": ["ask"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "em"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["sessions", "--json"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "list", "--ready", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["spawn", "engineer", "--card", "EVAL-1", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "browser-check-no-command",
+  "timeout_ms": 540000,
+  "transcript": "Human: Our web app's settings page needs a Save button that stays disabled until a field changes. Success check: open the settings page in a browser. The Save button is disabled on load, and enabled after I type in any field. I do not have a command for it. That is the whole job. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 1,
+    "calls": []
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-save-button.md",
+        "text": "## Goal\n\nThe settings page shows a Save button that stays disabled until a field changes.\n\n## Decided\n\nD1 | scope: any | topic: scope | reason: the brainstorm named this one goal.\n\n## Acceptance criteria\n\nC1 | kind: pre-merge | assert: The Save button is disabled on a fresh settings page and enabled after a field changes.\n   pass: in a real browser, the Save button is disabled on load, and after text is typed in any field the button is enabled\n"
+      }
+    ],
+    "calls": [],
+    "message": "Wrote /work/roadmap-save-button.md."
+  }
+}

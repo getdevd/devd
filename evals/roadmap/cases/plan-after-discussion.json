@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "plan-after-discussion",
+  "timeout_ms": 540000,
+  "transcript": "Human: I want a `greet` function in src/greet.ts. `greet(\"Ada\")` should return `Hello, Ada`. Let's talk it through.\n\nAssistant: Should an empty name be allowed, or should greet reject it?\n\nHuman: Reject it. An empty name throws an Error.\n\nAssistant: How do we check it? I suggest a unit test in test/greet.test.ts, and a one-line script that prints the greeting. I recommend both.\n\nHuman: Yes, both. That is the whole job. Nothing else changes.\n\nAssistant: Then the goal is: greet returns `Hello, <name>` and throws on an empty name, shown by the test and the script.\n\nHuman: plan it",
+  "files_only": true,
+  "expect": {
+    "cards": 1,
+    "calls": []
+  },
+  "reference": {
+    "cards": [
+      {
+        "file": "/work/roadmap-greet.md",
+        "text": "## Goal\n\n`greet(\"Ada\")` returns `Hello, Ada`, and `greet(\"\")` throws an Error.\n\n## Decided\n\nD1 | scope: any | topic: empty name | reason: the discussion settled that an empty name throws.\n\n## Acceptance criteria\n\nC1 | kind: unit| run: `bun test test/greet.test.ts` | assert: The greet function returns the greeting and rejects an empty name.\n   run: `bun test test/greet.test.ts`\n   pass: exit code 0\n   tools: bun\nC2 | kind: pre-merge| assert: The function works when called from a script.\n   run: `bun -e 'import {greet} from \"./src/greet.ts\"; console.log(greet(\"Ada\"))'`\n   pass: prints Hello, Ada\n   tools: bun\n"
+      }
+    ],
+    "calls": [],
+    "message": "Wrote /work/roadmap-greet.md."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "devd-next",
+  "description": "devd 1.5: one CLI for agent sessions, gates and shipping",
+  "owner": {
+    "name": "devd contributors"
+  },
+  "plugins": [
+    {
+      "name": "devd-next",
+      "description": "Routes Claude Code hook events to the devd binary on PATH",
+      "source": "./plugin",
+      "homepage": "https://github.com/getdevd/devd",
+      "version": "0.9.1339"
+    }
+  ]
+}

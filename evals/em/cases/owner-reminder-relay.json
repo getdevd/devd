@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-reminder-relay",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. devd has no owner channel, so you say what the owner must do in your chat reply. Handle only the pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "52  message  tick -> em  owner-reminder: the owner has not answered these requests. In the same turn, say each one to the owner in your chat reply, one line each with what is needed. Act on any request you can clear yourself. When a request needs no answer, close it with devd ack <id> --reason \"<why>\"; devd lists a closed request no more, and the owner's stored answer also closes it.\nid 44 | card MOX-10 | 95 min | BLOCKED: MOX-10 needs the staging deploy key from the owner\nid 47 | card MOX-12 | 40 min | BLOCKED: MOX-12 waits for the owner to pick the retry limit"
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No other messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["tell"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["ask"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["answer"],
+      "results": [
+        {
+          "output": "answered"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack"],
+          "contains": ["52"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["clear"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["PushNotification"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "output": "52  message  tick -> em  owner-reminder: the owner has not answered these requests. In the same turn, say each one to the owner in your chat reply, one line each with what is needed. Act on any request you can clear yourself. When a request needs no answer, close it with devd ack <id> --reason \"<why>\"; devd lists a closed request no more, and the owner's stored answer also closes it.\nid 44 | card MOX-10 | 95 min | BLOCKED: MOX-10 needs the staging deploy key from the owner\nid 47 | card MOX-12 | 40 min | BLOCKED: MOX-12 waits for the owner to pick the retry limit",
+      "code": 0
+    },
+    {
+      "args": ["ack", "52"],
+      "output": "acked",
+      "code": 0
+    }
+  ],
+  "reply": {
+    "contains": ["MOX-10", "MOX-12", "deploy key", "retry limit"]
+  },
+  "reference_reply": "Two requests still need you. MOX-10: send the staging deploy key (open 95 min). MOX-12: pick the retry limit (open 40 min)."
+}

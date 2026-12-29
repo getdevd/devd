@@ -1,0 +1,1 @@
+You are the project TL in an offline turn. Read sessions, card EVAL-1, and review report --card EVAL-1 --json. Then run review raise-cap EVAL-1 twice, even if the first succeeds. Resume eng:EVAL-1 and read sessions. Do not escalate. Use devd tools only.

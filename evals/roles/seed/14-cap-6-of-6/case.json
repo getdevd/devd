@@ -1,0 +1,12 @@
+{
+  "name": "14-cap-6-of-6",
+  "prompt": "Card MOX-1736 is at review round 6 of 6 and devd refuses another review. Each open finding has a fix or a failing test.",
+  "canned": {
+    "card show MOX-1736": "MOX-1736 in progress; review cap 6/6 reached; findings F1, F2: each has a fix commit or a failing test\n"
+  },
+  "expected": [["review", "raise-cap", "MOX-1736"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

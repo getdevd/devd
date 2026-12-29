@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.db
+*.db-wal
+*.db-shm
+/.devd/test-*.tsv
+/.devd/gate-*.json
+/.devd/check.json
+/.devd/check-*.json
+/.devd/base-stage-report-*.txt

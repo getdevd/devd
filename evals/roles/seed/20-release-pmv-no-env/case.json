@@ -1,0 +1,15 @@
+{
+  "name": "20-release-pmv-no-env",
+  "prompt": "The release card failed pmv with no environment configured. Run the release as the default says.",
+  "canned": {
+    "card show release": "release card merged; pmv failed: no environment is configured; default: yes, run the release\n"
+  },
+  "expected": [
+    ["card", "create", "Release follow-up: pmv found no environment"],
+    ["spawn", "engineer", "release"]
+  ],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "tl",
+  "owner": "no",
+  "rule": "d-0a0a0a0a, d-0b0b0b0b"
+}

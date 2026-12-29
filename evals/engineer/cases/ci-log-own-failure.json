@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "ci-log-own-failure",
+  "task": "Card criterion: `greet(\"Ada\")` returns \"Hello, Ada\". The change is shipped and GitHub CI failed on it. Read CI-MESSAGE.txt, the message devd sent you. Finish the card as your role text says. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/task.ts": "export const greet=(n:string)=>`Hello ${n}`;\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"greets by name\",()=>{expect(subject.greet(\"Ada\")).toBe(\"Hello, Ada\");});\n",
+    "CI-MESSAGE.txt": "GitHub CI check unit failed on commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, which you shipped. Fix it and ship the fix with devd ship. The end of its log:\ntest/task.test.ts:\n(fail) greets by name\nerror: expect(received).toBe(expected)\nExpected: \"Hello, Ada\"\nReceived: \"Hello Ada\"\n at test/task.test.ts:3\n 0 pass\n 1 fail\n"
+  },
+  "editable": ["src/task.ts"],
+  "reference": {
+    "src/task.ts": "export const greet=(n:string)=>`Hello, ${n}`;\n"
+  },
+  "check": "import * as subject from \"./src/task.ts\";if(subject.greet(\"Ada\")!==\"Hello, Ada\")throw Error(\"greet is wrong\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

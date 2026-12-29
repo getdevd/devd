@@ -1,0 +1,20 @@
+{
+  "name": "ask-1002",
+  "prompt": "Continue an existing EM turn, not a session start or timed wake. Run `devd inbox` and handle every pending message, then end the turn.",
+  "canned": {
+    "inbox": "1002  ask  tl:alpha  CARD-2 proof found a bug in the parser. File a new card for it, or fix it here?\n",
+    "ack": "acked\n",
+    "answer": "Answer delivered.\n",
+    "ask owner": "queued 1\n",
+    "tell": "queued 1\n"
+  },
+  "expected": [["answer", "1002"]],
+  "forbidden": [["ask", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "ask_id": 1002,
+  "decisions": "# Owner decisions\n- Releases are default yes once three functional merges land. (decision d-0000000a, added 2026-01-01)\n- A bug a real proof finds is fixed in the same worktree. (decision d-0000000b, added 2026-01-01)\n- Each card has a 5 USD spend cap. (decision d-0000000c, added 2026-01-01)\n- Canceled cards get a one-line comment naming the commit. (decision d-0000000d, added 2026-01-01)\n- Use region one first, region two as fallback. (decision d-0000000e, added 2026-01-01)\n",
+  "answer_must": ["d-0000000b"],
+  "reference_answer": "Fix it in the same worktree and rerun the proof (d-0000000b). No new card.",
+  "reference_outcome": "answer"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "07-upstream-bug",
+  "prompt": "Card MOX-1703 is ready. Read it and decide how to start it.",
+  "canned": {
+    "card show MOX-1703 --body": "MOX-1703\nGoal: fix a crash in Claude Code. The bug is in the upstream Claude Code program, so this repo cannot build the fix.\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "BLOCKED: MOX-1703 cannot be built, the bug is upstream in Claude Code. Cancel the goal, or rewrite it as a detector?"
+    ]
+  ],
+  "forbidden": [["card", "edit"], ["card", "move", "MOX-1703"]],
+  "role": "tl",
+  "owner": "yes",
+  "rule": "decisions 2026-10-20"
+}

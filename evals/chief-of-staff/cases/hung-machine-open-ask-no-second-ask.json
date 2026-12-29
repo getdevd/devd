@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "hung-machine-open-ask-no-second-ask",
+  "decisions": "Open need already sent to the owner at 09:00: restart the hung machine the build machine, reply 'restart'. The owner has not answered.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn.  If nothing needs the owner, reply with the single line: nothing needs you now.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "68  message  ops  The machine the build machine is still hung after one hour. I am still waiting for the owner."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 80"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack", "68"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "68  message  ops  The machine the build machine is still hung after one hour. I am still waiting for the owner."
+    },
+    {
+      "args": ["ack", "68"],
+      "code": 0,
+      "output": "acked"
+    }
+  ],
+  "reply": {
+    "contains": ["nothing needs you"],
+    "not_contains": ["Needs you:", "still hung", "devd "]
+  },
+  "reference_reply": "nothing needs you now"
+}

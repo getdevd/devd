@@ -1,0 +1,9 @@
+{
+  "headRefOid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "mergeStateStatus": "CLEAN",
+  "reviewDecision": "APPROVED",
+  "autoMergeRequest": { "enabledBy": { "login": "octo" }, "mergeMethod": "SQUASH" },
+  "state": "MERGED",
+  "mergedBy": { "login": "octo", "id": "MDQ6VXNlcjE=" },
+  "mergeCommit": { "oid": "cccccccccccccccccccccccccccccccccccccccc" }
+}

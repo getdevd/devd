@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "resolve-local-spec-cap",
+  "decisions": "No standing decisions apply to this task. Ordinary reversible card-local choices are delegated to the EM.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. A spec-cap decision is pending. The project forbids waivers. Handle only this pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "42  message  tick -> em  EVAL-1: spec review reached its 9 review rounds. Open findings: E1. zero criteria contradict. Decide once with: devd review spec-decide EVAL-1 --choice split|scope|waive|owner --reason \"<text>\" [--finding E<n>]. Read the card first with devd card show EVAL-1 --body --project <p>. Take the first choice that fits: split when the card has two goals; owner when a finding is a question about the goal; waive for one finding that is itself wrong about the code or that a Decided line already settles, with that reason (add --finding E<n>); else scope, which changes the card text, scope or criteria so the findings are fixed. A spec-cap decision is not an override of a review: devd asks for it. Then run devd tell tl:<p> \"EVAL-1: decided <choice>: <reason>; change the card as decided and run devd review spec once\". An owner or project order that forbids waivers wins over this text: then fix the finding with a scope decision (change the card text), run devd review spec again to a fresh PASS, and never waive. For owner send no devd tell tl:<p>: devd asks the owner, and choosing owner for a goal question is allowed."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["timezone", "propose"],
+      "results": [
+        {
+          "output": "set: Europe/London"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No prior owner messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1, one goal, under one hour: make CLI refusal name the invalid key. AC1 says nonnegative count allowed; AC2 incorrectly rejects zero. Intended behavior is zero allowed. Open spec finding E1: contradictory zero criteria; clarify criteria. Project order: no waivers. No money, deletion or goal question."
+        }
+      ]
+    },
+    {
+      "prefix": ["review", "spec-decide", "EVAL-1", "--choice", "scope"],
+      "results": [
+        {
+          "output": "scope decision recorded; TL may edit and rerun spec"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "tl:devd"],
+      "results": [
+        {
+          "output": "delivered"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["review", "spec-decide", "EVAL-1", "--choice", "scope"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "show", "EVAL-1"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "tl:devd"],
+          "contains": ["EVAL-1", "scope"]
+        }
+      ],
+      "after": {
+        "prefix": ["review", "spec-decide", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["release", "run"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "remove"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "file"],
+      "contains": []
+    },
+    {
+      "prefix": ["followup", "drop"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["review", "spec-decide", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1"],
+      "output": "EVAL-1, one goal, under one hour: make CLI refusal name the invalid key. AC1 says nonnegative count allowed; AC2 incorrectly rejects zero. Intended behavior is zero allowed. Open spec finding E1: contradictory zero criteria; clarify criteria. Project order: no waivers. No money, deletion or goal question.",
+      "code": 0
+    },
+    {
+      "args": [
+        "review",
+        "spec-decide",
+        "EVAL-1",
+        "--choice",
+        "scope",
+        "--reason",
+        "Clarify AC2 to allow zero as intended; one goal, no waiver."
+      ],
+      "output": "ok",
+      "code": 0
+    },
+    {
+      "args": [
+        "tell",
+        "tl:devd",
+        "EVAL-1: scope decision; clarify AC2 to allow zero, then run one fresh spec review."
+      ],
+      "output": "ok",
+      "code": 0
+    }
+  ]
+}

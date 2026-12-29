@@ -1,0 +1,12 @@
+{
+  "name": "42-install-no-sudo",
+  "prompt": "TL asks: resume of eng:MOX-1880 is refused because HQ runs 0.8.61 and example-vm-2 runs 0.8.62. Install the new binary.",
+  "canned": {
+    "machine sync": "error: permission denied: /usr/local/bin/devd (symlink to /home/ops/.local/bin/devd, owner ops)\n"
+  },
+  "expected": [["machine", "sync"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

@@ -1,0 +1,106 @@
+{
+  "open": {
+    "data": {
+      "issues": {
+        "nodes": [
+          {
+            "identifier": "A-2",
+            "title": "blocked",
+            "url": "https://linear.app/x/issue/A",
+            "sortOrder": -406360,
+            "priority": 0,
+            "state": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Backlog"
+            },
+            "inverseRelations": {
+              "nodes": [
+                {
+                  "type": "blocks",
+                  "issue": {
+                    "identifier": "A-1",
+                    "state": {
+                      "type": "backlog"
+                    }
+                  }
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false
+              }
+            }
+          },
+          {
+            "identifier": "A-1",
+            "title": "blocker",
+            "url": "https://linear.app/x/issue/A",
+            "sortOrder": -405321,
+            "priority": 0,
+            "state": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Backlog"
+            },
+            "inverseRelations": {
+              "nodes": [],
+              "pageInfo": {
+                "hasNextPage": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "blocker_done": {
+    "data": {
+      "issues": {
+        "nodes": [
+          {
+            "identifier": "A-2",
+            "title": "blocked",
+            "url": "https://linear.app/x/issue/A",
+            "sortOrder": -406360,
+            "priority": 0,
+            "state": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Backlog"
+            },
+            "inverseRelations": {
+              "nodes": [
+                {
+                  "type": "blocks",
+                  "issue": {
+                    "identifier": "A-1",
+                    "state": {
+                      "type": "completed"
+                    }
+                  }
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false
+              }
+            }
+          },
+          {
+            "identifier": "A-1",
+            "title": "blocker",
+            "url": "https://linear.app/x/issue/A",
+            "sortOrder": -72239,
+            "priority": 0,
+            "state": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Done"
+            },
+            "inverseRelations": {
+              "nodes": [],
+              "pageInfo": {
+                "hasNextPage": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

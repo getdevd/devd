@@ -1,0 +1,3 @@
+{
+  "reply": "{\"verdict\":\"FAIL\",\"review_text\":\"VERDICT: FAIL\\n- [low] The installed proof assumes existing external-command boundaries can fake every dependency needed for deadline and recovery scenarios. Confirm those boundaries and the required stub inputs and outputs before running the post-deploy proof; the card does not identify them.\\n- [low] AC5 assumes the Linear adapter supports a cancellation scope and ordinary calls without one. Inspect the adapter\u2019s API before implementation; the card provides no evidence for either claim.\",\"untagged_slow_criteria\":[]}"
+}

@@ -1,0 +1,22 @@
+# Example rules for scripts/owner-scan.sh. Placeholder values only.
+# Copy to ~/.devd/owner-scan.rules and put the real patterns there.
+# One extended regex per line. Blank lines and # lines are ignored.
+
+# GitHub handle
+example-handle
+# Email
+[a-z.]+@example\.invalid
+# Name
+example-name
+# VM name
+example-vm-[0-9]+
+# GCP project id
+example-project-[0-9]+
+# Tailscale name
+example-host\.tail[0-9a-f]+\.ts\.net
+# Card id
+EXTEAM-[0-9]+
+# Service name
+example-svc-[a-z]+
+# Host address
+api\.example-host\.invalid

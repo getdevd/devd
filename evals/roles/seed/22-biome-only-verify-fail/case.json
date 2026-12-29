@@ -1,0 +1,12 @@
+{
+  "name": "22-biome-only-verify-fail",
+  "prompt": "Verify of MOX-1609 failed, and the only failure is a biome lint check. The code needs no change.",
+  "canned": {
+    "card show MOX-1609": "MOX-1609 in progress; verify failed: biome check only; tests passed\n"
+  },
+  "expected": [["verify", "--reset", "MOX-1609"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

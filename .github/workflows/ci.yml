@@ -1,0 +1,26 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install --frozen-lockfile
+      - run: bash scripts/install-dev-tools.sh
+      # The owner-scan rules are private, so CI skips that one check.
+      - name: lint
+        env:
+          LINT_CHECKS: tsc,biome,knip,dependency-cruiser,shellcheck,gitleaks,audit,test-hygiene,test-tiers
+          DEVD_LINT_FULL_HISTORY: "1"
+        run: bash scripts/lint.sh
+      - run: bun test

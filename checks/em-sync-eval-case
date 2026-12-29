@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Check that the role eval set holds an EM case that expects a git fetch.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+case_file="$root/evals/em/cases/sync-checkout-before-reading.json"
+[ -f "$case_file" ] || { echo "missing case file: $case_file" >&2; exit 1; }
+grep -q '"fetch"' "$case_file" || { echo "case does not expect a git fetch: $case_file" >&2; exit 1; }
+echo "ok: $case_file"

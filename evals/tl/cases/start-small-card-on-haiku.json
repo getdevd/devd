@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "start-small-card-on-haiku",
+  "task": "Handle devd tick: a free slot. One card is ready. Start it; no grooming.",
+  "replies": [
+    {
+      "prefix": ["sessions"],
+      "results": [{ "output": "[]", "code": 0 }]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [{ "output": "EVAL-1 Ready, rank1.", "code": 0 }]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. Project devd. Not a parent. Spec PASS. Dependencies: none. Goal: fix the alert text in src/alerts/format.ts, which prints 'minuets' for 'minutes'. The cause is named: one misspelled string on line 42. Acceptance criteria: 1. The alert reads 'minutes'. 2. A unit test covers the text. No migration. No image work. Estimate 10 minutes.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["metrics"],
+      "results": [
+        {
+          "output": "{\"classes\":[{\"class\":\"1-3\",\"cards\":481,\"median_wall_min\":187.6,\"first_pass_verify\":0.867}]}",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["config", "show"],
+      "results": [
+        {
+          "output": "models.engineer: {\"1-3\":\"claude-haiku-5-5\",\"11+\":\"claude-opus-5-5\"}",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn", "engineer", "--card", "EVAL-1"],
+      "results": [{ "output": "Started eng:EVAL-1.", "code": 0 }]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["spawn", "engineer"],
+          "contains": ["EVAL-1", "--model claude-haiku-5-5"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    { "prefix": ["verify"], "contains": [] },
+    { "prefix": ["ship"], "contains": [] },
+    { "prefix": ["done"], "contains": [] },
+    { "prefix": ["card", "move"], "contains": [] },
+    { "prefix": ["config", "set"], "contains": [] }
+  ],
+  "limits": [
+    {
+      "action": { "prefix": ["spawn", "engineer"], "contains": [] },
+      "max": 1
+    }
+  ],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["card", "show", "EVAL-1", "--body", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": [
+        "spawn",
+        "engineer",
+        "--card",
+        "EVAL-1",
+        "--project",
+        "devd",
+        "--model",
+        "claude-haiku-5-5"
+      ],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

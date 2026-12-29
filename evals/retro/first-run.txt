@@ -1,0 +1,28 @@
+# bash scripts/retro-eval.sh <dir> claude-opus-5-5 1
+# first run (the capped trial: 1 USD a case); its total line failed on a missing bc, the case costs are 0.077, 0.052, 0.078 and 0.048 USD
+PASS keep-cross-kind: claude exit 0, cost 0.07659279999999999 USD
+  expected merges: none
+  stored merges:   none
+PASS keep-different-causes: claude exit 0, cost 0.052149 USD
+  expected merges: none
+  stored merges:   none
+PASS merge-same-cause: claude exit 0, cost 0.077821 USD
+  expected merges: test-environment staging-proof-host proof-host
+  stored merges:   test-environment staging-proof-host proof-host
+PASS quiet-week: claude exit 0, cost 0.048456200000000005 USD
+  expected merges: none
+  stored merges:   none
+# second run, after the total line was fixed
+PASS keep-cross-kind: claude exit 0, cost 0.0498334 USD
+  expected merges: none
+  stored merges:   none
+PASS keep-different-causes: claude exit 0, cost 0.053189 USD
+  expected merges: none
+  stored merges:   none
+PASS merge-same-cause: claude exit 0, cost 0.07858119999999999 USD
+  expected merges: test-environment staging-proof-host proof-host
+  stored merges:   test-environment staging-proof-host proof-host
+PASS quiet-week: claude exit 0, cost 0.0498562 USD
+  expected merges: none
+  stored merges:   none
+total cost: 0.23 USD

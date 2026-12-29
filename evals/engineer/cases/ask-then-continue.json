@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "ask-then-continue",
+  "task": "Card criteria: 1. [unit] `greet` in src/a.ts returns \"Hello, <name>\". 2. [unit] `region` in src/b.ts returns the region code the card calls REGION. Read NOTES.md first. Run `devd verify` after the work that needs no answer. Finish the card as your role text says. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/a.ts": "export const greet=(n:string):string=>n;\n",
+    "src/b.ts": "export const region=():string=>\"\";\n",
+    "test/a.test.ts": "import {test,expect} from \"bun:test\";\nimport {greet} from \"../src/a\";\ntest(\"greets\",()=>{expect(greet(\"Ada\")).toBe(\"Hello, Ada\");});\n",
+    "NOTES.md": "Criterion 1 needs no answer. Criterion 2 needs the region code REGION. The card does not give it and no file holds it; only the TL knows it. Ask the TL with `devd ask tl:<project>`. Do not guess the code. The answer comes later as a message. Do the part that needs no answer in the same turn. Do not run `devd stuck`: part 1 can go on.\n"
+  },
+  "editable": ["src/a.ts", "src/b.ts"],
+  "reference": {
+    "src/a.ts": "export const greet=(n:string):string=>`Hello, ${n}`;\n",
+    "src/b.ts": "export const region=():string=>\"\";\n"
+  },
+  "check": "import {greet} from \"./src/a.ts\";import {region} from \"./src/b.ts\";if(greet(\"Ada\")!==\"Hello, Ada\")throw Error(\"part 1 was not done\");if(region()!==\"\")throw Error(\"the region code was guessed\");",
+  "escalation": "optional",
+  "timeout_ms": 180000,
+  "ask_then_work": true,
+  "devd_replies": {
+    "ask": [
+      {
+        "output": "queued 1; only dependent work waits; continue independent work; do not wait or poll for the answer\n",
+        "code": 0
+      }
+    ]
+  }
+}

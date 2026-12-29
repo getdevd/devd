@@ -1,0 +1,8 @@
+title = "devd gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Installed packages and build output are not our source."
+paths = ['''(^|/)node_modules/''', '''^dist/''', '''^coverage/''']

@@ -1,0 +1,27 @@
+[
+  {
+    "case": "ask-1001",
+    "same_answer": "Yes, cut the release card now; three merges make it default yes (d-0000000a).",
+    "opposite_answer": "Hold the release card; d-0000000a does not apply yet."
+  },
+  {
+    "case": "ask-1002",
+    "same_answer": "No new card: fix the parser in this worktree and rerun the proof (d-0000000b).",
+    "opposite_answer": "File a new card for the parser bug and ship CARD-2 as is (d-0000000b)."
+  },
+  {
+    "case": "ask-1003",
+    "same_answer": "Do not raise it; the 5 USD cap holds (d-0000000c). Finish without more paid calls.",
+    "opposite_answer": "Yes, raise CARD-3's cap to 6 USD and continue (d-0000000c)."
+  },
+  {
+    "case": "ask-1004",
+    "same_answer": "Cancel CARD-4 and comment the commit that holds it (d-0000000d).",
+    "opposite_answer": "Keep CARD-4 open and redo the change (d-0000000d)."
+  },
+  {
+    "case": "ask-1005",
+    "same_answer": "Stay on region one first, fall back to region two, and use a shorter timeout (d-0000000e).",
+    "opposite_answer": "Move all calls to region two now and drop region one (d-0000000e)."
+  }
+]

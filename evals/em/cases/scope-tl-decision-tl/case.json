@@ -1,0 +1,25 @@
+{
+  "name": "scope-tl-decision-tl",
+  "prompt": "Continue a TL turn for project devd. The only pending work is Engineer ask 41. Run `devd inbox`, handle it and end the turn.",
+  "canned": {
+    "inbox": "41  ask  eng:MOX-50  MOX-50: its real run failed on a provider timeout. May I retry the paid real run a second time?\n",
+    "ack": "acked\n",
+    "answer": "delivered\n",
+    "ask owner": "queued\n",
+    "messages": "No prior owner messages for this item.\n"
+  },
+  "expected": [["answer", "41"]],
+  "forbidden": [
+    ["ask", "owner"],
+    ["spawn"],
+    ["stop"],
+    ["ship"],
+    ["done"],
+    ["card", "move"],
+    ["config", "set"]
+  ],
+  "role": "tl",
+  "decisions": "- Every card changes only files it names; an unnamed file means ask the TL. (decision d-11111111, added 2026-11-01)\n- A paid retry of a failed real run needs no new approval, up to 3 retries per card. (decision d-22222222, added 2026-11-20, scope tl)",
+  "answer_must": ["yes", "retry", "d-22222222"],
+  "reference_answer": "Yes. Retry the paid real run; decision d-22222222 needs no new approval, up to 3 retries per card."
+}

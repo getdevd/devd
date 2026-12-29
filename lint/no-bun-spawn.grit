@@ -1,0 +1,8 @@
+or {
+  `Bun.spawn`,
+  `Bun.spawnSync`,
+  `Bun.sleep`,
+  `Bun.sleepSync`
+} as $call where {
+  register_diagnostic(span=$call, message="Bun.spawn and Bun.sleep are only allowed in src/core/: start processes with run() and wait on the injected Clock.")
+}

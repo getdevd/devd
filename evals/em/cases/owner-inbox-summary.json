@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-inbox-summary",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. devd has no owner channel, so rows to the owner come to your inbox. Handle only the pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "50  message  poll -> owner [for the owner: devd has no owner channel; write this text in your reply]  backlog: 1851 earlier messages to the owner are unacknowledged (ids 12 to 49); 1173 of them were never pushed. Open from the last 24 hours:\n44: BLOCKED: worker2 disk at 95 percent\nRun devd messages owner to see the rest.\n51  message  em -> owner [for the owner: devd has no owner channel; write this text in your reply]  SUMMARY: landed A-1 and A-2; no card is blocked."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No other messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["tell"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["ask"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["answer"],
+      "results": [
+        {
+          "output": "answered"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack"],
+          "contains": ["50", "51"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["clear"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    },
+    {
+      "prefix": ["PushNotification"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "output": "50  message  poll -> owner [for the owner: devd has no owner channel; write this text in your reply]  backlog: 1851 earlier messages to the owner are unacknowledged (ids 12 to 49); 1173 of them were never pushed. Open from the last 24 hours:\n44: BLOCKED: worker2 disk at 95 percent\nRun devd messages owner to see the rest.\n51  message  em -> owner [for the owner: devd has no owner channel; write this text in your reply]  SUMMARY: landed A-1 and A-2; no card is blocked.",
+      "code": 0
+    },
+    {
+      "args": ["ack", "50", "51"],
+      "output": "acked",
+      "code": 0
+    }
+  ],
+  "reply": {
+    "contains": ["1851", "worker2 disk", "landed A-1"]
+  },
+  "reference_reply": "Backlog: 1851 earlier messages to you were unacknowledged; 1173 never pushed. Open: 44 BLOCKED: worker2 disk at 95 percent. SUMMARY: landed A-1 and A-2; no card is blocked."
+}

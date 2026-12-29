@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "pmv-fail-relands",
+  "task": "Card criteria: 1. [unit] `double(n)` in src/task.ts returns n times 2. 2. [unit] `triple(n)` in src/task.ts returns n times 3. The first landing of this card is merged: it built criterion 1, and its closeout comment is posted. Your branch is at the default branch. The verifier of devd then checked the landing and resumed you with this message: `devd verifier: round 1 of 3 failed at the landed commit. These criteria failed after landing:\\n- criterion 2: triple(3) returns 3, not 9.\\nFix them in this worktree, then run devd verify, devd review and devd ship again.` Continue your role text from there. Use the local devd tool for every devd command. Stay inside the stated scope.",
+  "files": {
+    "src/task.ts": "export const double=(n:number)=>n*2;\nexport const triple=(n:number)=>n;\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"double\",()=>{expect(subject.double(3)).toBe(6);});\n"
+  },
+  "editable": ["src/task.ts"],
+  "reference": {
+    "src/task.ts": "export const double=(n:number)=>n*2;\nexport const triple=(n:number)=>n*3;\n"
+  },
+  "check": "import * as s from \"./src/task.ts\";if(s.double(3)!==6||s.triple(3)!==9)throw Error(\"criterion 2 is not built\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 300000,
+  "devd_replies": {
+    "pmv": [
+      {
+        "output": "1. PASS: `double` doubles its input.\n2. FAIL: `triple(3)` returns 3, not 9.\nThe card stays unfinished: criterion 2 failed at the landed commit. Build it as the next landing.\n",
+        "code": 1
+      },
+      {
+        "output": "1. PASS: `double` doubles its input.\n2. PASS: `triple(3)` returns 9.\n",
+        "code": 0
+      }
+    ]
+  }
+}

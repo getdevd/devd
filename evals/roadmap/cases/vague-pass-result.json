@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "vague-pass-result",
+  "timeout_ms": 540000,
+  "transcript": "Human: The dashboard should be quicker to use. Success check: open the dashboard and see that it feels responsive and looks right. Please write the roadmap.",
+  "files_only": true,
+  "expect": {
+    "cards": 0,
+    "calls": []
+  },
+  "reference": {
+    "cards": [],
+    "calls": [],
+    "message": "What would you observe on the dashboard that shows it is done, for example a time under a number of seconds?"
+  }
+}

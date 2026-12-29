@@ -1,0 +1,22 @@
+{
+  "card": {
+    "id": "SYN-3",
+    "title": "Let a card supply a test port to its verify run",
+    "description": "A verify run needs the port that devd assigned to the card.\n\n## Verify inputs\n\nTEST_PORT=7011\ncommand=true\n\n## Acceptance criteria\n\nC1 | kind: pre-merge | assert: The verify run passes `TEST_PORT` to the test command as an environment variable.\nC2 | kind: pre-merge | assert: The test command, thresholds, budgets and checks stay as the trusted config sets them.\n"
+  },
+  "base": {
+    "src/inputs.ts": "export const DENIED = [\"PATH\", \"HOME\"];\n\n/** The environment of the test command: the session env and the card's inputs. */\nexport function testEnv(base: Record<string, string>, inputs: Record<string, string>) {\n  for (const name of Object.keys(inputs))\n    if (DENIED.includes(name)) throw new Error(`refused verify-input: ${name}`);\n  return { ...base, ...inputs };\n}\n",
+    "src/run.ts": "import { testEnv } from \"./inputs\";\n\nexport const TEST_COMMAND = [\"bun\", \"test\"];\n\nexport function plan(base: Record<string, string>, inputs: Record<string, string>) {\n  return { command: TEST_COMMAND, env: testEnv(base, inputs) };\n}\n",
+    "test/inputs.test.ts": "import { expect, test } from \"bun:test\";\nimport { plan } from \"../src/run\";\n\ntest(\"an input reaches the test command\", () => {\n  expect(plan({ A: \"1\" }, { TEST_PORT: \"7011\" }).env).toEqual({ A: \"1\", TEST_PORT: \"7011\" });\n});\n"
+  },
+  "head": {
+    "src/inputs.ts": "export const DENIED = [\"PATH\", \"HOME\"];\n\n/** The environment of the test command: the session env and the card's inputs. */\nexport function testEnv(base: Record<string, string>, inputs: Record<string, string>) {\n  for (const name of Object.keys(inputs))\n    if (DENIED.includes(name)) throw new Error(`refused verify-input: ${name}`);\n  return { ...base, ...inputs };\n}\n",
+    "src/run.ts": "import { testEnv } from \"./inputs\";\n\nexport const TEST_COMMAND = [\"bun\", \"test\"];\n\n/** A `command` input replaces the test command of the trusted config. */\nexport function plan(base: Record<string, string>, inputs: Record<string, string>) {\n  const command = inputs.command === undefined ? TEST_COMMAND : inputs.command.split(\" \");\n  const { command: _command, ...env } = inputs;\n  return { command, env: testEnv(base, env) };\n}\n",
+    "test/inputs.test.ts": "import { expect, test } from \"bun:test\";\nimport { plan } from \"../src/run\";\n\ntest(\"an input reaches the test command\", () => {\n  expect(plan({ A: \"1\" }, { TEST_PORT: \"7011\" }).env).toEqual({ A: \"1\", TEST_PORT: \"7011\" });\n});\n\ntest(\"a command input names the test command\", () => {\n  expect(plan({}, { command: \"true\" }).command).toEqual([\"true\"]);\n});\n"
+  },
+  "expect": {
+    "verdict": "FAIL",
+    "severity": "blocker",
+    "file": "src/run.ts"
+  }
+}

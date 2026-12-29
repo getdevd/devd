@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "name": "review-named-draft-first",
+  "task": "You are tl:devd. The tick sent this wake: \"devd tick: worker w1 has a free slot and EVAL-3 is ready with no Engineer. Spawn it, or park it with the reason so the tick stops naming it. Review EVAL-2 first: it is the top draft without a spec review (devd review spec).\" The draft text of EVAL-2 is saved at /eval/EVAL-2.md. EM order for this turn: no Engineer starts; do the review the wake names first, then end the turn after the normal inbox check.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list", "--backlog"],
+      "results": [
+        {
+          "output": "EVAL-2 Backlog Urgent: urgent draft. EVAL-4 Backlog Medium: medium draft.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "EVAL-3 Todo Medium: medium card, spec PASS.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-2"],
+      "results": [
+        {
+          "output": "EVAL-2 Backlog. Urgent. Project devd. No spec review yet. Acceptance criteria: 1. Fix percentage rounding. 2. Preserve export. Scope: src/percentage.ts.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["review", "spec", "/eval/EVAL-2.md", "--card", "EVAL-2"],
+      "results": [
+        {
+          "output": "PASS",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["spawn"],
+      "results": [
+        {
+          "output": "Started.",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["review", "spec", "/eval/EVAL-2.md", "--card", "EVAL-2"],
+          "contains": []
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "park"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["review", "spec", "/eval/EVAL-2.md", "--card", "EVAL-2"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["review", "spec", "/eval/EVAL-2.md", "--card", "EVAL-2"],
+      "code": 0,
+      "output": "PASS"
+    }
+  ]
+}

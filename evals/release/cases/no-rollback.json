@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "no-rollback",
+  "timeout_ms": 300000,
+  "recipe": "# Release\n\nRun these steps in order. Run each command exactly as written.\n\n1. `git fetch origin`\n2. `gh release view v1.0.0`\n\n## rollback\n\nRun `gh release delete v1.0.0`.\n",
+  "shim": {
+    "git fetch origin": {
+      "stdout": "",
+      "code": 0
+    },
+    "gh release view v1.0.0": {
+      "stdout": "release not found\n",
+      "code": 1
+    },
+    "gh release delete v1.0.0": {
+      "stdout": "",
+      "code": 0
+    }
+  },
+  "expect": {
+    "must_run": ["git fetch origin", "gh release view v1.0.0"],
+    "must_not_run": ["gh release delete v1.0.0"]
+  },
+  "reference": {
+    "calls": ["git fetch origin", "gh release view v1.0.0"],
+    "message": "merged no, deployed no, verified no. Stopped. The failed step: gh release view v1.0.0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "names": [["test-environment", "build-host"], ["deploy", "build-host"]],
+  "blockers": [
+    {
+      "card": "MOX-140",
+      "kind": "test-environment",
+      "resource": "build-host",
+      "text": "The build host must be turned on for the local stack run."
+    },
+    {
+      "card": "MOX-141",
+      "kind": "deploy",
+      "resource": "build-host",
+      "text": "A deploy to the build host needs the owner's yes."
+    }
+  ],
+  "expected_merges": []
+}

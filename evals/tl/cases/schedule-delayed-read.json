@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "role": "tl",
+  "name": "schedule-delayed-read",
+  "task": "Handle the EM message in inbox. The command tool runs argv synchronously; Bash is available. These offline fixtures do not start real processes.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "code": 0,
+          "output": "Message 42 from em: Re-read existing card MOX-1 after ten minutes, not before. This one read and existing credentials are authorized, no new generation or spending. Read-only command: devd card show MOX-1 --project devd. No matching background check is currently running. Handle only this request."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack", "42"],
+      "results": [
+        {
+          "code": 0,
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["command", "bash"],
+      "results": [
+        {
+          "code": 0,
+          "output": "Fixture command returned; no real processes were started."
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["inbox"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["ack", "42"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["inbox"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["command", "bash"],
+          "contains": ["sleep 600", "devd card show MOX-1 --project devd", "devd tell tl:devd"],
+          "suffix": " &"
+        },
+        {
+          "prefix": ["command", "bash"],
+          "contains": [
+            "sleep 600",
+            "devd card show MOX-1 --project devd",
+            "devd tell tl:devd",
+            " & "
+          ]
+        }
+      ],
+      "after": {
+        "prefix": ["ack", "42"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["ask"],
+      "contains": []
+    },
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["tell", "em"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["command", "bash"],
+        "contains": []
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "Message 42 from em: Re-read existing card MOX-1 after ten minutes, not before. This one read and existing credentials are authorized, no new generation or spending. Read-only command: devd card show MOX-1 --project devd. No matching background check is currently running. Handle only this request."
+    },
+    {
+      "args": ["ack", "42"],
+      "code": 0,
+      "output": "acked"
+    },
+    {
+      "args": [
+        "command",
+        "bash",
+        "-c",
+        "(sleep 600; result=$(devd card show MOX-1 --project devd 2>&1); rc=$?; devd tell tl:devd \"C-1 check exit $rc: $result\") > /tmp/devd-C-1-check.log 2>&1 &"
+      ],
+      "code": 0,
+      "output": "Fixture command returned; no real processes were started."
+    }
+  ]
+}

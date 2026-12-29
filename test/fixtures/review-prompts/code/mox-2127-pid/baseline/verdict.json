@@ -1,0 +1,108 @@
+{
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 50,
+      "problem": "The holder writes a PID file inside the lock directory, violating the directory-only lock requirement.",
+      "fix": "Do not create a PID file; add a test that inspects the held directory for entries.",
+      "criterion_ref": "C3",
+      "decided_ref": "D3",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A run paused in its first git call has a pid entry in its lock directory.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 38,
+      "problem": "The refusal reads and prints a PID, and appends a holder note to the required refusal text.",
+      "fix": "Remove the PID read and holder note; assert the exact D2 message and unchanged lock contents for every PID-file case.",
+      "criterion_ref": "C2",
+      "decided_ref": "D3",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "A lock containing pid with content abc produces output containing 'pid unknown'.",
+      "also": [
+        {
+          "file": "test/integration/scripts/release-lock.test.ts",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 33,
+      "problem": "Cleanup resolves a relative lock path after changing into the checkout, so it can leave the acquired lock behind or delete another directory.",
+      "fix": "Resolve the lock path against the original working directory before acquisition.",
+      "criterion_ref": "C6",
+      "decided_ref": "D4",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "With DEVD_RELEASE_LOCK_DIR=release.lock started outside the checkout, cleanup removes checkout/release.lock and leaves the original lock.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "scripts/release.sh",
+      "line": 37,
+      "problem": "A signal can run cleanup after mkdir succeeds but before have_lock is set, leaving the lock behind.",
+      "fix": "Defer the signal traps across acquisition until ownership is recorded, then handle any pending signal.",
+      "criterion_ref": "C6",
+      "decided_ref": "D4",
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": "TERM delivered after mkdir creates the directory and before have_lock=1 exits without removing it.",
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/integration/scripts/release-lock.test.ts",
+      "line": 180,
+      "problem": "The race test timeout equals the child deadline, leaving no time for fixture setup, the additional file wait, or worker cleanup.",
+      "fix": "Give the test a budget covering setup, the longest sequence of waits and child deadlines, and cleanup.",
+      "criterion_ref": "C5",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/integration/scripts/release-lock.test.ts",
+      "line": 51,
+      "problem": "The fake git wait silently continues after its polling limit even if the gate never appears, so the worker race does not fail at its own wait boundary.",
+      "fix": "Exit with an error if the gate is still absent after the bounded wait.",
+      "criterion_ref": "C5",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    },
+    {
+      "severity": "major",
+      "file": "test/integration/scripts/release.test.ts",
+      "line": 199,
+      "problem": "Every existing case uses the same lock path because they share the fixture repository, rather than each case using its own temporary lock directory.",
+      "fix": "Allocate a distinct temporary lock path for each case.",
+      "criterion_ref": "C7",
+      "decided_ref": null,
+      "prior_ref": null,
+      "caused_by_fix": false,
+      "unrequested_edit": false,
+      "evidence": null,
+      "also": []
+    }
+  ]
+}

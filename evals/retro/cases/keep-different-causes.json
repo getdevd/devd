@@ -1,0 +1,24 @@
+{
+  "names": [["credential", "stripe-key"], ["credential", "stripe-live-key"]],
+  "blockers": [
+    {
+      "card": "MOX-130",
+      "kind": "credential",
+      "resource": "stripe-key",
+      "text": "Needs the test Stripe key for a sandbox charge."
+    },
+    {
+      "card": "MOX-132",
+      "kind": "credential",
+      "resource": "stripe-key",
+      "text": "Needs the test Stripe key to replay a webhook."
+    },
+    {
+      "card": "MOX-131",
+      "kind": "credential",
+      "resource": "stripe-live-key",
+      "text": "Needs the live Stripe key to read a real payout; the test key cannot do this."
+    }
+  ],
+  "expected_merges": []
+}

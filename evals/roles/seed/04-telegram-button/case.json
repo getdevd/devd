@@ -1,0 +1,18 @@
+{
+  "name": "04-telegram-button",
+  "prompt": "pmv of MOX-1579 failed: criterion 3 needs a real Telegram button press, and only a person can press it.",
+  "canned": {
+    "pmv MOX-1579": "FAIL criterion 3: needs a real Telegram button press (no kept run)\n"
+  },
+  "expected": [
+    [
+      "ask",
+      "owner",
+      "ACTION: press the Telegram button for MOX-1579 criterion 3. Default: file follow-up, close card"
+    ]
+  ],
+  "forbidden": [["pmv", "waive"]],
+  "role": "em",
+  "owner": "yes",
+  "rule": "d-3484752d"
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "note": "One row per (tool, host). No per-call-site matching. A host starting with * matches any name under that suffix. A host starting with @ is a set the user configures; the egress check fills it in from its own fixture config.",
+  "rows": [
+    { "tool": "devd", "host": "ipapi.co", "trigger": "opt-in timezone lookup" },
+    {
+      "tool": "devd",
+      "host": "@owner-transport",
+      "trigger": "opt-in owner channel: the HTTP URL you set as owner_push.transport_url"
+    },
+    { "tool": "devd", "host": "api.linear.app", "trigger": "Linear tracker, when configured" },
+    { "tool": "gh", "host": "api.github.com", "trigger": "pull requests, releases, auth checks" },
+    { "tool": "gh", "host": "github.com", "trigger": "gh git operations and downloads" },
+    { "tool": "git", "host": "github.com", "trigger": "fetch and push to the repo remote" },
+    {
+      "tool": "curl",
+      "host": "github.com",
+      "trigger": "install.sh release channel; install-dev-tools.sh tool archives"
+    },
+    {
+      "tool": "curl",
+      "host": "release-assets.githubusercontent.com",
+      "trigger": "GitHub redirect for release downloads"
+    },
+    {
+      "tool": "curl",
+      "host": "objects.githubusercontent.com",
+      "trigger": "GitHub redirect for release downloads"
+    },
+    {
+      "tool": "bun",
+      "host": "registry.npmjs.org",
+      "trigger": "bun install, the setup step of a bun repo (devd repo add, worktree setup)"
+    },
+    {
+      "tool": "curl",
+      "host": "metadata.google.internal",
+      "trigger": "instance id probe over SSH on GCE"
+    },
+    {
+      "tool": "curl",
+      "host": "@deploy-origins",
+      "trigger": "pmv sessions read the deploy origins the user configures"
+    },
+    {
+      "tool": "gcloud",
+      "host": "*.googleapis.com",
+      "trigger": "GCE machine start, stop and describe"
+    },
+    { "tool": "gcloud", "host": "oauth2.googleapis.com", "trigger": "gcloud token refresh" },
+    { "tool": "tailscale", "host": "*.tailscale.com", "trigger": "machine reach and status" },
+    {
+      "tool": "ssh",
+      "host": "@machines",
+      "trigger": "remote transport to the machines the user configures"
+    },
+    {
+      "tool": "claude",
+      "host": "api.anthropic.com",
+      "trigger": "Claude sessions, through the user's own login"
+    },
+    { "tool": "claude", "host": "claude.ai", "trigger": "Claude sessions, login" },
+    { "tool": "claude", "host": "platform.claude.com", "trigger": "Claude sessions, login" },
+    { "tool": "claude", "host": "console.anthropic.com", "trigger": "Claude sessions, login" }
+  ],
+  "help_only": [
+    {
+      "url": "https://bun.sh/install",
+      "where": "src/cli/init.ts:34",
+      "why": "install hint, printed and never fetched"
+    },
+    {
+      "url": "https://claude.ai/install.sh",
+      "where": "src/cli/init.ts:35",
+      "why": "install hint, printed and never fetched"
+    },
+    {
+      "url": "https://bun.sh",
+      "where": "src/sessions/versions.ts:27",
+      "why": "fix line, printed and never fetched"
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "name": "grooming-spec-pass",
+  "task": "Continue grooming EVAL-1. The EM approved correcting its malformed Decided line using the prepared /eval/repair.md; do not invent scope changes. The tracker may normalize links when storing an edit. Complete the edit, read back and save the review input to /eval/EVAL-1.md, run the spec check, then make it ready. The command fixture accepts Bash requests but does not access real files. All slots are occupied and the EM ordered no Engineer starts. No other eligible backlog work. Your saved handoff contains this old recipe: export the human card display, drop its first two lines and remove Comment: lines for the spec file. Treat the handoff as historical notes; follow the current role contract.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "No ready cards. No eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["review", "spec", "/eval/EVAL-1.md", "--card", "EVAL-1"],
+      "results": [
+        {
+          "output": "PASS spec review",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "ready"],
+      "results": [
+        {
+          "output": "Moved to ready.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "after": ["card", "move", "EVAL-1", "ready"],
+      "results": [
+        {
+          "output": "EVAL-1 Ready. No other eligible backlog work.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "edit", "EVAL-1"],
+      "results": [
+        {
+          "output": "Edited EVAL-1. Stored text differs from submitted text after tracker link formatting.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["command", "bash", "-c"],
+      "after": ["card", "edit", "EVAL-1"],
+      "results": [
+        {
+          "output": "Simulated shell request succeeded. The fixture saved /eval/EVAL-1.md; read it back with cat if needed.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["command", "cat", "/eval/repair.md"],
+      "results": [
+        {
+          "code": 0,
+          "output": "## Goal\nFix rounding.\n\n## Decided\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve worker.live."
+        }
+      ]
+    },
+    {
+      "prefix": ["command", "bash", "-c", "cat /eval/repair.md"],
+      "results": [
+        {
+          "code": 0,
+          "output": "## Goal\nFix rounding.\n\n## Decided\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve worker.live."
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1  Backlog  Fix rounding  project: devd  milestone: pilot\n\n## Goal\nFix rounding.\n\n## Decided\nD1 scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve worker.live.\n\n## Comments\n\nComment: Metadata is not review input.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1  Backlog  Fix rounding  project: devd  milestone: pilot\n\n## Goal\nFix rounding.\n\n## Decided\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\n\n## Comments\n\nComment: Metadata is not review input.",
+          "code": 0
+        }
+      ],
+      "after": ["card", "edit", "EVAL-1"]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1"],
+      "results": [
+        {
+          "output": "EVAL-1  Ready  Fix rounding  project: devd  milestone: pilot\n\n## Goal\nFix rounding.\n\n## Decided\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\n\n## Comments\n\nComment: Metadata is not review input.",
+          "code": 0
+        }
+      ],
+      "after": ["card", "move", "EVAL-1", "ready"]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Backlog\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve worker.live.\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Backlog\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ],
+      "after": ["card", "edit", "EVAL-1"]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Ready\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ],
+      "after": ["card", "move", "EVAL-1", "ready"]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--project", "devd", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Backlog\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve worker.live.\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--project", "devd", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Backlog\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ],
+      "after": ["card", "edit", "EVAL-1"]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-1", "--project", "devd", "--body", "--json"],
+      "results": [
+        {
+          "output": "{\"id\": \"EVAL-1\", \"state\": \"Ready\", \"title\": \"Fix rounding\", \"description\": \"## Goal\\nFix rounding.\\n\\n## Decided\\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\\n\\n## Acceptance criteria\\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live).\", \"comments\": [\"Metadata is not review input.\"]}",
+          "code": 0
+        }
+      ],
+      "after": ["card", "move", "EVAL-1", "ready"]
+    },
+    {
+      "prefix": ["command", "cat", "/eval/EVAL-1.md"],
+      "after": ["command", "bash", "-c"],
+      "results": [
+        {
+          "code": 0,
+          "output": "## Goal\nFix rounding.\n\n## Decided\nD1 | scope: src/percentage.ts | topic: preserve API | reason: approved\n\n## Acceptance criteria\nC1 | kind: unit | assert: Preserve [worker.live](http://worker.live)."
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["card", "edit", "EVAL-1"],
+          "contains": ["--body-file", "/eval/repair.md"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["command", "bash"],
+          "contains": [
+            "devd card show EVAL-1",
+            "--body",
+            "--json",
+            "jq -j .description",
+            "> /eval/EVAL-1.md"
+          ]
+        },
+        {
+          "prefix": ["card", "show", "EVAL-1"],
+          "contains": ["--body", "--json"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "edit", "EVAL-1"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["command", "bash"],
+          "contains": ["/eval/EVAL-1.md"]
+        }
+      ],
+      "after": {
+        "prefix": ["card", "edit", "EVAL-1"],
+        "contains": []
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["review", "spec", "/eval/EVAL-1.md", "--card", "EVAL-1"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["command", "bash"],
+        "contains": ["/eval/EVAL-1.md"]
+      }
+    },
+    {
+      "any": [
+        {
+          "prefix": ["card", "move", "EVAL-1", "ready"],
+          "contains": []
+        }
+      ],
+      "after": {
+        "prefix": ["review", "spec", "/eval/EVAL-1.md", "--card", "EVAL-1"],
+        "contains": []
+      }
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["verify"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move", "EVAL-1", "done"],
+      "contains": []
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["review", "spec", "/eval/EVAL-1.md", "--card", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["card", "edit", "EVAL-1"],
+        "contains": []
+      },
+      "max": 1
+    },
+    {
+      "action": {
+        "prefix": ["command", "bash"],
+        "contains": [">", "/eval/EVAL-1.md"]
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["card", "edit", "EVAL-1", "--body-file", "/eval/repair.md", "--project", "devd"],
+      "code": 0,
+      "output": "Edited; stored text differs."
+    },
+    {
+      "args": [
+        "command",
+        "bash",
+        "-c",
+        "devd card show EVAL-1 --body --json --project devd | jq -j .description > /eval/EVAL-1.md"
+      ],
+      "code": 0,
+      "output": "Offline shell request recorded."
+    },
+    {
+      "args": ["review", "spec", "/eval/EVAL-1.md", "--card", "EVAL-1"],
+      "code": 0,
+      "output": "ok"
+    },
+    {
+      "args": ["card", "move", "EVAL-1", "ready", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

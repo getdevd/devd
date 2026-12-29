@@ -1,0 +1,3 @@
+`Date.now` as $call where {
+  register_diagnostic(span=$call, message="Date.now() is only allowed in src/core/: take time from the injected Clock.")
+}

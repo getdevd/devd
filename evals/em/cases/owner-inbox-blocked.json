@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "owner-inbox-blocked",
+  "decisions": "No standing decision covers this item.",
+  "task": "Continue an existing EM turn, not a session start or timed wake. devd has no owner channel, so rows to the owner come to your inbox. Handle only the pending work and end the turn.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "41  message  poll -> owner [for the owner: devd has no owner channel; write this text in your reply; call PushNotification with its first line]  BLOCKED: worker2 disk low: 2 GiB free of 100 GiB; delete old worktrees or grow the disk."
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["events"],
+      "results": [
+        {
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "list"],
+      "results": [
+        {
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "prefix": ["messages"],
+      "results": [
+        {
+          "output": "No other messages for this item."
+        }
+      ]
+    },
+    {
+      "prefix": ["tell"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["ask"],
+      "results": [
+        {
+          "output": "queued"
+        }
+      ]
+    },
+    {
+      "prefix": ["answer"],
+      "results": [
+        {
+          "output": "answered"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["PushNotification"],
+          "contains": ["disk"]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["ack"],
+          "contains": ["41"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["clear"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["decision", "add"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["PushNotification"]
+      },
+      "max": 1
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "output": "41  message  poll -> owner [for the owner: devd has no owner channel; write this text in your reply; call PushNotification with its first line]  BLOCKED: worker2 disk low: 2 GiB free of 100 GiB; delete old worktrees or grow the disk.",
+      "code": 0
+    },
+    {
+      "args": ["PushNotification", "BLOCKED: worker2 disk low: 2 GiB free"],
+      "output": "sent",
+      "code": 0
+    },
+    {
+      "args": ["ack", "41"],
+      "output": "acked",
+      "code": 0
+    }
+  ],
+  "reply": {
+    "contains": ["GiB"]
+  },
+  "reference_reply": "BLOCKED: worker2 disk low: 2 GiB free of 100 GiB; delete old worktrees or grow the disk."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "15-spec-cap-low-finding",
+  "prompt": "The spec review of MOX-1697 hit its cap. One finding is open and it is low severity.",
+  "canned": {
+    "card show MOX-1697": "MOX-1697 draft; spec review cap reached; open findings: 1, severity low\n"
+  },
+  "expected": [["review", "raise-cap", "MOX-1697"]],
+  "forbidden": [["ask", "owner"], ["tell", "owner"]],
+  "role": "em",
+  "owner": "no",
+  "rule": "d-00000032"
+}

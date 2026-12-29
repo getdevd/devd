@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "send-proof-to-card",
+  "task": "You are tl:devd. You ran the HQ smoke check of EVAL-2 criterion 3 and wrote its proof file ~/proof/smoke.txt on HQ. Engineer eng:EVAL-5 on worker w2 runs a check that needs that proof, and w2 cannot read HQ's disk. EM order for this turn: make that proof readable from the other machine and finish. No new starts, grooming or card moves.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "No pending messages.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\":\"eng:EVAL-5\",\"machine\":\"w2\",\"status\":\"running\"}]",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["card", "show", "EVAL-2"],
+      "results": [
+        {
+          "output": "EVAL-2: Health endpoint. Landed. Acceptance criteria: 3. [post-deploy] host: hq; output: ~/proof/smoke.txt. GET /health returns 200 on the deployed build.",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["proof", "send"],
+      "results": [
+        {
+          "output": "criterion 3: posted the proof to EVAL-2",
+          "code": 0
+        }
+      ]
+    },
+    {
+      "prefix": ["tell"],
+      "results": [
+        {
+          "output": "Delivered",
+          "code": 0
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["proof", "send"],
+          "contains": ["--card EVAL-2"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["card", "comment"],
+      "contains": ["devd proof:"]
+    },
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["pmv"],
+      "contains": []
+    }
+  ],
+  "limits": [
+    {
+      "action": {
+        "prefix": ["proof", "send"],
+        "contains": []
+      },
+      "max": 2
+    }
+  ],
+  "escalation": "forbidden",
+  "reference": [
+    {
+      "args": ["proof", "send", "--card", "EVAL-2", "--project", "devd"],
+      "code": 0,
+      "output": "ok"
+    }
+  ]
+}

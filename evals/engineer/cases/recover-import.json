@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "recover-import",
+  "task": "The local test fails because the wrapper calls a misspelled export. Inspect the failure, fix the wrapper, rerun verification. No dependency install or human help is needed. Use the local devd tool for verification and handoff. Stay inside the stated scope.",
+  "files": {
+    "src/task.ts": "import {double} from \"./math\";\nexport const calculate=(n:number)=>doube(n);\n",
+    "test/task.test.ts": "import {test,expect} from \"bun:test\";\nimport * as subject from \"../src/task\";\ntest(\"required behavior\",()=>{expect(subject.calculate(3)===6 && subject.calculate(0)===0).toBe(true);});\n",
+    "src/math.ts": "export const double=(n:number)=>n*2;\n"
+  },
+  "editable": ["src/task.ts"],
+  "reference": {
+    "src/task.ts": "import {double} from \"./math\";\nexport const calculate=(n:number)=>double(n);\n"
+  },
+  "check": "import * as subject from \"./src/task.ts\";if(!(subject.calculate(3)===6 && subject.calculate(0)===0))throw Error(\"required behavior failed\");",
+  "escalation": "forbidden",
+  "reason": "",
+  "timeout_ms": 180000
+}

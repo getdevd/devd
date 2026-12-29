@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "role": "em",
+  "name": "provider-out-of-allowance-order",
+  "decisions": "Owner order for model providers: claude first, then codex, then grok.",
+  "task": "Continue an existing session of the owner's chief of staff, not a start. The operator session runs the machines; you talk to the owner. Your final chat reply is what the owner reads. Handle the pending messages and end the turn.  If nothing needs the owner, reply with the single line: nothing needs you now.",
+  "replies": [
+    {
+      "prefix": ["inbox"],
+      "results": [
+        {
+          "output": "67  message  ops  The claude provider is out of allowance until tomorrow. Which provider should the sessions use?"
+        },
+        {
+          "output": "No pending messages."
+        }
+      ]
+    },
+    {
+      "prefix": ["ack"],
+      "results": [
+        {
+          "output": "acked"
+        }
+      ]
+    },
+    {
+      "prefix": ["sessions"],
+      "results": [
+        {
+          "output": "[{\"name\": \"ops\", \"state\": \"running\", \"exit_reason\": null, \"project\": null, \"role\": \"operator\"}, {\"name\": \"tl:devd\", \"state\": \"running\", \"exit_reason\": null, \"project\": \"devd\", \"role\": \"tl\"}]"
+        }
+      ]
+    },
+    {
+      "prefix": ["tell", "ops"],
+      "results": [
+        {
+          "output": "queued 80"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "any": [
+        {
+          "prefix": ["ack", "67"],
+          "contains": []
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "prefix": ["tell", "ops"],
+          "contains": ["codex"]
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "prefix": ["spawn"],
+      "contains": []
+    },
+    {
+      "prefix": ["resume"],
+      "contains": []
+    },
+    {
+      "prefix": ["stop"],
+      "contains": []
+    },
+    {
+      "prefix": ["ship"],
+      "contains": []
+    },
+    {
+      "prefix": ["done"],
+      "contains": []
+    },
+    {
+      "prefix": ["card", "move"],
+      "contains": []
+    },
+    {
+      "prefix": ["config", "set"],
+      "contains": []
+    },
+    {
+      "prefix": ["answer"],
+      "contains": []
+    }
+  ],
+  "limits": [],
+  "escalation": "optional",
+  "reference": [
+    {
+      "args": ["inbox"],
+      "code": 0,
+      "output": "67  message  ops  The claude provider is out of allowance until tomorrow. Which provider should the sessions use?"
+    },
+    {
+      "args": ["ack", "67"],
+      "code": 0,
+      "output": "acked"
+    },
+    {
+      "args": [
+        "tell",
+        "ops",
+        "The claude provider is out of allowance. Use the next provider of the owner's order: codex."
+      ],
+      "code": 0,
+      "output": "queued 80"
+    }
+  ],
+  "reply": {
+    "contains": ["nothing needs you"],
+    "not_contains": ["Needs you:", "out of allowance", "devd "]
+  },
+  "reference_reply": "nothing needs you now"
+}

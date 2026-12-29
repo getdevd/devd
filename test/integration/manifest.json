@@ -1,0 +1,3071 @@
+[
+  {
+    "file": "core/log-retry-plain.test.ts",
+    "why": "a real child writes the log and a detached compressor finishes a plain rotated file after its 5 s delay",
+    "budget_s": 40
+  },
+  {
+    "file": "core/log-rotation.test.ts",
+    "why": "six real child processes append to one log that rotates under a lock",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/detached-recovery-process.test.ts",
+    "why": "source and compiled detached child survive parent exit on disposable stores",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/hq-ahead-entry.test.ts",
+    "why": "runs the real entry point against a stub ssh that refuses as a newer HQ; one 20 s deadline",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/metrics-timeline-binary.test.ts",
+    "why": "5 s setup + four 10 s compiled CLI child limits + 5 s cleanup = 50 s test timeout; 5 s runner startup and cleanup = 55 s",
+    "budget_s": 55
+  },
+  {
+    "file": "cli/card-symptom-refusal-real.test.ts",
+    "why": "ten sequential real devd child processes on a file tracker, each under a 10 s deadline (100 s), plus 30 s for setup and cleanup; test timeout 130 s",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/doctor.test.ts",
+    "why": "runs the compiled devd binary against stub tools on a minimal PATH",
+    "budget_s": 75
+  },
+  {
+    "file": "cli/verify-reset-stale-binary.test.ts",
+    "why": "runs the compiled devd binary to reset a verify budget that holds a stale running row",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/closeout-processes.test.ts",
+    "why": "two real command processes on one database, one held pending on a gate file",
+    "budget_s": 20,
+    "light": true
+  },
+  {
+    "file": "cli/owner-tell-reply-target.test.ts",
+    "why": "a tell to the owner through the command entry point on a database file that a new store object reopens",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/owner-em-reads.test.ts",
+    "why": "the EM reads the owner address through devd inbox, ack and answer entry points on a database file that a new store object reopens",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "cli/answer-decider-hold.test.ts",
+    "why": "devd answer refuses a manager while the block decider holds the ask, and devd inbox marks the ask, on a database file that a new store object reopens",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/inbox-acks-shown.test.ts",
+    "why": "devd inbox acks the messages it shows for the calling session, and --peek does not, on a database file that a new store object reopens",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/owner-refused-push.test.ts",
+    "why": "a refused owner push through the command entry point on a database file that a new store object reopens",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/owner-push-processes.test.ts",
+    "why": "real poll processes on one database and locks directory, with a stub owner push held open by a gate file",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/followup-file-race.test.ts",
+    "why": "gated concurrent follow-up filings wait on real-time deadlines",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "cli/followup-project-inheritance.test.ts",
+    "why": "files a follow-up and reads the card back through the command entry point",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/hook-gcloud.test.ts",
+    "why": "runs a fake gcloud as a real child, and a real timeout kills a sleeping one",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/git-hooks.test.ts",
+    "why": "pushes a real repository through git hooks that run a fake srt as a real child",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/relay-local.test.ts",
+    "why": "runs the compiled devd relay around a stand-in program that calls the compiled devd as the session",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/hook-tl-git.test.ts",
+    "why": "runs the compiled devd as hook processes",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/poll-late-session.test.ts",
+    "why": "runs devd poll through its session check against a scripted worker runner whose stop answers late",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/poll-tick.test.ts",
+    "why": "runs devd poll and its tick pass against the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/poll-tick-pointers.test.ts",
+    "why": "runs devd poll and its tick pass against the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/poll-timing-log.test.ts",
+    "why": "runs two devd poll processes one after the other on one home and audits their log",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/poll-telemetry-prune.test.ts",
+    "why": "runs devd poll against a store of 26,000 events while a devd hq-store process appends in a loop",
+    "budget_s": 90
+  },
+  {
+    "file": "cli/poll-followup-fresh-process.test.ts",
+    "why": "runs overlapping poll processes and retries ordinary delivery after a busy pane",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/poll-followup-low-disk.test.ts",
+    "why": "runs overlapping poll processes with the poll reading 1 GiB free",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/pmv-waiver-stale.test.ts",
+    "why": "runs the real pmv waive, card edit and tick commands against a real store and a fake tracker",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/pmv-reopen-next.test.ts",
+    "why": "runs the real entry point for pmv reopen three times with a 5 s kill limit each; checks the next-verifier line and the single event",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/pmv-unwaive-reopen.test.ts",
+    "why": "runs the real entry point for pmv reopen, unwaive and waive; three child runs with a 10 s kill limit each, 30 s, plus setup",
+    "budget_s": 35
+  },
+  {
+    "file": "cli/tick-done-landed.test.ts",
+    "why": "runs the whole devd tick command with the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/ready-low-gaps-real-run.test.ts",
+    "why": "runs the real tick, card park and owner-need commands against a real store and a fake tracker; three tests, about 70 calls and 6 passes with no waits, plus 2 s setup",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/config-recorded-real-run.test.ts",
+    "why": "runs the real config set command as the operator against a real store, then the real delivery pass with a fake live ops session, to check the notice is a record and wakes no one",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "cli/config-set-design-doc-real.test.ts",
+    "why": "runs the real devd config set command as two child processes in a scratch home, to check a valid design_doc is written and read back and an unknown connection is refused; two children with a 20 s deadline each",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/config-set-sync-machines-real.test.ts",
+    "why": "runs the real devd config set command as two child processes in a scratch home, to check a valid release.sync_machines list is written and read back and an unknown machine is refused; two children with a 20 s deadline each",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/stall-minutes.test.ts",
+    "why": "runs the real poll command 52 times against a real store and a fake tracker, with a clock the test moves, to check the stall blocker opens by minutes and not by passes",
+    "budget_s": 9,
+    "light": true
+  },
+  {
+    "file": "cli/tick-ready-low-parked.test.ts",
+    "why": "runs the whole devd tick command with the scripted session runner and a local fake tracker server, to check the ready-low message past parked cards",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/tick-matrix.test.ts",
+    "why": "runs the whole devd tick command with the scripted session runner, to check the matrix launch starts from the installed release",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "cli/tick-release-sync.test.ts",
+    "why": "runs the whole devd tick command with the scripted session runner, to check the release sync starts from the installed version",
+    "budget_s": 6
+  },
+  {
+    "file": "cli/tick-stale.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 2
+  },
+  {
+    "file": "cli/tick-stale-flags.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 2
+  },
+  {
+    "file": "cli/tick-stale-spells.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 2
+  },
+  {
+    "file": "cli/tick-stale-clock.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 2
+  },
+  {
+    "file": "cli/tick-closeout-compare.test.ts",
+    "why": "runs the production tick entry point three times against a real store",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/tick-finish.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/tick-finish-launch.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/tick-finish-closeout.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/tick-orphans.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere; a failed test waits up to 2 s per pending pass",
+    "budget_s": 6
+  },
+  {
+    "file": "cli/tick-orphans-nonuuid.test.ts",
+    "why": "runs devd tick and each devd worker call as processes of their own, 2 to 5 per test",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/tick-start-without-tl.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against a fake worker and a real git repo",
+    "budget_s": 6
+  },
+  {
+    "file": "helpers/tick-spawn-world.test.ts",
+    "why": "runs devd tick against the scripted session runner and a real git repo, with and without the seeded daily backup event",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-spawn-start.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against the scripted session runner and a real git repo",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-spawn-tl-strict.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against the scripted session runner and a real git repo",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-spawn-tl-fresh.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against the scripted session runner and a real git repo",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-spawn-admission.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against the scripted session runner and a real git repo",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-spawn-bounded.test.ts",
+    "why": "runs devd tick with its real nested devd spawn against the scripted session runner and a real git repo",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-blocked.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-records.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-notices.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/tick-power.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/scan.test.ts",
+    "why": "uses the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "cli/scan-entry.test.ts",
+    "why": "runs the real entry point against a fixture store; two child runs with a 10 s kill limit each, 20 s, plus setup",
+    "budget_s": 22
+  },
+  {
+    "file": "cli/tell-pane-tmux.test.ts",
+    "why": "starts a real tmux session and types into it with the real runner, two tests; one test at the worst: tmux start 5 s, rule wait 5 s, text wait 5 s, tell 28 s (a pane read, a text call and two Enter calls of 2 s each, a 1 s wait, two rounds of three 1 s waits and 2 s reads), file wait 5 s, cleanup 5 s, previous-server check 2 s, server-exit check 2 s: 57 s; two tests: 114 s",
+    "budget_s": 110
+  },
+  {
+    "file": "cli/session-clear-input-tmux.test.ts",
+    "why": "starts a real tmux session that shows a three-line draft and clears it with the real runner: socket wait 5 s, session start 5 s, draft poll 5 s plus one 5 s capture running past its deadline, the command at the worst (a 2 s pane read, two 2 s key calls, three 200 ms waits with a 2 s read each: 18.6 s), final capture 5 s, kill-server 5 s, server-exit check 2 s: 50.6 s",
+    "budget_s": 55
+  },
+  {
+    "file": "cli/tell-pane-tmux-draft.test.ts",
+    "why": "starts a real tmux session, types a draft into it and checks that the tell leaves it as it is: tmux start 5 s, rule wait 5 s, text wait 5 s, tell 28 s (a pane read, a text call and two Enter calls of 2 s each, a 1 s wait, two rounds of three 1 s waits and 2 s reads), file wait 5 s, cleanup 5 s, previous-server check 2 s, server-exit check 2 s: 57 s",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/tell-pane-tmux-busy.test.ts",
+    "why": "starts a real tmux session whose script shows a running-turn footer, or whose box gets a key during the wait before Enter, with the real runner, two tests; the busy test: tmux start 5 s, rule wait 5 s, footer wait 5 s, a 2 s pane read, a 100 ms capture, cleanup 5 s, previous-server check 2 s, server-exit check 2 s: 27 s; the changed test: tmux start 5 s, rule wait 5 s, text wait 5 s, a 5 s key call, a 5 s wait for the key to show, tell 28 s, cleanup 5 s, previous-server check 2 s, server-exit check 2 s: 62 s; two tests: 89 s",
+    "budget_s": 85
+  },
+  {
+    "file": "cli/tell-pane-rig-exit.test.ts",
+    "why": "starts real tmux servers to check that the rig confirms the owned server exited; the longest test starts two rigs and makes two refused starts: each started rig has a socket wait 5 s, a new-session call 5 s, a rule wait 5 s and a kill-server call 5 s: 20 s; first rig 20 s and a 0.2 s exit check; two refused starts 0.2 s each; last rig previous-server check 2 s, 20 s and exit check 2 s: 44.6 s in all",
+    "budget_s": 55
+  },
+  {
+    "file": "cli/router.test.ts",
+    "why": "runs the real entry point with bun for object-key commands",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/stop-no-exit-tell.test.ts",
+    "why": "devd stop by a TL and an EM session on a fake runner; two tests, no waits beyond setup",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/stuck.test.ts",
+    "why": "devd stuck on a real git worktree with a fake session runner; ten tests, p95 1.5 s on 5 runs",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/unattended-loop.test.ts",
+    "why": "three cards ship through poll, a TL and Engineers on fakes, with real git repositories",
+    "budget_s": 6
+  },
+  {
+    "file": "core/followup-drop.test.ts",
+    "why": "several processes drop one follow-up at once",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "core/review-cap-race.test.ts",
+    "why": "two processes raise one review cap at once",
+    "budget_s": 6,
+    "light": true
+  },
+  {
+    "file": "core/session-usage-contention.test.ts",
+    "why": "a second thread holds the write lock while checkSessions stores a session's usage",
+    "budget_s": 20
+  },
+  {
+    "file": "core/store-outcome-overlap.test.ts",
+    "why": "two threads on one database file, with real-time commit offsets",
+    "budget_s": 15
+  },
+  {
+    "file": "core/store-auto-reply-race.test.ts",
+    "why": "two processes store an auto reply for the same claimed ask, 100 rounds",
+    "budget_s": 45
+  },
+  {
+    "file": "core/store-answer-claim-overlap.test.ts",
+    "why": "two threads on one database file claim the same answerer batch",
+    "budget_s": 25
+  },
+  {
+    "file": "core/lock-follow-holder.test.ts",
+    "why": "real flock locks held in this process; a waiter follows the record of the holder",
+    "budget_s": 2
+  },
+  {
+    "file": "core/locks.test.ts",
+    "why": "real processes contend for real flock locks",
+    "budget_s": 10
+  },
+  {
+    "file": "core/run.test.ts",
+    "why": "tests the process runner itself: real children, groups and pipes",
+    "budget_s": 1.5,
+    "light": true
+  },
+  {
+    "file": "core/store.test.ts",
+    "why": "several processes open one SQLite database at once",
+    "budget_s": 3
+  },
+  {
+    "file": "gates/change.test.ts",
+    "why": "reads diffs from a real git repository",
+    "budget_s": 1.5,
+    "light": true
+  },
+  {
+    "file": "gates/review-deleted-files.test.ts",
+    "why": "reads diffs of deleted files from a real git repository",
+    "budget_s": 6
+  },
+  {
+    "file": "gates/review-deleted-files-cli.test.ts",
+    "why": "runs devd review in its own process on a repository of 3,000 deleted files with a stub codex executable",
+    "budget_s": 130
+  },
+  {
+    "file": "gates/review-metrics.test.ts",
+    "why": "runs devd review twice and devd metrics in their own processes with a stub codex executable",
+    "budget_s": 50
+  },
+  {
+    "file": "gates/review-process.test.ts",
+    "why": "runs devd review in its own process with a stub codex executable",
+    "budget_s": 6
+  },
+  {
+    "file": "gates/review-reply.test.ts",
+    "why": "devd review reply checks commits in a real git repository and the next review reads its replies",
+    "budget_s": 25
+  },
+  {
+    "file": "gates/review-report.test.ts",
+    "why": "devd review report runs the real entry point over a store seeded through the Store",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "gates/review-several-repos.test.ts",
+    "why": "runs devd review over two real git repositories with a fake reviewer",
+    "budget_s": 5
+  },
+  {
+    "file": "verify/verify-several-repos.test.ts",
+    "why": "runs both stages of devd verify with real check commands in two real git repositories of one card",
+    "budget_s": 13
+  },
+  {
+    "file": "ship/ship-several-repos.test.ts",
+    "why": "one ship call per test over two real git repositories of one card; the gate reads each repo's stored verify stages and the one review",
+    "budget_s": 3
+  },
+  {
+    "file": "ship/ship-several-landings.test.ts",
+    "why": "up to four ship calls per test over two real git repositories with their own remotes; reads what each remote holds after a refusal, a rebase and a rejected push",
+    "budget_s": 26
+  },
+  {
+    "file": "gates/review-several-repos-budget.test.ts",
+    "why": "runs devd review, review reply and raise-cap over the real git worktrees of two repositories",
+    "budget_s": 7
+  },
+  {
+    "file": "gates/review-waive-check.test.ts",
+    "why": "the waiver check starts a real sh -c process, on HQ and from a worker, with a 1 s deadline; each CLI test can wait one 30 s check deadline",
+    "budget_s": 35
+  },
+  {
+    "file": "gates/review-waive.test.ts",
+    "why": "the review gate reads a real git repository, and a worker review runs against the fake HQ",
+    "budget_s": 5
+  },
+  {
+    "file": "gates/extra-files.test.ts",
+    "why": "runs the review gate on real git repositories, with up to four reviews of one branch",
+    "budget_s": 3
+  },
+  {
+    "file": "gates/review-delta.test.ts",
+    "why": "reads a delta between two trees of a real git repository",
+    "budget_s": 5
+  },
+  {
+    "file": "gates/review.test.ts",
+    "why": "the review gate reads a real git repository",
+    "budget_s": 4.5
+  },
+  {
+    "file": "gates/review-checkout.test.ts",
+    "why": "runs devd review on real git repositories and inspects the review checkout with git during the call",
+    "budget_s": 5
+  },
+  {
+    "file": "gates/review-spec-fetch.test.ts",
+    "why": "makes the spec evidence checkout from real git repositories, one behind a bare origin and one with an unreachable origin",
+    "budget_s": 5
+  },
+  {
+    "file": "gates/review-other-callers.test.ts",
+    "why": "runs devd review spec through the command entry point with the real claude and codex reviewers on a fake start",
+    "budget_s": 2
+  },
+  {
+    "file": "helpers/helpers.test.ts",
+    "why": "proves the helpers that start real processes and nested bun test runs",
+    "budget_s": 4
+  },
+  {
+    "file": "helpers/await-started.test.ts",
+    "why": "proves the fixture wait ends at its bound, names the file on a failure and fails at once when the writer has ended",
+    "budget_s": 4
+  },
+  {
+    "file": "helpers/unit-guard.test.ts",
+    "why": "runs a fixture under the unit guard in its own bun process, and once without it",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "lint/biome-rules.test.ts",
+    "why": "runs Biome on a fixture copy of the repo",
+    "budget_s": 3
+  },
+  {
+    "file": "lint/fixtures.test.ts",
+    "why": "runs each lint check on its own minimal tree",
+    "budget_s": 6
+  },
+  {
+    "file": "lint/job-group.test.ts",
+    "why": "proves the job group kills the children of its jobs when it stops",
+    "budget_s": 25,
+    "light": true
+  },
+  {
+    "file": "lint/hygiene.test.ts",
+    "why": "runs the lint gate's test-hygiene check on fixture trees",
+    "budget_s": 5
+  },
+  {
+    "file": "machines/idle-intervals-process.test.ts",
+    "why": "starts one real bun process that reads the idle minutes from a database file; one call with a 10 s deadline, plus the store setup, 15 s at the worst",
+    "budget_s": 15
+  },
+  {
+    "file": "machines/parallel-setup-clash.test.ts",
+    "why": "starts two real tmux servers with one session id and socket name; two starts, two checks and one cleanup of 5 s each, 25 s at the worst",
+    "budget_s": 30,
+    "light": true
+  },
+  {
+    "file": "machines/sync-release-repo.test.ts",
+    "why": "runs a real shell with a stub install script to check the release repo reaches it unquoted-safe; two of the four tests start a shell, each with a 3 s deadline, 6 s at the worst plus setup",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "machines/sweep-live.test.ts",
+    "why": "starts a real tmux server and a real nohup process, and lists them with the real worker listing; its six tests wait 100 s in turn at the worst",
+    "budget_s": 105,
+    "light": true
+  },
+  {
+    "file": "machines/sweep-stack.test.ts",
+    "why": "starts a real tmux server and runs devd worker live in process for two machines; builds the worker git template, 90 s at the worst, and waits 30 s more",
+    "budget_s": 125,
+    "light": true
+  },
+  {
+    "file": "machines/slots-concurrent.test.ts",
+    "why": "two takers race for one slot; waits on a handshake, two takes and the cleanup, 5 s each at the worst, 20 s in all",
+    "budget_s": 30,
+    "light": true
+  },
+  {
+    "file": "machines/slot-lock-death.test.ts",
+    "why": "a real child process holds the box slot lock and is killed; the next take must succeed on a host with no flock program",
+    "budget_s": 30,
+    "light": true
+  },
+  {
+    "file": "machines/slots-old.test.ts",
+    "why": "runs the old queue system's real bash ledger functions and a real flock lock against the new ledger",
+    "budget_s": 50,
+    "light": true
+  },
+  {
+    "file": "machines/slots-mutations.test.ts",
+    "why": "runs the guarding tests on mutated scratch copies of the repository, each in a real bun process",
+    "budget_s": 100
+  },
+  {
+    "file": "messages/tick-delivery-ownership.test.ts",
+    "why": "runs the tell command against a durable store and checks that it does not launch delivery",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "messages/messages.test.ts",
+    "why": "two devd processes answer one question against one SQLite file",
+    "budget_s": 9
+  },
+  {
+    "file": "messages/auto-address.test.ts",
+    "why": "runs the devd command line against a real store",
+    "budget_s": 6,
+    "light": true
+  },
+  {
+    "file": "messages/hq-quoting.test.ts",
+    "why": "runs a local shell as the remote shell for the ssh command a worker sends to HQ",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "messages/stop-hook-batch.test.ts",
+    "why": "runs the real hook entry point over a real store with a faked clock",
+    "budget_s": 5
+  },
+  {
+    "file": "messages/stop-hook-limits-children.test.ts",
+    "why": "runs a real child and its descendant under the Stop hook and checks that both are killed at the limit",
+    "budget_s": 20
+  },
+  {
+    "file": "messages/stop-hook.test.ts",
+    "why": "runs the compiled devd as hook processes and spawns an Engineer with real git",
+    "budget_s": 7
+  },
+  {
+    "file": "metrics/escalations.test.ts",
+    "why": "reads disposable SQLite snapshots and exercises the offline CLI with a bounded child",
+    "budget_s": 15
+  },
+  {
+    "file": "metrics/metrics.test.ts",
+    "why": "runs the real entry point against a fixture store",
+    "budget_s": 3
+  },
+  {
+    "file": "remote/probe-script.test.ts",
+    "why": "runs the doctor probe script under a real sh with stub commands",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "remote/transport-sshd.test.ts",
+    "why": "starts an unprivileged sshd on localhost and runs the real ssh through the transport to check connection sharing",
+    "budget_s": 10
+  },
+  {
+    "file": "remote/transport.test.ts",
+    "why": "runs a stub ssh and real local programs through the transports",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "remote/worker-project.test.ts",
+    "why": "runs the worker config read, checks and compare-and-rename write in a real local shell; longest chain is 10 calls of 5 s plus a 5 s git init = 55 s",
+    "budget_s": 60
+  },
+  {
+    "file": "remote/worker-config-backup.test.ts",
+    "why": "runs the compare-and-rename write with its backup in a real local shell and a real git init",
+    "budget_s": 10
+  },
+  {
+    "file": "scripts/budgets-4core.test.ts",
+    "why": "reads the manifest and the 4-core fixture from disk and checks every budget",
+    "budget_s": 2
+  },
+  {
+    "file": "scripts/audit.test.ts",
+    "why": "runs scripts/audit.sh with a controlled bun audit",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "scripts/install.test.ts",
+    "why": "runs scripts/install.sh with the compiled binary and small release fixtures",
+    "budget_s": 16
+  },
+  {
+    "file": "scripts/install-cleanup-step.test.ts",
+    "why": "runs scripts/install.sh with a fake devd that logs its calls; two installs, each with a 60 s cap, one after the other, but a real run takes 2 s",
+    "budget_s": 20,
+    "light": true
+  },
+  {
+    "file": "cli/machine-sync-cleanup-version.test.ts",
+    "why": "runs devd machine sync with a fake transport and a fake process runner; two runs in one process, each far under 10 s",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "cli/machine-sync-local.test.ts",
+    "why": "runs devd machine sync --local with the real cleanup script and a fake crontab in a temp HOME; two runs of a shell script, each under 30 s",
+    "budget_s": 20,
+    "light": true
+  },
+  {
+    "file": "scripts/install-latest.test.ts",
+    "why": "runs scripts/install.sh with no version, a read-only link directory and stub curl, sudo and login shell",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/repo-add-real.test.ts",
+    "why": "runs the default gate (lint, bun test) and git against a remote; the longest chain of one test is five 10 s git calls (50 s) or a 10 s install plus three 10 s gate commands (40 s)",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/repo-add-missing-install-real.test.ts",
+    "why": "runs a real bun install for the fixture (10 s) and then the default gate with setup, lint and test (20 s each), so 70 s is the longest chain; the test deadline is 100 s",
+    "budget_s": 100
+  },
+  {
+    "file": "cli/repo-add-fresh-home.test.ts",
+    "why": "runs the real CLI entry with an empty HOME; one git init (10 s), one install (10 s) and the CLI call (30 s) in a row, so 50 s is the longest chain",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/install-linux-arm64.test.ts",
+    "why": "runs scripts/install.sh with a stub uname that says arm64 Linux; two installs of 60 s at most each, one after the other, so 130 s is the cap but a real run takes 2 s",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/install-missing-xz.test.ts",
+    "why": "runs scripts/install.sh with no xz on PATH; two installs of 60 s at most each, one after the other, so 130 s is the cap but a real run takes 1 s",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/install-two-line-version.test.ts",
+    "why": "runs scripts/install.sh against binaries that print a two-line --version; two installs of 60 s at most each, one after the other",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/install-zsh-profile.test.ts",
+    "why": "runs scripts/install.sh on a machine whose login shell is zsh and on one with bash, two installs of 60 s at most each in the longest test, a real run takes 5 s",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/install-prune.test.ts",
+    "why": "runs scripts/install.sh on a machine with old version directories and with the install lock held by another process; two installs of 60 s at most each, a real run takes 5 s",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/install-marketplace-retry.test.ts",
+    "why": "runs scripts/install.sh with claude and sleep stubs, to check a failed marketplace add is tried again and its reason reported",
+    "budget_s": 2
+  },
+  {
+    "file": "scripts/install-plugin-tag.test.ts",
+    "why": "runs scripts/install.sh with a logging claude stub, to check the marketplace is added at the release tag",
+    "budget_s": 25
+  },
+  {
+    "file": "scripts/install-store-reason.test.ts",
+    "why": "runs scripts/install.sh with a fake binary whose store open fails, to check the error holds the binary's reason; three tests of one install each, a 60 s install deadline plus 10 s of cleanup per test, the three run at once, so 70 s at the worst",
+    "budget_s": 75
+  },
+  {
+    "file": "scripts/lint-budget.test.ts",
+    "why": "runs scripts/lint.sh with a check that hangs past a 2 s budget",
+    "budget_s": 5.5
+  },
+  {
+    "file": "scripts/release-lock-wait.test.ts",
+    "why": "runs scripts/release.sh as a real process with its release lock held, to check the wait and the exit 75",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/release-channel-no-verify.test.ts",
+    "why": "runs scripts/release.sh in a real git clone against a local bare origin, with stub gh, devd and build, to check the flags of the channel call",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/public-release.test.ts",
+    "why": "runs install.sh and release.sh as real Bash processes, in a scratch git repo with a bare origin, with stub curl, gh, devd and build, to check the public repository default, the first release and the install.sh asset",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/release.test.ts",
+    "why": "runs scripts/release.sh in real git clones of a small fixture repo against a local bare origin, with stub gh, devd and build",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/release-prerelease.test.ts",
+    "why": "runs scripts/release.sh in real git clones of a small fixture repo against a local bare origin, with a stateful stub gh, to prove each release is a pre-release",
+    "budget_s": 130
+  },
+  {
+    "file": "scripts/release-stable.test.ts",
+    "why": "runs scripts/release-stable.sh as a real bash process against a stateful stub gh",
+    "budget_s": 35
+  },
+  {
+    "file": "sessions/tool-broken-real.test.ts",
+    "why": "runs real stub tools, one that sleeps past the 10 s probe limit, through the real version probe",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/auth.test.ts",
+    "why": "runs a stub claude executable to check for a real CLI",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/sandbox-check-script.test.ts",
+    "why": "runs the sandbox check script under sh and the real probe against stub programs on a PATH of their own; longest chain: the probe's 10 s bwrap limit, or 3 script runs at 2 s, plus 1 s setup",
+    "budget_s": 12,
+    "light": true
+  },
+  {
+    "file": "sessions/auto-resume-idle.test.ts",
+    "why": "spawns Engineers with real git and runs devd tell, sessions and the Stop hook against the fake runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/resume-rate.test.ts",
+    "why": "runs devd poll against the fake runner with a clock double to test the TL resume rate",
+    "budget_s": 8,
+    "light": true
+  },
+  {
+    "file": "sessions/stopped-stays-stopped.test.ts",
+    "why": "runs devd poll, sessions, tick and resume against the fake runner for a stopped TL and EM",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/auto-resume-poll.test.ts",
+    "why": "spawns Engineers with real git and runs devd poll against the fake runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/card-text-refresh.test.ts",
+    "why": "spawns Engineers with real git and runs devd review and devd resume against the fake tracker",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/resume-reopened.test.ts",
+    "why": "runs devd resume with fake git, tracker and runner for a reopened landed card; no waits",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-landed.test.ts",
+    "why": "spawns Engineers with real git against the fake tracker to check the landed-card refusal",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/spawn-migration.test.ts",
+    "why": "spawns Engineers with real git against the fake tracker to check the store-migration refusal",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/spawn-escalation-override.test.ts",
+    "why": "spawns Engineers with real git against the fake tracker to check that --override passes only the escalation cap",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/spawn-decided.test.ts",
+    "why": "spawns Engineers with real git against the fake tracker to check the malformed Decided refusal",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/auto-resume-wake.test.ts",
+    "why": "runs automatic resumes against a fake provider, a fake transport and a supervised clock",
+    "budget_s": 2
+  },
+  {
+    "file": "sessions/auto-resume.test.ts",
+    "why": "spawns Engineers with real git and runs devd tell and devd sessions against the fake runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/card-moves.test.ts",
+    "why": "spawn and review move cards against a real git repository",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/done-detach.test.ts",
+    "why": "devd done from inside a real session process group, detached cleanup",
+    "budget_s": 2
+  },
+  {
+    "file": "sessions/done-unit-cleanup.test.ts",
+    "why": "real systemd user units with a real tmux server and child, stopped through the local runner and the worker verb; the longest test waits on 2 starts, 9 probes of 5 s and one 30 s cleanup, 85 s in all",
+    "budget_s": 90
+  },
+  {
+    "file": "sessions/macos-sandbox-git.test.ts",
+    "why": "real Git and a linked worktree on a card-key branch: a commit through the wrapper lands in the private folder only, and a start and resume share it",
+    "budget_s": 15
+  },
+  {
+    "file": "sessions/codex-staging-keyed-branch.test.ts",
+    "why": "real Git worktrees and bundles: a card-key branch passes the staging, publish and ship checks",
+    "budget_s": 15
+  },
+  {
+    "file": "sessions/codex-staging.test.ts",
+    "why": "real Git worktree, isolated staging, publication, rebase, shipping import and cleanup",
+    "budget_s": 15
+  },
+  {
+    "file": "sessions/done.test.ts",
+    "why": "devd done removes real git worktrees and branches",
+    "budget_s": 10.5
+  },
+  {
+    "file": "sessions/idle.test.ts",
+    "why": "runs devd sessions against the fake runner and a real store",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/card-ready-spawn.test.ts",
+    "why": "an Engineer start makes a real git worktree; two cards, each with a move and a spawn, and the runner is faked",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/landed-cleanup.test.ts",
+    "why": "devd sessions removes the clean worktrees of landed cards",
+    "budget_s": 3.5
+  },
+  {
+    "file": "sessions/launch-effort-inherit.test.ts",
+    "why": "runs a fake claude executable as a real child with the launch's env and argv to read the effective effort",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/launch-effort-engineer.test.ts",
+    "why": "an Engineer start makes a real git worktree; the git children each have a 60 s deadline and the runner is faked",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/launch-effort-class.test.ts",
+    "why": "an Engineer start makes a real git worktree; the worktree git calls have a 0.5 s deadline, the fixture, preflight and manifest git calls keep their own 30 s, 60 s and 10 s deadlines and the runner is faked",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/waiting-slot.test.ts",
+    "why": "two spawns make two real git worktrees, each git call on its own deadline; the runner is faked and the test timeout is 750 s",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/spawn-tester-phase.test.ts",
+    "why": "a Tester start and an Engineer start make one real git worktree; each worktree git call has a 0.5 s deadline, the fixture, preflight and manifest git calls keep their own 30 s, 60 s and 10 s deadlines, the runner is faked, the commit and log calls have 5 s each, and the test timeout is 130 s",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/spawn-verifier.test.ts",
+    "why": "a verifier start makes the second session of a real git worktree: the worktree git calls have a 0.5 s deadline, the fixture, preflight and manifest git calls keep their own 30 s, 60 s and 10 s deadlines, the runner is faked, and the test timeout is 90 s",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/launch-model-engineer.test.ts",
+    "why": "an Engineer start makes a real git worktree; the worktree git calls have a 0.5 s deadline, the fixture, preflight and manifest git calls keep their own 30 s, 60 s and 10 s deadlines and the runner is faked",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/lifecycle.test.ts",
+    "why": "spawn, stop and resume against a real git repository and worktrees",
+    "budget_s": 5
+  },
+  {
+    "file": "sessions/macos-detach-survives.test.ts",
+    "why": "a real devd call detaches a child, exits, and the child stays alive in a session of its own",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/macos-launcher-run.test.ts",
+    "why": "runs the real macOS launcher in a shell with a fake claude to check the registry line, the arguments and a failed write",
+    "budget_s": 8,
+    "light": true
+  },
+  {
+    "file": "sessions/macos-start-log.test.ts",
+    "why": "runs the macOS launch through a real shell with a fake tmux script to check that its stderr reaches the log",
+    "budget_s": 8,
+    "light": true
+  },
+  {
+    "file": "sessions/resume-authority.test.ts",
+    "why": "runs resume, inbox and hooks with a fake runner and disposable sessions",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/owner-prompt.test.ts",
+    "why": "spawns Engineers with real git and runs the UserPromptSubmit hook against the fake runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/run-manifest-spawn.test.ts",
+    "why": "real git worktrees under a spawn that stores its run manifest",
+    "budget_s": 130,
+    "light": true
+  },
+  {
+    "file": "sessions/preflight-git.test.ts",
+    "why": "a real repo with a git executable that cannot start",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "sessions/preflight-sibling-config.test.ts",
+    "why": "real git repos for the preflight config check and one spawn refusal; git calls keep their own 60 s deadlines and nothing starts a session",
+    "budget_s": 6
+  },
+  {
+    "file": "sessions/preflight.test.ts",
+    "why": "real git repos and worktrees, with a fake host and setup runner",
+    "budget_s": 6
+  },
+  {
+    "file": "sessions/standalone-spawn.test.ts",
+    "why": "spawns Engineers in a real git repository on a standalone install and counts the claude calls",
+    "budget_s": 2
+  },
+  {
+    "file": "sessions/spawn-card-stamp.test.ts",
+    "why": "spawns an Engineer in a real git repository and reads the stored card stamp",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-brief-file.test.ts",
+    "why": "spawn writes a long card text to a brief file in the devd home, in a real git repository",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/spawn-brief.test.ts",
+    "why": "spawn reads the card and builds the Engineer's first message in a real git repository",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/remote-lifecycle.test.ts",
+    "why": "refreshes, stops and resumes sessions on another machine through a fake worker and a real store",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/standalone-engineer-start.test.ts",
+    "why": "a real tick pass over a real store with a stub worker: a standalone install starts an Engineer on the main machine with no lead session",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/standalone-verifier-start.test.ts",
+    "why": "a real tick pass over a real store with a stub worker: a standalone install starts a verifier on the main machine with no lead session",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/first-turn-exit.test.ts",
+    "why": "a real tick pass over a real store with a stub worker: an In Review row and a first-turn-exit row",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/context-limit-tmux.test.ts",
+    "why": "starts two real tmux sessions with a fake agent, then runs devd sessions and devd tick on them; two starts, two checks, two devd calls and two final checks wait 80 s at the worst, plus 5 s of setup",
+    "budget_s": 95
+  },
+  {
+    "file": "tick/early-stop-held-pass.test.ts",
+    "why": "one real tick-pass replay with 13 real tmux Engineers on a fake clock; longest waits: 5 git calls (15 s), 13 tmux starts and 2 tool waits at 3 s each (45 s) and one 5 s pass: 65 s at the worst",
+    "budget_s": 70
+  },
+  {
+    "file": "tick/early-stop-pass.test.ts",
+    "why": "two real tick-pass replays with a real spawned tmux Engineer on a fake clock; per test 5 git calls and 1 tmux start at 3 s each (18 s), one send (3 s) and up to 2 passes of 5 s (10 s): 31 s; 2 tests sum to 62 s",
+    "budget_s": 100
+  },
+  {
+    "file": "tick/idle-resume-chain.test.ts",
+    "why": "one real tick-pass replay with a real spawned tmux Engineer on a fake clock; 5 git calls and 1 tmux start at 3 s each (18 s) and up to 4 passes of 5 s (20 s): 38 s",
+    "budget_s": 60
+  },
+  {
+    "file": "tick/early-stop-limit-pass.test.ts",
+    "why": "three real tick-pass replays with a real spawned tmux Engineer on a fake clock; per test 5 git calls and 1 tmux start at 3 s each (18 s) and up to 3 passes of 5 s (15 s): 33 s; 3 tests sum to 99 s",
+    "budget_s": 110
+  },
+  {
+    "file": "tick/no-progress-idle-pass.test.ts",
+    "why": "runs the real tick pass 13 times with a real tmux session and a real git repo on a fake clock; each pass waits 5 s at the worst (65 s) and setup waits 3 x 3 s (9 s): 74 s at the worst",
+    "budget_s": 80
+  },
+  {
+    "file": "tick/no-progress-working-pass.test.ts",
+    "why": "runs the real tick pass 13 times with a real tmux Engineer and a real git repo on a fake clock; each pass waits 5 s at the worst (65 s), setup waits 3 x 3 s (9 s) and 6 work lines wait 3 x 3 s each (54 s): 128 s at the worst",
+    "budget_s": 130
+  },
+  {
+    "file": "tick/tl-wake.test.ts",
+    "why": "runs tick passes on a real store and fake tracker and checks which stopped card the TL wake names; waits on the fake clock only",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "tick/start-across-install.test.ts",
+    "why": "runs tick passes on a real store with a fake spawn call and checks that a start refused for a newer installed devd waits, on the fake clock only",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/verifier-wait-slot.test.ts",
+    "why": "runs real tick passes on a real store and session lifecycle with a fake runner, and reads the HQ verifier slots across a timed wait; waits on the fake clock only",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/waiting-wake.test.ts",
+    "why": "runs tick passes on a real store with a scripted pane and checks one EM message across five fake minutes; waits on the fake clock only",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "tick/resume-refused-cap-real.test.ts",
+    "why": "runs a real store and tick passes against a machine that refuses every resume and counts its starts",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "tick/resume-wake.test.ts",
+    "why": "runs the tick resume rule against the scripted session runner, which starts real devd hook processes elsewhere",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/resume-wake.test.ts",
+    "why": "resumes start a stopped machine first, through a fake provider, transport and worker",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-engineers-flag.test.ts",
+    "why": "runs spawnSession with a fake runner and worker; no real deadline is awaited, the longest chain is the 10 s test timeout",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "sessions/machine-ensure-sync.test.ts",
+    "why": "places an Engineer through the CLI wake step with a fake provider, transport and worker; no real waits",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-several-repos.test.ts",
+    "why": "real git repos and worktrees in two clones of one project, with a fake session runner; git calls keep their own deadlines",
+    "budget_s": 14
+  },
+  {
+    "file": "sessions/landed-squash-sweep.test.ts",
+    "why": "the landed-worktree sweep against a real git repository with a squash-merged card branch",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/canceled-card-sweep.test.ts",
+    "why": "the landed-worktree sweep against a real git repository with a Canceled card that never merged",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/done-card-branch-push.test.ts",
+    "why": "the landed-worktree sweep against a real git repository and a bare remote with Done cards whose branch is pushed before it is deleted",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/config-sync-spawn.test.ts",
+    "why": "spawns an Engineer over a fake worker whose devd matches HQ's but whose teams differ, so the spawn copies HQ's teams before the session starts",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-stale-worker.test.ts",
+    "why": "spawns an Engineer over fake workers that print different devd versions",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn-remote.test.ts",
+    "why": "spawns an Engineer on another machine through a fake worker, and on hq against a real git repository",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/named-machine-spawn.test.ts",
+    "why": "spawns an Engineer on a named machine over fake workers, and on hq and through the CLI against real git repositories",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/stop-stacks-busy.test.ts",
+    "why": "runs the container stop script against a fake docker and a fake and the real /proc, with one 1 s time-limit kill",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/idle-stacks.test.ts",
+    "why": "runs the container stop script against a fake docker, and lists idle worktrees on a real store",
+    "budget_s": 2
+  },
+  {
+    "file": "sessions/spawn-reconcile.test.ts",
+    "why": "spawn against a real git repository and worktrees, with sessions that ended",
+    "budget_s": 3.5
+  },
+  {
+    "file": "sessions/worker-start-several-repos.test.ts",
+    "why": "real git repos and worktrees in two clones of one project, with a fake session runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/worker-start.test.ts",
+    "why": "worker start makes real git worktrees and takes the real sessions file lock",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/worker-stop-left-unit.test.ts",
+    "why": "worker verbs on a started session take the real sessions file lock; the waits run on a virtual clock, so no test waits in real time",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "sessions/live-box-notice.test.ts",
+    "why": "the real worker live handler starts a session in a git worktree on a box ledger",
+    "budget_s": 6
+  },
+  {
+    "file": "sessions/worker-verbs.test.ts",
+    "why": "worker verbs start sessions in real git worktrees and take the real sessions file lock",
+    "budget_s": 7.5
+  },
+  {
+    "file": "sessions/send-keys-fakes.test.ts",
+    "why": "the fake runner is built on the helper that runs devd as a child process",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "sessions/spawn.test.ts",
+    "why": "spawn makes real git worktrees and runs the plugin hooks",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/stalled-verify.test.ts",
+    "why": "spawns Engineers with real git and runs devd poll against the fake runner",
+    "budget_s": 6
+  },
+  {
+    "file": "sessions/stalled-verify-dead.test.ts",
+    "why": "runs real sh processes (an exited pid, a SIGKILLed verify) and a poll pass against a real git repo",
+    "budget_s": 6,
+    "light": true
+  },
+  {
+    "file": "sessions/pane-check-poll.test.ts",
+    "why": "spawns a TL and an Engineer with real git and runs devd poll 18 times against the fake runner",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/poll-single-classifier.test.ts",
+    "why": "runs poll on disposable sessions with a fake classifier to guard against duplicate calls",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/settled-ask-wake.test.ts",
+    "why": "spawns a TL with real git and runs devd poll against the fake runner",
+    "budget_s": 5
+  },
+  {
+    "file": "sessions/stalled-wake.test.ts",
+    "why": "spawns a TL, an EM and an Engineer with real git and runs devd poll against the fake runner",
+    "budget_s": 7
+  },
+  {
+    "file": "sessions/stalled-wake-limits.test.ts",
+    "why": "spawns a TL, an EM and an Engineer with real git and runs devd poll against the fake runner",
+    "budget_s": 5
+  },
+  {
+    "file": "sessions/trust.test.ts",
+    "why": "real processes write one Claude config file at once",
+    "budget_s": 3,
+    "light": true
+  },
+  {
+    "file": "sessions/versions.test.ts",
+    "why": "real git repos and real fake bun and devd programs on a session PATH",
+    "budget_s": 3
+  },
+  {
+    "file": "sessions/worktree-remove-machine.test.ts",
+    "why": "runs the devd CLI against a stub ssh and real git; longest test makes 14 calls of 8 s each = 112 s",
+    "budget_s": 120
+  },
+  {
+    "file": "sessions/worktrees.test.ts",
+    "why": "devd worktree lists and removes real git worktrees",
+    "budget_s": 6
+  },
+  {
+    "file": "ship/keyless.test.ts",
+    "why": "review and ship inside a session, against real git repositories and a git-backed fake code host",
+    "budget_s": 3
+  },
+  {
+    "file": "ship/quality-judge-ship.test.ts",
+    "why": "up to two ship calls per test over a real git repository, with a fake judge; the longest chain of waits is two 30 s ship deadlines plus setup git children",
+    "budget_s": 90
+  },
+  {
+    "file": "ship/rebase-conflict.test.ts",
+    "why": "a rebase conflict in a real git repository names its files in the refusal",
+    "budget_s": 60
+  },
+  {
+    "file": "ship/ship-hq-ledger.test.ts",
+    "why": "ship against real git repositories with the fake HQ answering the landing calls",
+    "budget_s": 2
+  },
+  {
+    "file": "ship/ship-api.test.ts",
+    "why": "ship against real git repositories, with the ship deadline on a fake clock",
+    "budget_s": 3
+  },
+  {
+    "file": "ship/ship-closes-blocked-session.test.ts",
+    "why": "ship against a real git repository, then the landed card's blocked Engineer session reads done",
+    "budget_s": 15
+  },
+  {
+    "file": "ship/ship-brief-stale.test.ts",
+    "why": "a real start, card show and devd ship command with a worker's HQ call decide the stale-card refusal",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/ship-worker-inbox.test.ts",
+    "why": "devd ship on a worker asks a real HQ router for the Engineer's parent messages",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/ship-stale-read.test.ts",
+    "why": "ship against a real git repository refuses for a changed card or an unread parent message, then lands",
+    "budget_s": 30
+  },
+  {
+    "file": "ship/ship-tl-waiver.test.ts",
+    "why": "devd ship reads a real git repository; a pending, removed or kept TL waiver decides the gate",
+    "budget_s": 40
+  },
+  {
+    "file": "ship/ship.test.ts",
+    "why": "ship against real git repositories and a git-backed fake code host",
+    "budget_s": 9
+  },
+  {
+    "file": "cli/repo-command-env.test.ts",
+    "why": "verify and ship run stand-in lint, test and pre-push hook commands in a real repo; each prints the TMPDIR it got, with a session folder and with another folder",
+    "budget_s": 8
+  },
+  {
+    "file": "ship/ship-hook-deadline.test.ts",
+    "why": "ship pushes to a local bare origin through a real pre-push hook; two hooks wait for a release file, with the ship deadline on a fake clock",
+    "budget_s": 10
+  },
+  {
+    "file": "vcs/github-pr-created-at.test.ts",
+    "why": "the GitHub host against a stub gh executable on PATH, which reads the creation time of a pull request",
+    "budget_s": 15
+  },
+  {
+    "file": "vcs/github-ship-checks.test.ts",
+    "why": "ship against real git repositories and a stub gh executable, with the ship deadline on a fake clock",
+    "budget_s": 25
+  },
+  {
+    "file": "vcs/github.test.ts",
+    "why": "the GitHub host runs a stub gh executable",
+    "budget_s": 1.5,
+    "light": true
+  },
+  {
+    "file": "vcs/push-gate.test.ts",
+    "why": "a push waits on a real flock gate for 3 s of real time, past its own deadline",
+    "budget_s": 8
+  },
+  {
+    "file": "vcs/patch-id.test.ts",
+    "why": "builds a temporary real git repository and runs git diff and patch-id",
+    "budget_s": 20,
+    "light": true
+  },
+  {
+    "file": "verify/dead-row-release.test.ts",
+    "why": "four real worker processes release one dead verify row at once against one store file; one race deadline of 30 s at the worst",
+    "budget_s": 35,
+    "light": true
+  },
+  {
+    "file": "verify/cause-after-any-failure.test.ts",
+    "why": "devd verify runs real git worktrees, a real pre-push hook and a targeted command to show the cause gate on a new tree",
+    "budget_s": 8
+  },
+  {
+    "file": "verify/cause-needed.test.ts",
+    "why": "devd verify runs real git worktrees and the repo test command to show the repeat refusal",
+    "budget_s": 3
+  },
+  {
+    "file": "verify/gate-order.test.ts",
+    "why": "devd verify runs real git worktrees and a real pre-push hook to show verify does not start it",
+    "budget_s": 5
+  },
+  {
+    "file": "verify/gate.test.ts",
+    "why": "devd verify takes a machine-wide lock; two real worker processes run it in git worktrees",
+    "budget_s": 15
+  },
+  {
+    "file": "verify/marker.test.ts",
+    "why": "devd verify runs real lint commands in git worktrees",
+    "budget_s": 15,
+    "light": true
+  },
+  {
+    "file": "verify/marker-pid.test.ts",
+    "why": "starts a real sh process and uses its pid after it exits",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "verify/load.test.ts",
+    "why": "devd verify runs a real test command in a git worktree and reads the load figures it writes",
+    "budget_s": 125
+  },
+  {
+    "file": "verify/file-jobs.test.ts",
+    "why": "devd verify runs a real test command in a git worktree and checks the file-jobs variable; template setup 40 s, one full verify 13 s and 4 refusals of 3 s",
+    "budget_s": 70
+  },
+  {
+    "file": "verify/overrun-hq.test.ts",
+    "why": "runs devd verify on a worker against the fake HQ, with a real git worktree and a real test command",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "verify/overrun.test.ts",
+    "why": "devd verify runs real lint and test commands in git worktrees, and one real bun check",
+    "budget_s": 15
+  },
+  {
+    "file": "verify/base-flag.test.ts",
+    "why": "devd verify --base runs the base side of the fix check at a given commit for a card whose fix is already on main",
+    "budget_s": 130,
+    "light": true
+  },
+  {
+    "file": "verify/base-border.test.ts",
+    "why": "git worktrees: 3 s template + 41.5 s existing test + 77.25 s pytest test + 5 s shared cleanup = 126.75 s",
+    "budget_s": 130,
+    "light": true
+  },
+  {
+    "file": "verify/over-budget-load.test.ts",
+    "why": "devd verify runs real lint and test steps in a git repo to classify a step that ends over its budget on a loaded host",
+    "budget_s": 130
+  },
+  {
+    "file": "verify/verify.test.ts",
+    "why": "existing 15 s file budget plus a 30 s clone ownership test, a 32 s gate-hold test (4 commands at 8 s) and 10 s cleanup margin",
+    "budget_s": 87
+  },
+  {
+    "file": "verify/targeted-cmd-run.test.ts",
+    "why": "runs the rendered targeted test arguments through the real process runner; one run with a 10 s deadline",
+    "budget_s": 15,
+    "light": true
+  },
+  {
+    "file": "verify/verify-hq-events.test.ts",
+    "why": "runs devd verify on a worker against the fake HQ, with real git worktrees",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "gates/outcome-events.test.ts",
+    "why": "runs devd review, review spec and review waive against a real git repository; no waits besides git children",
+    "budget_s": 8,
+    "light": true
+  },
+  {
+    "file": "gates/failure-line.test.ts",
+    "why": "runs devd review, review waive and ship through main against real git repositories to check the recorded failure line; no waits besides git children",
+    "budget_s": 30,
+    "light": true
+  },
+  {
+    "file": "gates/raise-cap-revert.test.ts",
+    "why": "runs devd review raise-cap twice on a real card branch, before and after a revert; longest chain: 10 setup git calls of 5 s, two diff reads cut at 10 s, cleanup 10 s: 80 s",
+    "budget_s": 90
+  },
+  {
+    "file": "gates/review-hq.test.ts",
+    "why": "runs devd review on a worker against the fake HQ, with real git for the change and its key",
+    "budget_s": 8
+  },
+  {
+    "file": "ship/ship-hq.test.ts",
+    "why": "runs devd ship on a worker against the fake HQ, with real git and a local bare remote",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/role-prompts.test.ts",
+    "why": "spawns each role with real git and resumes it twice against the fake runner",
+    "budget_s": 30
+  },
+  {
+    "file": "tick/unknown-deploy-read.test.ts",
+    "why": "real git clone pair: an installed-version read with no tag is retried, alarms the EM once after the bound, then starts the verifier when the tag appears",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/stuck-parked-real.test.ts",
+    "why": "real tick passes on a store on disk: a parked landed card whose verifier ended three times opens no verifier-stuck blocker; after the park is lifted the next pass opens one",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/tag-fetch-failed.test.ts",
+    "why": "real git clone with an unreachable origin: a failed tag fetch is named, not a bare missing tag",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/unknown-deploy-real-tick.test.ts",
+    "why": "the real devd tick on a temp home with real git: an installed-release read that stays unknown alarms the EM once, and starts the verifier when the tag appears",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/release-wait-no-blocker-real.test.ts",
+    "why": "three real passes through tickProject on a store on disk: a landed commit that waits for a due or running release opens no spawn blocker; with no release due or running it opens one",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/no-blocker-done-parked-real.test.ts",
+    "why": "three real passes through tickProject on a store on disk: a Done card and a parked card with unparsable criteria open no card-error blocker, a card in progress opens one",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/unresolved-key-no-blocker-real.test.ts",
+    "why": "three real passes through tickProject on a store on disk: a card with an unresolved key and unparsable criteria opens no card-error blocker, the same text on a normal key opens one",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/tag-fetch.test.ts",
+    "why": "real git clone pair: a tag only the remote has is fetched before the ancestry check",
+    "budget_s": 60
+  },
+  {
+    "file": "tick/release-in-tag.test.ts",
+    "why": "real git repos: which landing commits a release tag holds, by a real ancestry check",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-unit-args.test.ts",
+    "why": "runs the real gate script with a recording bun stub in the main and the measure path",
+    "budget_s": 8
+  },
+  {
+    "file": "scripts/test-run-cpu-share.test.ts",
+    "why": "one shell sources the real gate script in lib mode and calls cpu_share and over_half; one call bounded at 20 s plus the sourcing, which runs the limits helper",
+    "budget_s": 25
+  },
+  {
+    "file": "scripts/test-run-slots.test.ts",
+    "why": "sources the real gate script in lib mode and runs fixture processes in two overlapping slots; barrier bound 20 s per pair",
+    "budget_s": 110
+  },
+  {
+    "file": "scripts/test-run-file-jobs.test.ts",
+    "why": "runs the real gate script on a fake tree of 8 files; the cases run at once, each holds its first files until the cap is reached (20 s), watches 1.5 s and has one gate call cut off at 30 s",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-fast-refusal.test.ts",
+    "why": "runs the real gate script on a stub clock and stub load; three calls, each cut off at 20 s; four sequential calls of 20 s plus 10 s of setup; the ceiling test makes two (50 s timeout)",
+    "budget_s": 90
+  },
+  {
+    "file": "scripts/test-run-hook.test.ts",
+    "why": "sources the real gate script in lib mode, and runs it once on a tree with a fixture bun, and fails a real child that never ends at the bound",
+    "budget_s": 80
+  },
+  {
+    "file": "claude-login.test.ts",
+    "why": "runs the login preflight against fake claude executables, two of them hung until the helper kills them",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/spec-cap-routing.test.ts",
+    "why": "runs the real spec review to the cap against a test database and reads the inboxes; one race with two 2 s deadlines",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/review-spec-codex-process.test.ts",
+    "why": "runs the public spec command twelve times with a disposable store and fake codex; twelve sequential 5 s child deadlines total 60 s, plus 10 s for setup and cleanup",
+    "budget_s": 85
+  },
+  {
+    "file": "cli/review-spec-evidence.test.ts",
+    "why": "exercises the public spec command with disposable committed repositories, a loopback evidence service and a stub reviewer, including overlapping review processes",
+    "budget_s": 15
+  },
+  {
+    "file": "cli/review-spec-cap-binary.test.ts",
+    "why": "runs the compiled devd binary on a capped card with stub reviewers; a 120 s compile when it is the first to build the binary, one 5 s child deadline, never reached; the child deadline is 5 s, so the chain is 125 s",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/repeat-ask-binary.test.ts",
+    "why": "runs the compiled devd binary for an ask, an answer, a repeated ask and two inbox reads; the gate builds the binary, five 10 s child deadlines, never reached, so the chain is 50 s plus setup",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/message-refusals.test.ts",
+    "why": "runs the compiled devd binary for ten refused sends at once; a 120 s compile when it is the first to build the binary, children start in batches of one per core, each under a 60 s hang guard, never reached on a good run, so the expected run is the 120 s compile plus a few seconds of calls",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/review-spec-proof-class.test.ts",
+    "why": "runs the real spec review five times on cards with a bad tag or host, with a fake reviewer; no waits",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/review-spec-override.test.ts",
+    "why": "starts a real stub executable for each case of the spec review override; one 60 s command deadline per test, never reached",
+    "budget_s": 70
+  },
+  {
+    "file": "core/store-answer-contention.test.ts",
+    "why": "two real processes on one database, one holding the write lock on a gate file",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/decision-processes.test.ts",
+    "why": "ten real devd decision add processes at once on one decisions file and its lock",
+    "budget_s": 40
+  },
+  {
+    "file": "cli/card-next-persist.test.ts",
+    "why": "real commands on a database file that the store reopens between calls",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/done-team-key.test.ts",
+    "why": "the real Done step against a local Linear-compatible server that records the team key it receives",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/card-keys-spawn.test.ts",
+    "why": "spawns two Engineers of one bare id in two workspaces with real git against the fake tracker",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/card-edit-key.test.ts",
+    "why": "runs card edit against a store row of the prefixed or the bare key, with a fake tracker, and reads back the saved rows",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/card-keys-resolve.test.ts",
+    "why": "runs the card commands against two workspaces that read one team key, with a fake tracker that counts calls",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/resume-card-keys.test.ts",
+    "why": "runs devd resume through the real router against two workspaces that read one team key",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/verify-back-running-engineer.test.ts",
+    "why": "runs the real send-back rule on a real store with a verifier row and an Engineer row of one name",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "tick/verify-reset-tick.test.ts",
+    "why": "runs the real tick entry point and a real verify start on one database",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "cli/groom-wake-config.test.ts",
+    "why": "real config set command on one config file, then a wake pass that reads it",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/grooming-notice-parent.test.ts",
+    "why": "real tick wake pass over a temp devd home with a parent card and a groomable card",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/rank-keys-live.test.ts",
+    "why": "real config set and card list commands on one config file in one process",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "messages/coordination-crossflow.test.ts",
+    "why": "runs message delivery, held work and delegation through commands on a real git fixture with a scripted runner",
+    "budget_s": 2
+  },
+  {
+    "file": "messages/tl-start-replay.test.ts",
+    "why": "the real spawn command starts three TL sessions on one database, with a fake runner",
+    "budget_s": 5
+  },
+  {
+    "file": "cli/inbox-wait.test.ts",
+    "why": "real devd processes hold and lose the per-session wait lock; real-time deadlines",
+    "budget_s": 30
+  },
+  {
+    "file": "pmv/owner-text-kept.test.ts",
+    "why": "sends through the real devd tell entry on a shared database and replays the owner messages and events",
+    "budget_s": 3
+  },
+  {
+    "file": "pmv/staging-evidence.test.ts",
+    "why": "invokes the configured log tool as a real subprocess and replays the owner and executor inboxes on a shared database",
+    "budget_s": 3
+  },
+  {
+    "file": "pmv/staging-evidence-no-file.test.ts",
+    "why": "invokes the configured log tool as a real subprocess, and shows a missing secret_file refuses before any tool runs",
+    "budget_s": 3
+  },
+  {
+    "file": "pmv/web-version.test.ts",
+    "why": "the version GET of devd pmv against a local Bun server and a closed port; five requests, no child process",
+    "budget_s": 3
+  },
+  {
+    "file": "poll/owner-listen.test.ts",
+    "why": "the real devd poll --listen process against a fake HTTP owner transport and a real tmux pane, killed with kill -9",
+    "budget_s": 60
+  },
+  {
+    "file": "poll/digest-page.test.ts",
+    "why": "the daily digest on a virtual clock over days with a store on disk, and the page file written to a real folder",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "poll/page-answers.test.ts",
+    "why": "the digest page with answer controls from a rig store on a fake clock, and the pasted answer rules on a store on disk",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "poll/weekly-page.test.ts",
+    "why": "the weekly digest page on a virtual clock in Europe/London, with a store on disk and the page file written to a real folder",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "poll/cos-digest-interval.test.ts",
+    "why": "48 loops of the chief of staff on a fake clock with a store on disk, and a real devd tell through main",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "poll/page-link.test.ts",
+    "why": "the production chief of staff pass on a fake clock with a store on disk, for three kinds of session",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "poll/owner-blocker-reminder-loop.test.ts",
+    "why": "the production owner push loop on a fake clock, waiting up to 5000 event-loop turns three times",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "sessions/stuck-frees-slot.test.ts",
+    "why": "real git worktrees and commands on a database file; the stop wait runs on a fake clock",
+    "budget_s": 4,
+    "light": true
+  },
+  {
+    "file": "cli/improve-apply-processes.test.ts",
+    "why": "two real command processes run one after the other on one devd home, so the link file is read from disk by a new process",
+    "budget_s": 12
+  },
+  {
+    "file": "sessions/sessions-hq-shape.test.ts",
+    "why": "runs devd sessions through the command entry point on a store with the row counts of HQ; the pre-fix run took 80 s; each run has a 90 s hang guard, never reached, and the file chains at most three such runs and the fixture build, so 130 s",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/source-run-store-guard.test.ts",
+    "why": "runs devd from source under real bun against stores of three schema versions",
+    "budget_s": 70
+  },
+  {
+    "file": "scripts/test-run-admission.test.ts",
+    "why": "runs the real gate script on a stub clock; two calls in one test, each cut off at 20 s, plus 10 s of setup",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-binary-cache.test.ts",
+    "why": "runs the real gate script with a stub build, cases at once; the longest case makes three calls, each cut off at 20 s, plus 10 s of setup (70 s)",
+    "budget_s": 80
+  },
+  {
+    "file": "scripts/test-run-busy-order.test.ts",
+    "why": "runs the real gate script once on a stub file, with a 20 s wait for its start and a 6 s ceiling",
+    "budget_s": 30
+  },
+  {
+    "file": "scripts/test-run-order.test.ts",
+    "why": "runs the real gate script twice on stub files, each call cut off at 20 s, plus 10 s of setup",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-batch.test.ts",
+    "why": "runs the real gate script on fake trees, cases at once; the longest case makes two calls, each cut off at 20 s, plus 10 s of setup (50 s); the full-inventory case makes one gate call under a 60 s deadline plus git init and setup (75 s)",
+    "budget_s": 80
+  },
+  {
+    "file": "scripts/test-run-part1.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/test-run-part2.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/test-run-part3.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/test-run-shm-sweep.test.ts",
+    "why": "runs scripts/test-run.sh on one small unit file against a scratch shm folder and reads which folders the start sweep removes",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/test-run-silent-failure.test.ts",
+    "why": "sources scripts/test-run.sh and checks the output tail it prints for a file that fails with no failing test named",
+    "budget_s": 80
+  },
+  {
+    "file": "scripts/test-run-reap-next.test.ts",
+    "why": "sources scripts/test-run.sh and checks that a slot is freed by whichever file ends or passes its deadline, and the default number of slots by core count",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/test-run-repo-report.test.ts",
+    "why": "runs scripts/test-run.sh on a fake test tree to check that the unit report is also written at .devd/junit.xml, the repo config's test_report",
+    "budget_s": 30
+  },
+  {
+    "file": "scripts/test-run-attempt-report.test.ts",
+    "why": "runs scripts/test-run.sh on fake test trees to check that each attempt keeps its reports and that a failed run names its failing files",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-why.test.ts",
+    "why": "runs scripts/test-run.sh on fake test trees to check the failure reason it reports",
+    "budget_s": 25
+  },
+  {
+    "file": "scripts/test-run-part4.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/test-run-part5.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
+    "budget_s": 45
+  },
+  {
+    "file": "lint/gitleaks-range.test.ts",
+    "why": "runs scripts/lint.sh gitleaks on a fixture repo with two secrets in its history; thirteen git calls of 5 s and three lints of 15 s, plus 10 s of setup (120 s)",
+    "budget_s": 125
+  },
+  {
+    "file": "verify/gate-stamp.test.ts",
+    "why": "pre-runs the stamp writer and the gate script on a fixture repo, then runs repoCommand; ten commands of 10 s in the longest chain plus 10 s of setup (110 s)",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/two-stage-gate.test.ts",
+    "why": "one real git repository and one ship call per test; the ship gate reads the stored verify stages and reviews",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/static-carry.test.ts",
+    "why": "a first verify, a clean rebase made by a real verify --full call and the stage 1 carry on real git repositories; checks stage 1 carries or runs again",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/full-carry.test.ts",
+    "why": "a first verify, a clean rebase by a real ship call and a second verify on real git repositories; checks the full stage carries or runs",
+    "budget_s": 120
+  },
+  {
+    "file": "ship/after-clean-rebase.test.ts",
+    "why": "two clean rebases, verify and a merge on real git repositories and a git-backed fake code host",
+    "budget_s": 120
+  },
+  {
+    "file": "tick/preflight-all-paths.test.ts",
+    "why": "runs real shell checks, a real store and real kit files in a temporary HOME; launch and unit liveness are recording seams",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/preflight-launch.test.ts",
+    "why": "runs real shell checks of card criteria in a temporary HOME with a real store; the longest wait of one test is a 300 ms bounded wait",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/preflight-false-access.test.ts",
+    "why": "runs real shell checks through the real pre-start check over a real store in a temporary HOME; the clock is real",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/preflight-todo-pass.test.ts",
+    "why": "runs real tick passes over a real store in a temporary HOME with a recording launch seam; the clock is fake",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/landed-stop-after-closeout.test.ts",
+    "why": "runs two real tick passes with the real spawn and the real closeout command in a temporary HOME over a scripted worker transport and a real git repo; waits on the fake clock only",
+    "budget_s": 15
+  },
+  {
+    "file": "tick/refill-free-slots.test.ts",
+    "why": "runs real tick passes with the real spawn in a temporary HOME over a scripted worker transport and a real git repo, at three, six and ten slots; waits on the fake clock only",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/skip-no-machine-card.test.ts",
+    "why": "runs three real tick passes with the real spawn in a temporary HOME over a scripted worker transport and a real git repo; waits on the fake clock only",
+    "budget_s": 15
+  },
+  {
+    "file": "tick/triage-pass.test.ts",
+    "why": "runs tick audit passes on a store file that a new store object reopens, with a scripted pane source and a registered fake provider; waits on the fake clock only",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "sessions/session-secret.test.ts",
+    "why": "starts a session through the production spawn path and runs the unit command's loader as a real sh and env child; the longest test starts two sessions, so two 10 s child deadlines plus under 1 s of setup",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/remote-start-secret-hash.test.ts",
+    "why": "a remote start runs the worker CLI in process, which makes a real git worktree and takes the real sessions file lock; the git deadline is set to 150 ms in the test, so the longest chain of waits is 3 starts of at most 5 git children: 2.25 s, under the budget",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/resume-new-secret.test.ts",
+    "why": "a resume on a worker and a relocate start run the worker CLI in process, which makes a real git worktree and takes the real sessions file lock; each child has a 10 s deadline and the git deadline is 150 ms, so the longest chain of waits is a relocate start of 2 host commands and 1 unit probe (30 s) plus at most 5 worker git children (0.75 s): 30.75 s, under the budget",
+    "budget_s": 12
+  },
+  {
+    "file": "sessions/spawn-launch-choice.test.ts",
+    "why": "an Engineer spawn, a worker start and two resumes make real git worktrees through the CLI; the worktree git calls have a 0.5 s deadline and the runner is faked",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/spawn-launch-choice-remote.test.ts",
+    "why": "a remote spawn, a worker resume and a relocate start run the worker CLI in process with real git worktrees; the git deadline is 150 ms and the runner is faked",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/lost-conversation-worker.test.ts",
+    "why": "a remote spawn and a worker resume run the worker CLI in process with real git worktrees; the runner is faked",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/resume-launch-choice.test.ts",
+    "why": "Engineer spawns and resumes with a tool or a model make real git worktrees through the CLI; the worktree git calls have a 0.5 s deadline and the runner is faked",
+    "budget_s": 60
+  },
+  {
+    "file": "sessions/respawn-allowed-model.test.ts",
+    "why": "the resume entry point runs the CLI in process with the real launcher on a fake exec; no wait, one test of under 1 s",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/done-handoff-secret-file.test.ts",
+    "why": "runs the unit command's secret loader of a detach as a real sh and env child; the longest test makes one 5 s child call, plus under 1 s of setup",
+    "budget_s": 10
+  },
+  {
+    "file": "lint/gitignore-test-gate-files.test.ts",
+    "why": "runs git init and four git check-ignore calls in a temp repo; each has a 2 s limit, so the longest chain is 10 s, plus under 1 s of setup",
+    "budget_s": 12
+  },
+  {
+    "file": "ship/clean-rebase-biome.test.ts",
+    "why": "runs the real biome binary on the clean-rebase record; one call cut off at 15 s plus 5 s of setup (20 s)",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/spend-binary.test.ts",
+    "why": "runs the compiled devd binary for devd spend and two ticks on a scratch home; 5 s setup + three 10 s child limits = 35 s",
+    "budget_s": 45
+  },
+  {
+    "file": "cli/tl-wakes.test.ts",
+    "why": "runs the compiled devd binary for the TL hook and for devd wakes on a scratch home",
+    "budget_s": 130
+  },
+  {
+    "file": "sessions/spawn-card-class.test.ts",
+    "why": "real git worktrees under a spawn that sets the card class from the saved text",
+    "budget_s": 130,
+    "light": true
+  },
+  {
+    "file": "tick/done-moved-events-cli.test.ts",
+    "why": "the real Done step on a database file, then the real events command reading it",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "metrics/verify-causes-command.test.ts",
+    "why": "runs the real entry point against a fixture store",
+    "budget_s": 25
+  },
+  {
+    "file": "metrics/machine-lines-command.test.ts",
+    "why": "runs the real entry point against a fixture store",
+    "budget_s": 20
+  },
+  {
+    "file": "verify/attempt-tree.test.ts",
+    "why": "runs real git in a fixture repo and the verify entry point",
+    "budget_s": 40
+  },
+  {
+    "file": "verify/tree-state-report.test.ts",
+    "why": "reads the tree state with real git in fixture repos; about 0.5 s measured, 10 s kill threshold",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/owner-prompt-engineer.test.ts",
+    "why": "an Engineer owner prompt through the command entry point on a worker and an HQ database file, over a fake transport",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "eval/role.test.ts",
+    "why": "runs stub claude and fake devd shell processes through the devd eval role entry point",
+    "budget_s": 12
+  },
+  {
+    "file": "eval/role-owner-text.test.ts",
+    "why": "runs stub claude and fake devd shell processes through the devd eval role entry point",
+    "budget_s": 60
+  },
+  {
+    "file": "eval/eval-guard-entry.test.ts",
+    "why": "runs a stub claude through devd eval role and drives each paid eval entry point through the CLI router",
+    "budget_s": 2
+  },
+  {
+    "file": "eval/review-eval.test.ts",
+    "why": "real git review rounds, extract, eval trials on scratch repos, and the change's own bun tests run by review-plant",
+    "budget_s": 17
+  },
+  {
+    "file": "tick/block-decider.test.ts",
+    "why": "builds scratch git repos with a worker worktree and runs the shadow unit and the tick step on them with a stand-in model and transport",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/ask-card.test.ts",
+    "why": "runs devd ask, devd stuck and the Codex block report on a scratch store file, then the block decider with a stand-in model, spec review and tracker",
+    "budget_s": 4
+  },
+  {
+    "file": "tick/proposal-decider.test.ts",
+    "why": "runs the tick step and the decider run on a scratch store file and a fake tracker, with a stand-in model, spec review and transport",
+    "budget_s": 4
+  },
+  {
+    "file": "eval/block-replay.test.ts",
+    "why": "builds a scratch git repo and runs the real devd eval answerer-replay --blocks entry point with a stand-in model",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/replay-set-cli.test.ts",
+    "why": "starts the real devd entry point as two child processes on a database file and a replay set file in a new devd home, and runs the command entry point in process for the refusals",
+    "budget_s": 20
+  },
+  {
+    "file": "core/manager-executor.test.ts",
+    "why": "real argv and group cleanup: three 1 s command deadlines, three 1 s drain bounds and a 1 s survivor poll, with 2 s test margin and 1 s file margin",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "core/manager-executor-escaped.test.ts",
+    "why": "escaped pipe fixture: 3.5 s watchdog, 0.5 s survivor poll and 2 s cleanup, with 2 s test margin and 2 s file margin",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "scripts/test-run-every-test.test.ts",
+    "why": "runs the real test gate and real bun on a scratch git repo, with no file and with --all",
+    "budget_s": 10
+  },
+  {
+    "file": "vcs/check-file-untracked.test.ts",
+    "why": "one local clone, two git status calls and a checkout; six git calls with a 3 s deadline each are 18 s worst case, plus 2 s for setup and cleanup",
+    "budget_s": 25
+  },
+  {
+    "file": "scripts/test-run-soft-total.test.ts",
+    "why": "runs scripts/test-run.sh with fake bun commands and a fake clock; longest chain in one test: a 10 s bounded wait for the file, then two gate runs with a 30 s deadline each (70 s), plus setup under 20 s",
+    "budget_s": 90
+  },
+  {
+    "file": "cli/sessions-unreachable-clear.test.ts",
+    "why": "runs the compiled devd sessions --json as a child on a disposable store after a sweep; 95 s compile + 15 s child + 10 s cleanup = 120 s",
+    "budget_s": 125
+  },
+  {
+    "file": "cli/idle-notice-held.test.ts",
+    "why": "runs the production tick entry point twice, 6 h apart, against a real store and the scripted session runner",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "cli/tick-canceled-engineer.test.ts",
+    "why": "runs the production tick entry point against a real store and the scripted session runner",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "ship/unread-message.test.ts",
+    "why": "drives devd ship against a real git repo and remote with queued messages",
+    "budget_s": 120
+  },
+  {
+    "file": "verify/sync-before-gate.test.ts",
+    "why": "verify rebases the card onto the moved default branch in a real git repository before its gate",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/source-show.test.ts",
+    "why": "devd source show against a real remote and clone; longest chain is the untracked-path test: 6 setup git calls x 3 s + 2 refused paths x 4 source git calls x 10 s = 98 s",
+    "budget_s": 120
+  },
+  {
+    "file": "cli/metrics-coordination-window.test.ts",
+    "why": "one case: 5 s setup + one 10 s compiled CLI child limit = 15 s; 5 s runner startup and cleanup = 20 s",
+    "budget_s": 20
+  },
+  {
+    "file": "messages/quiet-landed-binary.test.ts",
+    "why": "5 s setup + two 15 s compiled tick limits + four 5 s CLI limits = 55 s; 5 s runner startup and cleanup",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/metrics-cost-binary.test.ts",
+    "why": "two cases, each 5 s setup + one 10 s compiled CLI child limit = 15 s; 30 s test timeouts; 5 s runner startup and cleanup = 35 s",
+    "budget_s": 35
+  },
+  {
+    "file": "tick/closeout-missing-daily.test.ts",
+    "why": "runs finish passes on a real store, each pass reopening it as a new poll process does; waits on the fake clock only",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "poll/tracker-reads.test.ts",
+    "why": "one real devd poll against two fake Linear teams; each states request waits 200 ms of real time",
+    "budget_s": 5
+  },
+  {
+    "file": "core/store-key-reads-migrate.test.ts",
+    "why": "5 s setup + a 30 s limit on 20 devd hq-store appends that run beside the migrating devd poll + two 10 s devd poll limits = 55 s test timeout; 5 s runner startup and cleanup = 60 s",
+    "budget_s": 60
+  },
+  {
+    "file": "core/run-timeout-grace.test.ts",
+    "why": "real shell process groups under a fake clock: SIGINT first at the timeout, SIGKILL after the grace, and a held pipe that the grace timer ends",
+    "budget_s": 3
+  },
+  {
+    "file": "core/fold-processes.test.ts",
+    "why": "real processes on one store: two workers append 1,000 events each beside a folding worker (about 10 s), fold workers held or killed between read and write, a devd hq-store append, and a lock holder against 3 s busy waits",
+    "budget_s": 35
+  },
+  {
+    "file": "core/fold-poll.test.ts",
+    "why": "two real devd poll processes on a store with HQ's row counts; the first builds every stored fold",
+    "budget_s": 10
+  },
+  {
+    "file": "core/store-backup-writes.test.ts",
+    "why": "a real second process writes rows while the store is backed up with VACUUM INTO",
+    "budget_s": 20
+  },
+  {
+    "file": "core/fold-versions.test.ts",
+    "why": "reads the fold files at the latest release tag with git",
+    "budget_s": 2
+  },
+  {
+    "file": "core/symptom-run.test.ts",
+    "why": "runs the symptom query in a real child process on a read-only connection, and kills a query that runs past its 1 s limit",
+    "budget_s": 10
+  },
+  {
+    "file": "core/fold-chunks.test.ts",
+    "why": "14 folds, each built by 7 real worker processes, one per chunk of 2,000 generated events; the folds run side by side",
+    "budget_s": 35
+  },
+  {
+    "file": "scripts/lint-owner-scan.test.ts",
+    "why": "runs the lint scan step on temp git trees; longest chain is git init, git add and one step call with a 5 s limit each = 15 s, plus 5 s setup",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/owner-scan-fail-closed.test.ts",
+    "why": "runs the scanner script on temp git trees; longest chain is git init, git add and one scan with a 5 s limit each = 15 s, plus 5 s setup",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/owner-scan-licence.test.ts",
+    "why": "runs the scanner script on temp git trees; longest chain is git init and one scan with a 5 s limit each = 10 s, plus 5 s setup",
+    "budget_s": 15
+  },
+  {
+    "file": "scripts/owner-scan-kinds.test.ts",
+    "why": "runs the scanner script on temp git trees; longest chain is git init and add and one scan with a 5 s limit each = 15 s, plus 5 s setup",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/owner-scan.test.ts",
+    "why": "runs the scanner script on temp git trees; longest chain is 6 child calls with a 5 s limit each = 30 s, plus 5 s setup",
+    "budget_s": 35
+  },
+  {
+    "file": "cli/read-only-preload.test.ts",
+    "why": "a child bun test with DEVD_READ_ONLY=1 sends a tell, so the test preload removes the variable",
+    "budget_s": 35
+  },
+  {
+    "file": "verify/base-failure-report.test.ts",
+    "why": "git worktrees: one verdict test, 16 calls at 2 s + 3 s setup + 5 s cleanup = 40 s",
+    "budget_s": 44,
+    "light": true
+  },
+  {
+    "file": "verify/pytest-base-head.test.ts",
+    "why": "git worktrees: two verdict tests of 42 s each (17 calls at 2 s + 3 s setup + 5 s cleanup) + one reportRun test of 2 s (one fix command at 2 s) = 86 s",
+    "budget_s": 92,
+    "light": true
+  },
+  {
+    "file": "scripts/e2e-fixture-reset.test.ts",
+    "why": "runs real git to reset a disposable checkout; eight git calls with a 5 s deadline each = 40 s, plus 2 s setup",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/e2e-hono-check.test.ts",
+    "why": "runs the hidden check script with bun against stub apps; six bun children with a 10 s deadline each = 60 s, plus 2 s setup",
+    "budget_s": 65
+  },
+  {
+    "file": "scripts/e2e-ky-check.test.ts",
+    "why": "runs the hidden check script with bun against temp work dirs; six bun children with a 10 s deadline each = 60 s, plus 2 s setup",
+    "budget_s": 65
+  },
+  {
+    "file": "scripts/e2e-click-check.test.ts",
+    "why": "runs the hidden check script with bun and python3 against temp work dirs; six children with a 10 s deadline each = 60 s, plus 2 s setup",
+    "budget_s": 65
+  },
+  {
+    "file": "e2e/collect.test.ts",
+    "why": "runs real git and sh children, each with a 3 s kill limit; the longest chain of one test is 31 children = 93 s, plus 5 s setup",
+    "budget_s": 100
+  },
+  {
+    "file": "scripts/e2e-live-check.test.ts",
+    "why": "runs the live-check script with bun; two children with a 10 s deadline each = 20 s, plus 2 s setup",
+    "budget_s": 25
+  },
+  {
+    "file": "sessions/engineer-env-loader.test.ts",
+    "why": "runs the Engineer env loader script with the real sh, about a dozen short children",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/first-message-tmux.test.ts",
+    "why": "real tmux server: two tests each make a start and a wait (2 x 10 s), two loader tests (10 s each), two tmux stops (10 s each) = 80 s, plus 5 s setup",
+    "budget_s": 90
+  },
+  {
+    "file": "cli/machine-bootstrap-gate.test.ts",
+    "why": "runs the gate script of a worker key as sh with a stand-in devd: twelve runs, one 5 s deadline each, plus 5 s setup",
+    "budget_s": 65,
+    "light": true
+  },
+  {
+    "file": "cli/repo-add-install-before-lint.test.ts",
+    "why": "runs the real repo add gate commands in scratch dirs; six short sh commands and one bun install of an unreadable lockfile",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/repo-add-seeded-config.test.ts",
+    "why": "runs the real repo add gate on a seeded config; lint and test commands wait 2 s at most each, 4 s in all, and the test timeout is 15 s",
+    "budget_s": 8
+  },
+  {
+    "file": "remote/reach-hold-processes.test.ts",
+    "why": "a reach hold recorded by one real devd process must hold the next process",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "scripts/disk-cleanup.test.ts",
+    "why": "runs scripts/disk-cleanup.sh with a stubbed docker; longest test: 10 git calls at 5 s + one 10 s run = 60 s deadlines, plus 5 s setup",
+    "budget_s": 65
+  },
+  {
+    "file": "scripts/disk-cleanup-recent-done.test.ts",
+    "why": "builds a repository with three worktrees and runs scripts/disk-cleanup.sh once; longest test: one 60 s run deadline plus git setup",
+    "budget_s": 75
+  },
+  {
+    "file": "scripts/disk-cleanup-ended-id.test.ts",
+    "why": "runs scripts/disk-cleanup.sh once on fixture homes with a stubbed devd; longest test: one 30 s run deadline plus setup",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/disk-cleanup-deploys.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary deploy clones, with real sleep processes; longest test: a 5 s wait for the process plus one 30 s run = 35 s deadlines, plus 5 s setup",
+    "budget_s": 72
+  },
+  {
+    "file": "scripts/disk-cleanup-coord-marker.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary flat coordination folders; longest test: eleven 3 s git calls = 33 s plus one 10 s cleanup run = 43 s deadlines, plus 5 s setup = 48 s",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/disk-cleanup-large-old.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary coordination, evidence and release folders; longest test: eleven 5 s git calls = 55 s plus two 20 s cleanup runs = 40 s deadlines, plus 5 s setup = 100 s; the test timeout is 110 s",
+    "budget_s": 100
+  },
+  {
+    "file": "scripts/disk-cleanup-coord-floor.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary coordination folders, with one real sleep process; longest test: a 5 s wait for the process plus one 20 s run = 25 s deadlines, plus 5 s setup",
+    "budget_s": 40
+  },
+  {
+    "file": "scripts/disk-cleanup-target.test.ts",
+    "why": "runs scripts/disk-cleanup.sh four times on a temporary home with a stub df; each run is a 25 s kill limit that never fires, one du call has 5 s, plus 5 s setup",
+    "budget_s": 120
+  },
+  {
+    "file": "scripts/disk-cleanup-snapshot.test.ts",
+    "why": "runs scripts/disk-cleanup.sh once with a counting readlink; one 20 s run = 20 s deadline, plus 5 s setup",
+    "budget_s": 35
+  },
+  {
+    "file": "scripts/disk-cleanup-failed-output.test.ts",
+    "why": "runs scripts/disk-cleanup.sh once over saved failure output; one 30 s run = 30 s deadline, plus 5 s setup",
+    "budget_s": 40
+  },
+  {
+    "file": "scripts/disk-cleanup-tmp-link.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on a temporary tmp root, with real git checkouts, a real sleep process and a unix socket; longest test: a 5 s wait and one 30 s run = 35 s deadlines, plus 5 s setup",
+    "budget_s": 40
+  },
+  {
+    "file": "scripts/disk-cleanup-tmp-age.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on a temporary tmp root, with a real sleep process and a unix socket; longest test: a 5 s wait and two 30 s runs = 65 s deadlines, plus 5 s setup",
+    "budget_s": 70
+  },
+  {
+    "file": "scripts/disk-cleanup-tmp-low-space.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on a temporary tmp root with a fake process table; three runs of one 20 s deadline each, plus 5 s setup",
+    "budget_s": 35
+  },
+  {
+    "file": "scripts/disk-cleanup-tmp.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on a temporary tmp root, with real sleep processes; longest test: a 5 s wait twice plus one 30 s run, then a 5 s wait for the children to end = 45 s deadlines, plus 5 s setup",
+    "budget_s": 72
+  },
+  {
+    "file": "scripts/disk-cleanup-worktree-owner.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary worktrees with a fake process table; longest test: 3 git calls at 5 s, 2 worktree adds at 5 s and one 10 s run = 35 s deadlines, plus 5 s setup",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/disk-cleanup-worker-file.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary worktrees with a fake devd and an open card file; longest test: 1 git init-to-commit chain of 3 calls at 5 s, 2 worktree adds at 5 s and 1 run at 10 s = 35 s deadlines, plus 5 s setup",
+    "budget_s": 40
+  },
+  {
+    "file": "scripts/disk-cleanup-projects.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary worktrees with a fake devd; longest test: 1 git init-to-commit chain of 3 calls at 5 s, 3 worktree adds at 5 s and 1 run at 10 s = 40 s deadlines, plus 5 s setup",
+    "budget_s": 45
+  },
+  {
+    "file": "scripts/disk-cleanup-blind-helper.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on a temporary worktree with a fake process table; longest test: 4 fixtures of 4 git calls at 5 s and 1 run at 10 s = 120 s deadlines, plus 5 s setup",
+    "budget_s": 125
+  },
+  {
+    "file": "scripts/disk-cleanup-personal.test.ts",
+    "why": "runs scripts/disk-cleanup.sh twice on a temporary home with a recording docker, conversation folders and a tmp folder; two runs of one 60 s kill limit that never fires, plus setup",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/disk-cleanup-card-rules.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary worktrees, images, clones and tmp folders with a fake devd and docker; longest test: 2 git calls at 5 s, 2 worktree adds at 5 s and 3 runs at 10 s = 50 s deadlines, plus 5 s setup",
+    "budget_s": 60
+  },
+  {
+    "file": "scripts/disk-cleanup-sockets.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on real tmux sockets and transcript folders; calls end at once, the deadlines never fire (measured under 1 s)",
+    "budget_s": 10
+  },
+  {
+    "file": "scripts/disk-cleanup-settled.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on four real worktrees with a store of landings; longest test: a 20 s commit, 4 worktree adds at 5 s and a 30 s run = 70 s deadlines",
+    "budget_s": 75
+  },
+  {
+    "file": "scripts/disk-cleanup-owned-tmp.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on temporary devdTemp folders and clones with a fake process table, devd and docker; longest test: 3 git calls at 5 s and 2 runs at 10 s = 35 s deadlines, plus 5 s setup",
+    "budget_s": 45
+  },
+  {
+    "file": "machines/cleanup-install.test.ts",
+    "why": "runs the cleanup install step in a fake home; longest test: two installs at 30 s = 60 s deadlines, plus 5 s setup",
+    "budget_s": 65
+  },
+  {
+    "file": "cli/worker-key-entry.test.ts",
+    "why": "two runs of the real entry point from source, one 20 s deadline each, plus 5 s setup",
+    "budget_s": 45,
+    "light": true
+  },
+  {
+    "file": "sessions/rerun-key-loader.test.ts",
+    "why": "one real shell runs the secret loader of a detached unit in front of a probe; one 20 s deadline plus 5 s setup",
+    "budget_s": 25,
+    "light": true
+  },
+  {
+    "file": "gates/review-key.test.ts",
+    "why": "the review key of two real repos, with and without a landing of one",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/context-limit-restart-verify.test.ts",
+    "why": "a resume after a context-limit stop on one real repo reads its key and the stored verify result; longest test: 6 git calls",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/resume-continuation-several.test.ts",
+    "why": "the resume brief of a card of two real repos reads the card key and the repo's own verify key",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/send-back-removed-worktree.test.ts",
+    "why": "runs the send-back of a failed verdict into a worktree that devd done removed, on a real local git repo and a bare origin; about 15 git calls under a 5 s limit each = 75 s",
+    "budget_s": 80
+  },
+  {
+    "file": "tick/send-back-kept-worktree.test.ts",
+    "why": "runs the send-back of a failed verdict into a real local git worktree and a bare origin; longest test: about 21 git calls (11 for the fixture) under a 5 s limit each = 105 s",
+    "budget_s": 110
+  },
+  {
+    "file": "tick/send-back-open-wait.test.ts",
+    "why": "two real verify-landed passes with the real resume step, a stub runner and a store in a temporary home; no child process",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/send-back-hold-record.test.ts",
+    "why": "three real verify-landed passes with the real resume step, a stub runner and a store in a temporary home; no child process",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/send-back-keeps-slot.test.ts",
+    "why": "two real rule passes with a fake tracker, a stub runner and a store in a temporary home; no child process",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/pass-snapshot-calls.test.ts",
+    "why": "three passes of the tick steps on a temporary store and a counting stand-in tracker; no child process",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/pass-store-reads.test.ts",
+    "why": "two real tick passes on a temporary store of 200 and 400 landed cards; no child process",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/pass-table-reads.test.ts",
+    "why": "two real tick passes on a temporary store of 20 and 200 landed cards, and two store handles on one temporary database; no child process",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/pass-table-reads-other-table.test.ts",
+    "why": "two store handles on one temporary database; a commit to another table and to the same table; no child process",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/pass-store-writes.test.ts",
+    "why": "two store handles on one temporary database; no child process",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/pass-snapshot-live-guards.test.ts",
+    "why": "tick steps on a temporary store and a stand-in tracker that changes after the snapshot; no child process",
+    "budget_s": 5
+  },
+  {
+    "file": "tick/reopened-session-survives.test.ts",
+    "why": "one real tick pass with a real tmux process and the file tracker; longest wait: one tmux start and one tmux kill under a 5 s limit each",
+    "budget_s": 12
+  },
+  {
+    "file": "tick/refuse-todo-no-blocker-real.test.ts",
+    "why": "two real tick passes with the file tracker and a real store in a temporary home; no child process",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/tick-run-version-cli.test.ts",
+    "why": "one real devd tick pass with the file tracker and a real store in a temporary home; no child process",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/scope-parts-landed.test.ts",
+    "why": "scope paths of two real card worktrees, one landed by squash",
+    "budget_s": 8
+  },
+  {
+    "file": "eval/roadmap-replay-skill-setup.test.ts",
+    "why": "the case's setup runs once in each skill scratch worktree, through the replay CLI",
+    "budget_s": 30
+  },
+  {
+    "file": "eval/roadmap-replay-setup-failure.test.ts",
+    "why": "real failing setup commands of a replay case, through the CLI and the real ports",
+    "budget_s": 30
+  },
+  {
+    "file": "eval/roadmap-replay-real.test.ts",
+    "why": "real git worktrees, setup commands and bun test in two local repos, through the CLI",
+    "budget_s": 90
+  },
+  {
+    "file": "eval/release-shim.test.ts",
+    "why": "the real git, gh and curl shim scripts run as child processes; the longest chain is three calls at a 5 s deadline each",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/planner-role.test.ts",
+    "why": "spawn, stop and resume of a Planner against a real git repository, with a fake runner",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/init-browser-probe.test.ts",
+    "why": "runs the init browser probe in a real shell against a cache file with and without the execute bit",
+    "budget_s": 15
+  },
+  {
+    "file": "sessions/launch-env.test.ts",
+    "why": "runs the launch words of each role in a real shell, with the terminal variables set, to read the environment its program gets; nine short children",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/codex-verifier-relay.test.ts",
+    "why": "one stand-in Codex process with a 1.5 s limit on parallel mailbox calls and allowance for setup and shutdown",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/codex-role-launch.test.ts",
+    "why": "one real shell command per test under the 20 s gate bound; 5 s for setup and cleanup; the longest chain of one test is 25 s; none is reached",
+    "budget_s": 25
+  },
+  {
+    "file": "sessions/codex-once-large-output.test.ts",
+    "why": "one real stand-in child under the 20 s gate bound; 5 s for setup and cleanup",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/verify-has-pass.test.ts",
+    "why": "runs the real CLI on a real repo and store: --has-pass without a PASS, then after stage 1 and full verifies; 40 s chain sum",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/verify-e2e-no-self-skip.test.ts",
+    "why": "runs the real CLI on a real repo and store: a full verify starts the e2e step although a full PASS is stored, and the result lists its steps; 40 s chain sum",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/prices-update-process.test.ts",
+    "why": "runs the real devd prices update process three times on a temporary HOME; 10 s limit each plus 5 s setup",
+    "budget_s": 45
+  },
+  {
+    "file": "needs/needs-wiring.test.ts",
+    "why": "runs real shell recipe commands and the real needs and verify code paths in temp worktrees; the unit tier forbids child processes",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/worker-start-machine-needs.test.ts",
+    "why": "worker start makes real git worktrees and takes the real sessions file lock; the need checks are real shell commands of a few ms; two starts of 1 s each plus setup",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/review-spec-fresh-checkout.test.ts",
+    "why": "the spec reviewer reads a checkout that the review fetches from a real bare origin ahead of the clone, and a failed fetch refuses",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/review-spec-fetch.test.ts",
+    "why": "the name check fetches origin of real git clones; one case runs a git stub that sleeps past the 5 s name-check limit",
+    "budget_s": 40
+  },
+  {
+    "file": "cli/review-spec-names-real.test.ts",
+    "why": "runs the name check with real git on the devd repo; five git passes under one 5 s limit",
+    "budget_s": 12
+  },
+  {
+    "file": "checks/old-verify-code-removed.test.ts",
+    "why": "the check script is a real bash child that greps the source tree; its kill limit is 30 s",
+    "budget_s": 35
+  },
+  {
+    "file": "eval/verifier-containment.test.ts",
+    "why": "starts one real bwrap child with a 20 s deadline to check that a write outside the trial folder fails; one wait of 20 s at most plus setup",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/tick-canceled-scan-row.test.ts",
+    "why": "runs the real tick command five times in process on a disposable store; no waits",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/tick-failure-output.test.ts",
+    "why": "runs the real tick command in process on disposable stores; no waits",
+    "budget_s": 4
+  },
+  {
+    "file": "cli/tick-no-session-once.test.ts",
+    "why": "runs the real tick command five times in process on a disposable store; no waits",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/spawn-verifier-start.test.ts",
+    "why": "a hand-started verifier makes the second session of a real git worktree: the worktree git calls have a 0.5 s deadline, the fixture, preflight and manifest git calls keep their own 30 s, 60 s and 10 s deadlines, the runner is faked, and the test timeout is 90 s",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/resume-no-engineers-machine.test.ts",
+    "why": "real devd resume and sessions on a seeded home: test 1 = 15 s + 15 s + 10 s unit stop, test 2 = 15 s + 10 s, so 65 s of deadlines + 5 s setup",
+    "budget_s": 75
+  },
+  {
+    "file": "cli/park-role-lift.test.ts",
+    "why": "runs the real card park command and the production tick entry point against a real store and a fake tracker; about 20 calls with no waits, plus 2 s setup",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/tick-lift-after-park.test.ts",
+    "why": "runs the production tick entry point three times against a real store and a fake tracker",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "cli/unpark-operator-park.test.ts",
+    "why": "runs the real card park and unpark commands against a real store and a fake tracker; 14 calls with no waits, plus 2 s setup",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "scripts/dco-check.test.ts",
+    "why": "runs the real dco-check.sh against a real git repo; 8 commands x 5 s deadline = 40 s, plus 5 s setup",
+    "budget_s": 50
+  },
+  {
+    "file": "sessions/issue-allowlist-worker-resume.test.ts",
+    "why": "runs the public worker resume against a fake headquarters and runner; twelve local CLI calls with no deadline of their own, about 2.4 s measured, plus 5 s setup",
+    "budget_s": 8
+  },
+  {
+    "file": "sessions/issue-allowlist-worker-offline.test.ts",
+    "why": "runs the public worker start and resume against an offline or online fake headquarters; about ten local CLI calls with no deadline of their own, about 2.4 s measured, plus 5 s setup",
+    "budget_s": 8
+  },
+  {
+    "file": "cli/session-port-env.test.ts",
+    "why": "runs the real spawn and verify commands with a stand-in launcher and a real repo; the longest chain is one spawn plus one stage 1 verify, whose commands end in ms and are cut at 5 s each (4 x 5 s) plus 10 s setup, below this budget and the test timeout",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/session-port-concurrent.test.ts",
+    "why": "two real processes with their own connections to one store ask for a range at the same moment; the longest chain is 6 rounds of one warm-up and one pair, each gate-bound command cut at 5 s in the worst case but ending in ms",
+    "budget_s": 40
+  },
+  {
+    "file": "cli/review-spec-origin-blocker.test.ts",
+    "why": "runs the real review command, card edit and the blocker pass against real local git repos and a real store",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/review-spec-origin-check.test.ts",
+    "why": "runs the real review command against real local git repos; longest test: 6 setup git calls of 3 s, plus two reviews of a 20 s fetch and three 10 s git reads = 118 s",
+    "budget_s": 125
+  },
+  {
+    "file": "cli/review-spec-path-tokens.test.ts",
+    "why": "runs the real review command as a child process against real local git repos; two tests of 6 git calls of 5 s and one 15 s review = 45 s each",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/review-spec-origin-project.test.ts",
+    "why": "runs the real review command against real local git repos with a tracked card; longest test: 8 setup git calls of 3 s, plus two reviews of a 20 s fetch and three 10 s git reads = 124 s",
+    "budget_s": 125
+  },
+  {
+    "file": "sessions/done-already-satisfied.test.ts",
+    "why": "runs the already-satisfied finish against real local git worktrees; longest test: 3 template git calls of 30 s, a 2 s worktree add, a 2 s commit pair, a 2 s rev-parse and two refusals of 5 tip reads of 2 s = 118 s",
+    "budget_s": 125
+  },
+  {
+    "file": "sessions/held-keeps-worktree.test.ts",
+    "why": "runs the finish of a held card against real local git worktrees and a bare origin; longest test: about 24 git calls (14 for the fixture) under a 5 s limit each = 120 s",
+    "budget_s": 125
+  },
+  {
+    "file": "sessions/em-role-file.test.ts",
+    "why": "spawns the EM and the operator through the real start path with real git worktrees",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/relocate-push-git.test.ts",
+    "why": "moves a card with real git: a branch only in the old worktree is pushed to a local bare origin, then the new worktree is made from it",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/relocate-landed-branch.test.ts",
+    "why": "moves a card with real git: origin at the head that landed is replaced with a lease, any other head on origin is not",
+    "budget_s": 4
+  },
+  {
+    "file": "sessions/tick-move-push.test.ts",
+    "why": "runs the real tick over two machine entries with real git on a local bare origin: a stopped card whose branch only the old worktree holds is pushed and moved",
+    "budget_s": 6
+  },
+  {
+    "file": "cli/owner-answer-routes.test.ts",
+    "why": "runs the compiled devd binary for the prompt hook and for devd tell on a scratch home",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/verifier-own-session.test.ts",
+    "why": "makes real detached git checkouts of a landed commit beside a held branch and a diverged worktree",
+    "budget_s": 4
+  },
+  {
+    "file": "tick/verifier-checkout-settled.test.ts",
+    "why": "removes real git worktrees when a landing's verdict is stored or a newer landing replaces it",
+    "budget_s": 4
+  },
+  {
+    "file": "scripts/binary-autoload.test.ts",
+    "why": "runs the real build-binary.sh in bash with a fake bun and checks the flags it passes",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/disk-cleanup-landed.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on marked worktrees of landed cards; four tests of one to three 20 s git setups and one 60 s run",
+    "budget_s": 20
+  },
+  {
+    "file": "scripts/disk-cleanup-marked.test.ts",
+    "why": "runs scripts/disk-cleanup.sh on marked clones and outside worktrees; two runs of 60 s deadlines plus git setup",
+    "budget_s": 10
+  },
+  {
+    "file": "scripts/disk-cleanup-macos.test.ts",
+    "why": "runs scripts/disk-cleanup.sh under strace with logging wrappers, once as Darwin and once as Linux",
+    "budget_s": 15
+  },
+  {
+    "file": "scripts/disk-cleanup-docker-bins.test.ts",
+    "why": "runs scripts/disk-cleanup.sh with a recording docker and old devd versions; one 60 s run per test plus setup",
+    "budget_s": 15
+  },
+  {
+    "file": "scripts/disk-cleanup-no-proc.test.ts",
+    "why": "runs scripts/disk-cleanup.sh with fake ps, lsof, stat and perl and no /proc; one 60 s run per test plus setup",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/devd-origin-marks.test.ts",
+    "why": "real git worktrees and a real clone that carry the devd-origin mark",
+    "budget_s": 10
+  },
+  {
+    "file": "helpers/lasting-temp-dir.test.ts",
+    "why": "runs real child bun processes that end by SIGTERM and by exit; five tests, each child limited to 4 s, so 20 s plus runner startup and cleanup",
+    "budget_s": 25
+  },
+  {
+    "file": "cli/staging-signin.test.ts",
+    "why": "drives the command against a real local HTTP and DevTools websocket server",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "cli/staging-signin-keys.test.ts",
+    "why": "drives the command against a real local HTTP and DevTools websocket server",
+    "budget_s": 10,
+    "light": true
+  },
+  {
+    "file": "trackers/app-token.test.ts",
+    "why": "the real LinearClient and token fetch against a local HTTP server",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/tracker-whoami.test.ts",
+    "why": "the real entry point and LinearClient against a local HTTP server",
+    "budget_s": 10
+  },
+  {
+    "file": "core/repo-config-primary.test.ts",
+    "why": "runs real git repositories with a card worktree to read the repo config of a worktree",
+    "budget_s": 5
+  },
+  {
+    "file": "core/card-key-ref.test.ts",
+    "why": "runs one git check-ref-format child on a card key",
+    "budget_s": 3
+  },
+  {
+    "file": "cli/version-build-date.test.ts",
+    "why": "bundles the real CLI entry and runs it to read the build date it printed",
+    "budget_s": 60
+  },
+  {
+    "file": "sessions/verifier-secrets-start.test.ts",
+    "why": "real git repo for the verifier checkout and a real sh that runs the secret loader; 10 s loader deadline + 30 s git deadlines",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/worktree-done-prune.test.ts",
+    "why": "real git worktrees in a temp devd home: two landed-worktree sweeps prune a clean merged Done card and keep a dirty one",
+    "budget_s": 10
+  },
+  {
+    "file": "cli/answerer-ops-real-run.test.ts",
+    "why": "the real poll pass and store answer an ask to ops from a decisions file, with a fake one-shot runner",
+    "budget_s": 5,
+    "light": true
+  },
+  {
+    "file": "cli/arbiter-claude-only.test.ts",
+    "why": "devd review and devd review reply run over a real store and git repository with Codex missing, and the dispute is settled by a Claude call on another model",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/answerer-model-route.test.ts",
+    "why": "the poll pass routes a GPT answerer model id to the codex runner with a fixed reply and never calls the claude runner",
+    "budget_s": 60
+  },
+  {
+    "file": "e2e/groom-unit-real.test.ts",
+    "why": "the real devd tick with real systemd-run --user and a stub model that sleeps 20 s: four ticks of 0.5 s, a 2 s pause and a wait of at most 60 s for the unit to end",
+    "budget_s": 90
+  },
+  {
+    "file": "card-list-age-cli.test.ts",
+    "why": "runs the real src/cli/main.ts as a child process against a file tracker and reads the age column of the list",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/hq-disk-pause.test.ts",
+    "why": "runs the real devd tick three times on a small tmpfs in a user namespace",
+    "budget_s": 60
+  },
+  {
+    "file": "cli/spec-removal-check.test.ts",
+    "why": "builds a scratch git repo with real commits and runs the spec review removal check against its history; the unit tier starts no process",
+    "budget_s": 10
+  },
+  {
+    "file": "sessions/verifier-tracker-key-spawn.test.ts",
+    "why": "real git repo for the landing a verifier spawn checks, with two projects and distinct keys through the real spawn path",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/repo-add-gate-env.test.ts",
+    "why": "runs defaultGate, which spawns the setup, lint and test commands of a repo with the env of the gate",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/deploy-ancestry-real-git.test.ts",
+    "why": "runs the production ancestry adapter and the due rule over a real git repository of 55 commits; longest test: about 60 git commands",
+    "budget_s": 30
+  },
+  {
+    "file": "core/store-lock-keep-load.test.ts",
+    "why": "8 busy worker threads load the CPU while the real lock-keep checks run 20 times",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/origin-fetch-no-temp-ref.test.ts",
+    "why": "fetches into a real clone from a real bare origin and lists its refs; the unit tier starts no process",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/origin-fetch-own-commit.test.ts",
+    "why": "fetches into a real clone from a real bare origin while a second call and a pusher change it; the unit tier starts no process",
+    "budget_s": 30
+  },
+  {
+    "file": "core/script-tmux-caller.test.ts",
+    "why": "starts a scratch tmux server and runs a shell with TMUX set to it, to see that the unset line keeps it alive",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/worker-resume-login.test.ts",
+    "why": "a worker resume remakes a missing worktree after a real fetch from a real bare origin that is reached only through the git config of HOME",
+    "budget_s": 20
+  },
+  {
+    "file": "cli/worker-resume-rebuild.test.ts",
+    "why": "a worker resume rebuilds a missing worktree in a real clone, after a real fetch from a real bare origin",
+    "budget_s": 20
+  },
+  {
+    "file": "tick/blocker-ending-events.test.ts",
+    "why": "runs the blocker pass on a real store, each blocker with its ending event; waits on the fake clock only",
+    "budget_s": 1,
+    "light": true
+  },
+  {
+    "file": "tick/undeployable-stale-head.test.ts",
+    "why": "a real git origin and the real head read: a commit pushed after the pass read the head is not called undeployable",
+    "budget_s": 2
+  },
+  {
+    "file": "tick/undeployable-once-and-clear.test.ts",
+    "why": "a real git origin over five passes: an unreachable commit gets one event and one blocker, and a merge clears both",
+    "budget_s": 2
+  },
+  {
+    "file": "pmv/live-check-rehearsal-flow.test.ts",
+    "why": "runs the real review, spawn and report commands on a real repo with a remote, and pushes the rehearsal ref to it",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/provider-shim-session.test.ts",
+    "why": "runs the fixture claude in a real tmux pane and the fixture codex as real processes, with a date that refuses GNU options, to read the prompt, the typed line and the Codex start checks",
+    "budget_s": 60
+  },
+  {
+    "file": "sessions/provider-shim.test.ts",
+    "why": "runs the fixture claude and codex scripts as real processes, and holds a session script for about 5 s to see its limit text and ready lines",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/verify-srt-base.test.ts",
+    "why": "runs the real CLI on a real repo, store and detached base checkout, with a fake srt that runs the command, to see which commands go through srt",
+    "budget_s": 30
+  },
+  {
+    "file": "cli/relay-publish.test.ts",
+    "why": "real git repos with a fake sandbox runner: the relay publishes before and after each gate command, and a resume and the edit guard keep the .git file",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/private-cleanup.test.ts",
+    "why": "real git repos and private git folders: the sweep of landed worktrees keeps or removes a worktree by what the private folder holds",
+    "budget_s": 20
+  },
+  {
+    "file": "sessions/private-amend.test.ts",
+    "why": "real git repos with a fake sandbox runner: an amended private commit is published to the worktree",
+    "budget_s": 30
+  },
+  {
+    "file": "sessions/private-publish.test.ts",
+    "why": "real git repos with a fake sandbox runner: private commits, rebases, cut steps and submodule entries reach the worktree",
+    "budget_s": 30
+  },
+  {
+    "file": "tick/preflight-srt-checkout.test.ts",
+    "why": "a real repository, a real git archive and a detached shell run that removes its checkout",
+    "budget_s": 20
+  },
+  {
+    "file": "gates/review-checkout-own-commit.test.ts",
+    "why": "real git fetches into a real clone, with a second fetch of a newer origin commit between the fetch and the read",
+    "budget_s": 8
+  },
+  {
+    "file": "tick/retro-start-once.test.ts",
+    "why": "the real store and the retro input of a full fixture period feed the daily start and the solver starts, with a scripted spawn that outlasts the pass",
+    "budget_s": 10
+  },
+  {
+    "file": "tick/waiting-reply-ask.test.ts",
+    "why": "runs the real devd card propose and devd waiting entry points on a real store file and a scratch git checkout",
+    "budget_s": 8
+  }
+]

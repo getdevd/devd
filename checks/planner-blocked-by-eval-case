@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Passes when a role eval case of the planner expects a card create with --blocked-by.
+set -eu
+root="$(cd "$(dirname "$0")/.." && pwd)"
+found=0
+for f in "$root"/evals/roles/*/*/case.json; do
+  [ -f "$f" ] || continue
+  if bun -e '
+    const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+    const ok = c.role === "planner" && (c.expected ?? []).some(
+      (e) => e[0] === "card" && e[1] === "create" && e.includes("--blocked-by"));
+    process.exit(ok ? 0 : 1);
+  ' "$f"; then
+    echo "case file: ${f#"$root"/}"
+    found=1
+  fi
+done
+if [ "$found" = 0 ]; then
+  echo "no planner case expects card create with --blocked-by" >&2
+  exit 1
+fi
