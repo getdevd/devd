@@ -87,13 +87,19 @@ function alternateLeadServes(config: Config, fill: AutomaticFill): boolean {
   );
 }
 
+/**
+ * True when a start needs a live team lead. An Engineer needs none when start_without_tl is on. A
+ * verifier needs none on a standalone install, or when start_without_tl is on for its project.
+ */
+export function startNeedsLead(config: Config, project: string, verifier: boolean): boolean {
+  return !startWithoutTl(config, project) && !(verifier && standaloneInstall(config));
+}
+
 function projectRefusal(config: Config, fill: AutomaticFill): string | null {
   if (!policyEnabled(config, fill.project, fill.verifier === true))
     return "automatic starts are disabled or the project is unavailable";
   // A fill with no lead attempt is valid only for a ready-card start of a project that allows it.
-  const needsLead =
-    fill.verifier === true ? !standaloneInstall(config) : !startWithoutTl(config, fill.project);
-  if (fill.attempt === null && needsLead)
+  if (fill.attempt === null && startNeedsLead(config, fill.project, fill.verifier === true))
     return "the start needs a live team lead and start_without_tl is off";
   return alternateLeadServes(config, fill)
     ? null

@@ -33,6 +33,7 @@ function fakeGit(heads: Map<string, string>) {
     return found === undefined ? done(1) : done(0, found);
   };
   return async (_dir: string, args: readonly string[]) => {
+    if (args[0] === "remote") return done(0, "git@github.com:acme/devd.git");
     if (args[0] === "rev-parse") return revParse(String(args.at(-1)));
     if (args[0] === "merge-base") return done(args[2] === LANDED ? 0 : 1);
     if (args[0] === "worktree" && args[1] === "add") {
@@ -84,6 +85,7 @@ async function world(kinds: string, version = "1.0.0") {
     lockDir: tempDir(),
     rolesDir: tempDir(),
     worktreeGit,
+    releaseRepo: { config: "acme/devd" },
     exec: async () =>
       ok({
         pid: 1,

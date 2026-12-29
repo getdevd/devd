@@ -2030,6 +2030,7 @@ export async function spawnCommand(args: readonly string[], deps: CliDeps): Prom
         lockDir,
         rolesDir: join(home, "roles"),
         exec: deps.exec,
+        releaseRepo: { env: deps.env.DEVD_RELEASE_REPO, config: config.value.release?.repo },
         goneBudgetMs: deps.goneBudgetMs,
         worktreeGitTimeoutMs: deps.worktreeGitTimeoutMs,
         slots: slotLedgerOf(deps, logger, ledgerCapOf(standalone), config.value.engineer_slots),

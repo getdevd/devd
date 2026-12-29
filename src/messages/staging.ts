@@ -1,4 +1,5 @@
 import { err, ok, type Result } from "../core/result.ts";
+import { leadHolder } from "../core/stand-in.ts";
 import { MAX_PUSH_TEXT, type SessionRow, type Store } from "../core/store.ts";
 import {
   type Incident,
@@ -103,6 +104,19 @@ function otherCard(send: Send, card: string): boolean {
   return send.cardId !== undefined && card !== send.cardId.toUpperCase();
 }
 
+/**
+ * True when `caller` may send a staging instruction for `project`: its team lead, or the chief of
+ * staff where it holds `tl:<project>` (`chiefAlone`) and no live team lead session exists.
+ */
+function mayInstruct(store: Store, caller: SessionRow | null, project: string): boolean {
+  if (caller?.role === "tl") return caller.project === project;
+  return (
+    caller?.role === "em" &&
+    leadHolder(store.standInAddresses(), project) === "em" &&
+    !store.liveSessions().some((s) => s.role === "tl" && s.project === project)
+  );
+}
+
 function checkedDelivery(
   store: Store,
   send: Send,
@@ -129,8 +143,7 @@ function checkedDelivery(
       ? ok(ownerReport(incident.attempt, data, observation))
       : keptText(send, data);
   if (
-    recipient.caller?.role !== "tl" ||
-    recipient.caller.project !== incident.project ||
+    !mayInstruct(store, recipient.caller, incident.project) ||
     recipient.targetCard !== incident.card
   )
     return err("a staging instruction must go from the project's team lead to the card's executor");

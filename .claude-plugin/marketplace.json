@@ -10,7 +10,7 @@
       "description": "Routes Claude Code hook events to the devd binary on PATH",
       "source": "./plugin",
       "homepage": "https://github.com/getdevd/devd",
-      "version": "0.9.1339"
+      "version": "0.9.1356"
     }
   ]
 }

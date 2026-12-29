@@ -76,12 +76,10 @@ describe("scripts/test-run.sh attempt reports", () => {
         );
       }
       for (const dir of [first, second]) {
-        const rows = readFileSync(join(dir ?? "", "integration.tsv"), "utf8");
-        expect(rows).toContain("test/integration/bad.test.ts\t");
-        expect(rows).toContain("\tfailed");
+        // The unit tier failed, so no integration file ran and its report is empty.
+        expect(readFileSync(join(dir ?? "", "integration.tsv"), "utf8")).toBe("");
         expect(readFileSync(join(dir ?? "", "unit.junit.xml"), "utf8")).toContain("<failure");
         const diagnostic = readFileSync(join(dir ?? "", "failed.txt"), "utf8");
-        expect(diagnostic).toContain("failed integration file: test/integration/bad.test.ts");
         expect(diagnostic).toContain("failed unit file: test/unit/a.test.ts");
       }
       expect(first).not.toBe(second);
@@ -116,7 +114,7 @@ describe("scripts/test-run.sh attempt reports", () => {
   );
 
   test.concurrent(
-    "a run with two failing unit files and one failing integration file names all three",
+    "a run with two failing unit files names both and skips the integration file",
     async () => {
       const r = await attempt({
         files: {
@@ -131,13 +129,9 @@ describe("scripts/test-run.sh attempt reports", () => {
       });
       expect(r.code).toBe(1);
       const lines = failedLines(r.out);
-      expect(lines).toHaveLength(3);
+      expect(lines).toHaveLength(2);
       const names = lines.map((l) => /^failed \w+ file: (\S+) /.exec(l)?.[1]).sort();
-      expect(names).toEqual([
-        "test/integration/one.test.ts",
-        "test/unit/a.test.ts",
-        "test/unit/b.test.ts",
-      ]);
+      expect(names).toEqual(["test/unit/a.test.ts", "test/unit/b.test.ts"]);
       for (const l of lines) expect(l).toMatch(/\(report: \/.+\.(xml|tsv)\)$/);
     },
     TEST_MS,

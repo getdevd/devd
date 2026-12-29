@@ -84,6 +84,8 @@ export type ShipRequest = {
   readonly repositoryPath?: string;
   /** For a card of several repositories: the configured repo of each repo key. */
   readonly repos?: Readonly<Record<string, string>>;
+  /** The configured key of `repo`, the same on each machine; unset for a project with one unnamed repo. */
+  readonly repoKey?: string;
 };
 
 export type ShipDeps = {
@@ -459,7 +461,8 @@ async function judge(
   }
 }
 
-const eventsOf = (deps: ShipDeps): EventSink => deps.events ?? localSink(deps.store);
+const eventsOf = (deps: Pick<ShipDeps, "store" | "events">): EventSink =>
+  deps.events ?? localSink(deps.store);
 
 const defaultRef = (ctx: RebaseCtx) => `refs/remotes/origin/${ctx.config.default_branch}`;
 
@@ -1053,12 +1056,17 @@ async function fetchForPush(ctx: Ctx, key: Key): Promise<Step<Pushable | { kind:
 }
 
 /** Names the pushed commit, so a failed CI run on it reaches the Engineer who pushed it. */
-async function announcePush(ctx: Ctx, commit: string, branch: string): Promise<void> {
+export async function announcePush(
+  ctx: { readonly req: ShipRequest; readonly deps: Pick<ShipDeps, "store" | "events"> },
+  commit: string,
+  branch: string,
+): Promise<void> {
   await eventsOf(ctx.deps).append("ship.pushed", {
     card: ctx.req.card,
     commit,
     branch,
     repo: ctx.req.repo,
+    ...(ctx.req.repoKey === undefined ? {} : { repo_key: ctx.req.repoKey }),
   });
 }
 

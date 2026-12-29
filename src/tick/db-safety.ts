@@ -10,6 +10,15 @@ export const BACKUPS_KEPT = 3;
 /** The backup job starts at once and checks the new file with `gzip -t` before it publishes it. */
 const BACKUP_COMPRESS: CompressOptions = { delaySeconds: 0, verify: true };
 
+/**
+ * What `dbSafetyDaily` runs for each plain backup when `deps.compress` is not given. Production
+ * starts a detached job; a test run swaps it for one that waits for the job (test/setup.ts), as
+ * `hostLoad.read` is swapped.
+ */
+export const backupCompress: { run: (file: string) => void } = {
+  run: (file) => compressLater(file, BACKUP_COMPRESS),
+};
+
 /** The step runs again only when the newest run is this old. */
 const INTERVAL_MS = 6 * 60 * 60 * 1000;
 
@@ -160,7 +169,7 @@ export function dbSafetyDaily(deps: DbSafetyDeps): DbSafetyResult {
     return "failed";
   }
   // Each kept plain file gets one detached job: the new one, and any that an earlier job left.
-  const compress = deps.compress ?? ((f: string) => compressLater(f, BACKUP_COMPRESS));
+  const compress = deps.compress ?? ((f: string) => backupCompress.run(f));
   for (const plain of prune(backupDir)) compress(plain);
   return "ok";
 }

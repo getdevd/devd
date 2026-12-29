@@ -11,6 +11,7 @@ import { callerOf } from "../messages/address.ts";
 import { actorOf, hashOf, recordCardEdit } from "../tick/card-rev.ts";
 import { openReplyAsk } from "../tick/open-wait.ts";
 import {
+  askOfProposal,
   closeProposal,
   getProposal,
   lineDiff,
@@ -168,6 +169,7 @@ async function staleRefusal(
 /**
  * Where the verdict of a proposal goes. When the proposing session waits on an open ask to this
  * lead, the verdict is the reply to that ask, from the lead to the session, so the wait ends.
+ * Else, when the proposal's own ask is still unanswered, the verdict is the reply to it.
  * Else it goes to the Engineer's address with no link.
  */
 export function verdictRoute(
@@ -182,7 +184,13 @@ export function verdictRoute(
     sent.from_addr === p.by &&
     sent.to_addr === `tl:${p.project}` &&
     store.firstReplyTo(ask) === null;
-  return open ? { to: p.by, reply_to: ask } : { to: `eng:${p.card}` };
+  if (open) return { to: p.by, reply_to: ask };
+  // Else the ask that the proposal itself created is the one the Engineer waits on, whatever
+  // address it was stored from.
+  const own = askOfProposal(store, p.id);
+  return own !== null && store.firstReplyTo(own) === null
+    ? { to: `eng:${p.card}`, reply_to: own }
+    : { to: `eng:${p.card}` };
 }
 
 /**
@@ -322,6 +330,14 @@ export async function acceptAction(
       to: `tl:${p.project}`,
       card_id: p.card,
       text: `The spec review of proposal ${p.id} for ${p.card} failed; the old text stays.\n\n${summary}`,
+    });
+    cache.store.addDevdMessage({
+      kind: "card-proposal-rejected",
+      type: "message",
+      from: `tl:${p.project}`,
+      ...verdictRoute(cache.store, p),
+      card_id: p.card,
+      text: `Proposal ${p.id} for ${p.card} failed the spec review; the old text stays.\n\n${summary}`,
     });
     return refused(
       `the spec review of proposal ${p.id} failed: the text of ${p.card} is unchanged\n${landed.review.slice(0, FINDINGS_MAX)}`,

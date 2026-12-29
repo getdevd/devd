@@ -456,12 +456,18 @@ fi
 # lives in a fresh directory on /dev/shm, when that is a writable directory that allows
 # running programs. The tests write a SQLite store and git objects by the hundred, and a
 # disk sync of each costs more than half of the integration tier on a cloud disk. A
-# TMPDIR set by the caller is kept as it is, and a host with no usable /dev/shm (macOS)
+# TMPDIR set by the caller is kept as it is (but not the folder devd made for a session), and a host with no usable /dev/shm (macOS)
 # uses /tmp as before. DEVD_TEST_RUN_SHM names the directory instead of /dev/shm (a test
 # hook). The directory is removed when the script ends, however it ends but SIGKILL; the
 # next run sweeps the one a killed run left (sweep_dead_shm).
 shm_tmp=""
 shm_base=${DEVD_TEST_RUN_SHM:-/dev/shm}
+# A TMPDIR that devd made for a card session (a folder below <devd home>/tmp/session/) counts
+# as unset, as in src/core/repo-command-env.ts: it is on the disk and not the caller's choice.
+session_root=${DEVD_HOME:-${HOME:-}/.devd}/tmp/session
+if [[ -n ${TMPDIR:-} && $session_root == /* && ${TMPDIR%/} == "${session_root%/}"/?* ]]; then
+  unset TMPDIR
+fi
 if [[ -z ${TMPDIR:-} && -d $shm_base && -w $shm_base ]]; then
   shm_tmp=$(mktemp -d "${shm_base%/}/devd-test-tmp.XXXXXX" 9>&-) || shm_tmp=""
   if [[ -n $shm_tmp ]]; then
@@ -506,12 +512,12 @@ adm_now() {
 # is this run's own folder, or has a process with it as cwd, root or an open file (read
 # from /proc). A host with no /proc removes nothing. One line is printed for each entry.
 sweep_dead_shm() {
-  local e p links bytes why
+  local e links bytes why
   [[ -d $shm_base && -r /proc/self/cwd ]] || return 0
   links=$(mktemp "${state:?}/shm-links.XXXXXX" 9>&-) || return 0
-  for p in /proc/[0-9]*; do
-    readlink "$p/cwd" "$p/root" "$p"/fd/* 2>/dev/null
-  done >"$links" 9>&-
+  # find, not readlink: uutils readlink stops at the first path it cannot read.
+  find /proc/[0-9]* -mindepth 1 -maxdepth 2 -type l \
+    \( -name cwd -o -name root -o -path '*/fd/*' \) -printf '%l\n' >"$links" 2>/dev/null 9>&-
   for e in "${shm_base%/}"/devd-test-*; do
     [[ -e $e || -L $e ]] || continue
     bytes=$(du -sb -- "$e" 2>/dev/null 9>&- | cut -f1)
@@ -552,7 +558,9 @@ if ((!lib)); then
     fi
   fi
   printf 'pid=%s card=%s started=%s\n' "$$" "${DEVD_CARD:--}" "$(date +%s 9>&-)" >"$lock_file"
-  sweep_dead_shm
+  # Only a lock that excludes every other gate run makes the sweep safe: the default lock, or a
+  # private lock with a private shm base. A private lock over the real /dev/shm sweeps nothing.
+  if [[ -z ${DEVD_GATE_LOCK:-} || -n ${DEVD_TEST_RUN_SHM:-} ]]; then sweep_dead_shm; fi
 fi
 
 # The hold cap's watchdog: its own session, no descriptor 9.
@@ -568,6 +576,8 @@ hold_watchdog() {
     kill -0 "$script_pid" 2>/dev/null || exit 0
   done
   trap - TERM
+  # A run that starts after the groups are read below finds this file and does not run.
+  : >"$state/capped"
   deadline=$(($(hold_now) + wait_s))
   while :; do
     list=$(cat "$state"/slot-*/pids "$state"/slot-*/leader 2>/dev/null | awk '$1 ~ /^[0-9]+$/ && $1 > 1 {print $1}' | sort -u)
@@ -1034,7 +1044,8 @@ supervise_start() {
     if [[ -n ${slot_out:-} ]]; then exec 3>"$slot_out" 1>&3; else exec 3>&2; fi
     exec 2>/dev/null
     perl -MPOSIX -e 'POSIX::setsid() or die "setsid: $!"; open(my $f, ">", shift) or die;
-      print $f "$$ ", time, "\n"; close $f; exec @ARGV or die "exec: $!"' "$slot_dir/leader" \
+      print $f "$$ ", time, "\n"; close $f; exit 137 if -e shift; exec @ARGV or die "exec: $!"' \
+      "$slot_dir/leader" "$state/capped" \
       env TMPDIR="$tmp_dir" DEVD_TEST_RUN="$marker-s$slot_id-" DEVD_TEST_RUN_PIDS="$slot_dir/pids" \
       DEVD_TEST_RUN_CACHE="$cache" DEVD_TEST_BINARY="$bin_path" "$@" 2>&3 3>&-
     code=$?
@@ -1129,7 +1140,12 @@ print_failed_files() {
         if ((${unit_late:-0})) && ! grep -qxF "$f" <<<"$named"; then
           printf 'failed unit file: %s (the unit tier was killed at its deadline; the result may be partial: %s)\n' "$f" "$unit_report"
         elif [[ ! -s $unit_report ]] || ! grep -qF "file=\"$f\"" "$unit_report" 9>&-; then
-          printf 'failed unit file: %s (no result in the report: %s)\n' "$f" "$unit_report"
+          local why="" sig
+          if ((${unit_code:-0} >= 128)); then
+            sig=$(kill -l "$((unit_code - 128))" 2>/dev/null) || sig="signal $((unit_code - 128))"
+            why="the unit tier was killed by SIG${sig#SIG}; "
+          fi
+          printf 'failed unit file: %s (%sno result in the report: %s)\n' "$f" "$why" "$unit_report"
         fi
       done
     fi
@@ -1555,6 +1571,8 @@ fi
 if ((stamp)); then
   export DEVD_TEST_OVERRUN_FILE=${DEVD_TEST_OVERRUN_FILE:-$root/.devd/test-overrun.tsv}
   export DEVD_TEST_LOAD_FILE=${DEVD_TEST_LOAD_FILE:-$root/.devd/test-load.tsv}
+  # A fresh clone, such as the public workflow's, has no .devd folder yet.
+  mkdir -p -- "$(dirname -- "$DEVD_TEST_OVERRUN_FILE")" "$(dirname -- "$DEVD_TEST_LOAD_FILE")"
 fi
 
 [[ -n ${DEVD_TEST_OVERRUN_FILE:-} ]] && : >"$DEVD_TEST_OVERRUN_FILE"
@@ -1577,6 +1595,7 @@ if ((${#unit_files[@]} > 0)); then
   unit_command
   unit_ran=1
   supervise "$limit" "the unit tier" "$test_bun" "${unit_cmd[@]}"
+  unit_code=$run_code
   phases+=("unit tier: $(secs "$run_ms") s (budget $((UNIT_BUDGET_S * rerun)) s), exit $run_code")
   if ((run_late)); then
     unit_failed=1
@@ -1659,7 +1678,12 @@ flush_batch() {
   batch_budget_ms=0
 }
 
-if ((${#integration_files[@]} > 0)) && ! build_binary; then
+if ((${#integration_files[@]} > 0)) && ((!selected && ${unit_failed:-0})); then
+  # A full run whose unit tier failed ends in failure either way: skip the build and the tier.
+  integration_ran=0
+  : >"$integration_report"
+  phases+=("integration tier: did not run because the unit tier failed")
+elif ((${#integration_files[@]} > 0)) && ! build_binary; then
   integration_ran=0
   : >"$integration_report"
 elif ((${#integration_files[@]} > 0)); then

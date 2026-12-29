@@ -61,7 +61,10 @@ const TREES: Readonly<Record<string, Tree>> = {
       "test/integration/manifest.json": `${JSON.stringify([
         { file: "ok.test.ts", why: "a stand-in file for the fixture", budget_s: 5 },
       ])}\n`,
-      "test/integration/budgets-4core.json": "{}\n",
+      "test/integration/budgets-4core.json": `${JSON.stringify({
+        "ok.test.ts": { old: 5, p95_ms: 100, new: 5 },
+      })}\n`,
+      "test/helpers/budget-floors.ts": `export const HISTORICAL_8_CORE: Record<string, number> = { "ok.test.ts": 5 };\n`,
     },
   },
 };

@@ -457,7 +457,7 @@
           "stage": "resume",
           "error": "resume refused: Codex Engineer cannot enforce these configured settings: sessions.engineer.denied_tools",
           "once": "1",
-          "version": "0.9.208"
+          "version": "VERSION"
         }
       },
       {
@@ -596,7 +596,7 @@
           "card": "A-1",
           "stage": "resume",
           "error": "resume refused: the session did not resume: boom",
-          "version": "0.9.208"
+          "version": "VERSION"
         }
       },
       {
@@ -606,7 +606,7 @@
           "card": "A-1",
           "stage": "resume",
           "error": "resume refused: the session did not resume: boom",
-          "version": "0.9.208"
+          "version": "VERSION"
         }
       },
       {
@@ -616,7 +616,7 @@
           "card": "A-1",
           "stage": "resume",
           "error": "resume refused: the session did not resume: boom",
-          "version": "0.9.208"
+          "version": "VERSION"
         }
       }
     ],

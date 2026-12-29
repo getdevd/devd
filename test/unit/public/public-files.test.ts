@@ -44,10 +44,12 @@ describe("public project files", () => {
     expect(read("docs/hq-operations.md")).toContain("tick.auto_spawn");
   });
 
-  test("CI runs lint without owner-scan, and bun test, on pull requests", () => {
+  test("CI runs lint without owner-scan, and the test gate, on pull requests", () => {
     const ci = read(".github/workflows/ci.yml");
     expect(ci).toContain("pull_request");
-    expect(ci).toContain("bun test");
+    expect(ci).toContain("bun run test:gate");
+    expect(ci).not.toContain("bun test");
+    for (const pkg of ["tmux", "strace", "bubblewrap", "socat"]) expect(ci).toContain(pkg);
     const checks = /LINT_CHECKS: (\S+)/.exec(ci)?.[1] ?? "";
     expect(checks).toContain("tsc");
     expect(checks).not.toContain("owner-scan");

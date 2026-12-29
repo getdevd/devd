@@ -128,7 +128,7 @@ describe("the test-writing guidance of roles/engineer-reference.md", () => {
     "Before adding a test, check that no existing test covers the behaviour. Run `bun run test:gate` on main and on your branch under the same load, and state both totals in seconds in the PR body (the gate prints its total). If main's total is 150 s or more, cut time elsewhere before you add a test.",
     "To make a slow test faster, measure first. Run `scripts/test-run.sh --measure=5 <file>` before and after your change, and keep the change only if the after p95 is lower. Running a file's tests at once with `test.concurrent`, or giving each test its own temporary directory, is a change like any other: it stays only when the numbers fall. State both p95 numbers in the PR body.",
     "A test file you add or slow down gets a `budget_s` in `test/integration/manifest.json` that is above the worst case of its own waits: add the deadlines of the longest chain of waits any one test can make (for example three calls with a 5 s deadline each is 15 s), plus the file's fixed setup, and set the deadlines in the tests so that sum is below `budget_s`. State the sum in the PR body. A deadline the test does not reach still counts.",
-    "Give every new test file a budgets table entry in `test/integration/budgets-4core.json` in the same commit.",
+    "Give every new test file a budgets table entry in `test/integration/budgets-4core.json` and a floor in `test/helpers/budget-floors.ts` in the same commit.",
     "A card's new tests go in a new test file named for the behaviour, unless the card changes behaviour that an existing test file already covers.",
   ].map(norm);
 

@@ -10,7 +10,7 @@ import { tempDir } from "../../helpers/tmp.ts";
 /** Each gate call is cut off at 20 s. */
 const RUN_MS = 20_000;
 
-/** File -> p95 in ms; "new.test.ts" is not in the table. */
+/** File -> p95 in ms; "new.test.ts" has no p95 in the table. */
 const P95: Record<string, number> = { "a.test.ts": 100, "b.test.ts": 900, "c.test.ts": 500 };
 const FILES = ["a.test.ts", "b.test.ts", "c.test.ts", "new.test.ts"];
 
@@ -29,10 +29,19 @@ async function starts(args: readonly string[]): Promise<{ code: number | null; o
       FILES.map((file) => ({ file, why: "a stub file for the order test", budget_s: 10 })),
     ),
   );
+  // "new.test.ts" has a row (lint needs one) but no measurement yet, so it has no p95.
   const table = Object.fromEntries(
-    Object.entries(P95).map(([file, p95_ms]) => [file, { old: 10, p95_ms, new: 10 }]),
+    FILES.map((file) => [
+      file,
+      { old: 10, ...(file in P95 ? { p95_ms: P95[file] } : {}), new: 10 },
+    ]),
   );
   writeFileSync(join(root, "test/integration/budgets-4core.json"), JSON.stringify(table, null, 2));
+  mkdirSync(join(root, "test/helpers"), { recursive: true });
+  writeFileSync(
+    join(root, "test/helpers/budget-floors.ts"),
+    `export const HISTORICAL_8_CORE: Record<string, number> = ${JSON.stringify(Object.fromEntries(FILES.map((f) => [f, 10])))};\n`,
+  );
   for (const f of FILES) writeFileSync(join(root, "test/integration", f), "");
   writeFileSync(join(root, "test/unit/u.test.ts"), "");
   const log = join(dir, "starts");

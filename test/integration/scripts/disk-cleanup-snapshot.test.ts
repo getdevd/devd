@@ -12,7 +12,7 @@ import { tempDir } from "../../helpers/tmp.ts";
 
 setDefaultTimeout(30_000);
 
-test("the process snapshot reads the processes in a bounded number of readlink calls", async () => {
+test("the process snapshot reads the processes in a bounded number of find calls", async () => {
   const root = tempDir();
   const home = join(root, "home");
   const bin = join(root, "bin");
@@ -21,8 +21,8 @@ test("the process snapshot reads the processes in a bounded number of readlink c
   writeFileSync(join(bin, "docker"), '#!/bin/sh\n[ "$1" = ps ]\n', { mode: 0o755 });
   writeFileSync(join(bin, "devd"), "#!/bin/sh\nexit 2\n", { mode: 0o755 });
   writeFileSync(
-    join(bin, "readlink"),
-    `#!/bin/bash\ncase "$*" in */exe*) echo x >>${calls} ;; esac\nexec "$(PATH=/usr/bin:/bin command -v readlink)" "$@"\n`,
+    join(bin, "find"),
+    `#!/bin/bash\ncase "$*" in *-printf*) echo x >>${calls} ;; esac\nexec "$(PATH=/usr/bin:/bin command -v find)" "$@"\n`,
     { mode: 0o755 },
   );
   writeFileSync(calls, "");
@@ -36,7 +36,7 @@ test("the process snapshot reads the processes in a bounded number of readlink c
   const res = await exec({
     cmd: "bash",
     args: [join(REPO_ROOT, "scripts/disk-cleanup.sh"), "--apply"],
-    purpose: "test: count the readlink calls of the process snapshot",
+    purpose: "test: count the find calls of the process snapshot",
     // hygiene-allow real-deadline: a kill limit for a child that ends at once; it never fires, so it does not decide the result.
     timeoutMs: 20_000,
     env: childEnv(home, {

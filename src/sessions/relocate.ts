@@ -8,6 +8,7 @@ import { isReportLine } from "../core/test-report.ts";
 import type { Transport } from "../remote/transport.ts";
 import type { StartReply, WorkerClient } from "../remote/worker.ts";
 import type { GitRunner } from "../vcs/git.ts";
+import { pushIsOfRepo } from "./landed-push.ts";
 import { type Placement, placeEngineer, reachableMachines } from "./place.ts";
 import { sessionAddress, usesCodexSession } from "./ref.ts";
 import { mainCheckout, markArgs, worktreeBranch } from "./worktree.ts";
@@ -217,9 +218,14 @@ export function landedHeadsOf(store: Store, config: Config, row: SessionRow): re
       : selectRepository(config, row.project, row.repo_key ?? undefined);
   if (card === null || repo === undefined || !repo.ok) return [];
   const last = store.eventsOfKind("card.landed").findLast((e) => e.data.card === card)?.id ?? 0;
+  const want = {
+    key: repo.value.key ?? row.repo_key ?? undefined,
+    path: repo.value.path,
+    cardRepos: store.cardRepos(card).length,
+  };
   const pushed = store
     .eventsOfKind("ship.pushed")
-    .findLast((e) => e.data.card === card && e.data.repo === repo.value.path);
+    .findLast((e) => e.data.card === card && pushIsOfRepo(e.data, want));
   return pushed !== undefined && pushed.id < last && typeof pushed.data.commit === "string"
     ? [pushed.data.commit]
     : [];

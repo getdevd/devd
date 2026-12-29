@@ -7,10 +7,12 @@ Bun 1.4.4 exactly (`.bun-version`).
 ```sh
 bun install --frozen-lockfile
 bun run lint
-bun test
+bun run test:gate
 ```
 
 Run `scripts/install-dev-tools.sh` once for `shellcheck` and `gitleaks`.
+The gate needs `tmux`, `strace`, `bubblewrap` and `socat`. On Ubuntu:
+`sudo apt-get install tmux strace bubblewrap socat`.
 
 ## Rules
 
@@ -35,7 +37,7 @@ The DCO check on each pull request fails when a commit has no
 ## Pull requests
 
 Fill in the template. CI runs lint (without the private owner-scan rule) and
-`bun test`.
+`bun run test:gate`.
 
 ## Maintainer and merge policy
 

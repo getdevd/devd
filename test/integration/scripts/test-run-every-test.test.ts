@@ -147,10 +147,11 @@ describe("scripts/test-run.sh with no file", () => {
     const how = args.length === 0 ? "no option" : "--all";
 
     test(
-      `${how}: a test that reads a changed test file fails, and every test still runs`,
+      `${how}: a test that reads a changed test file fails, and every unit test still runs`,
       async () => {
         const r = await gate(false, args);
-        expect(r.marks).toEqual(MARKS);
+        // The unit tier failed, so the integration tier does not run.
+        expect(r.marks).toEqual(["a", "u"]);
         expect(r.out).toContain("test/unit/a.test.ts");
         expect(r.code).toBe(1);
       },

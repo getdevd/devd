@@ -238,7 +238,7 @@ describe("devd card accept", () => {
     expect(r.store.getSession("eng-1")?.status).toBe("running");
   });
 
-  test("a failing review keeps the old text: one message to the TL, none to the Engineer", async () => {
+  test("a failing review keeps the old text: one message to the TL, one to the Engineer", async () => {
     const r = rig();
     await r.propose("eng-1");
     const before = r.inbox("tl:p").length;
@@ -248,7 +248,7 @@ describe("devd card accept", () => {
     expect(r.text()).toBe(OLD);
     expect(r.inbox("tl:p")).toHaveLength(before + 1);
     expect(r.inbox("tl:p").at(-1)?.text).toContain("bad point");
-    expect(r.inbox("eng:w_A-1")).toHaveLength(0);
+    expect(r.inbox("eng:w_A-1")).toHaveLength(1);
   });
 
   test("an evidence proposal can choose the environment and can retry an input or setup refusal", async () => {

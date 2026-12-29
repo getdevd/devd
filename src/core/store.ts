@@ -16436,7 +16436,13 @@ export class Store {
       to = OPS_ADDRESS;
     if (replyTo !== null) {
       const target = this.getMessage(replyTo);
-      const bare = (a: string) => (a.startsWith("auto:") ? a.slice(5) : a);
+      // The chief of staff holds the stand-in addresses and sends as its session: both are `em`.
+      const bare = (a: string) => {
+        const plain = a.startsWith("auto:") ? a.slice(5) : a;
+        return this.#standIn.includes(plain) || this.getSession(plain)?.role === "em"
+          ? "em"
+          : plain;
+      };
       const pair = (a: string, b: string) => [bare(a), bare(b)].sort().join("\n");
       if (
         target === null ||

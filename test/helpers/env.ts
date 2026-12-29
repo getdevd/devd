@@ -122,10 +122,16 @@ export function tool(name: string): string {
   return path;
 }
 
-/** Fixed for every child: no global git config, SHA-1 repos, C locale, no colour. */
+/**
+ * The global git config of every child: only `gc.autoDetach` and `maintenance.autoDetach` off, so
+ * a `git gc --auto` that a test's git starts ends before git returns and not after the test.
+ */
+const GIT_CONFIG_FILE = join(import.meta.dir, "gitconfig");
+
+/** Fixed for every child: no user git config, SHA-1 repos, C locale, no colour. */
 const FIXED = {
   GIT_CONFIG_NOSYSTEM: "1",
-  GIT_CONFIG_GLOBAL: "/dev/null",
+  GIT_CONFIG_GLOBAL: GIT_CONFIG_FILE,
   GIT_DEFAULT_HASH: "sha1",
   GIT_TERMINAL_PROMPT: "0",
   LANG: "C",
@@ -166,11 +172,15 @@ export function childEnv(
   // The tests of its docker, tmp and conversation rules run as on a fleet machine; a test of the
   // personal machine sets the scope to "" itself.
   const cleanupScope = { DEVD_CLEANUP_SCOPE: "machine" };
+  // A gate run sweeps the folders in /dev/shm that no process holds. A test's own gate run must
+  // not reach the real one, whose run folder it would remove; a test of the sweep sets its own.
+  const shm = { DEVD_TEST_RUN_SHM: join(home, "no-shm") };
   return {
     ...FIXED,
     ...passed(),
     ...cleanupTmp,
     ...cleanupScope,
+    ...shm,
     PATH: TOOL_PATH,
     HOME: home,
     ...extra,

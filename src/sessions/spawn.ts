@@ -294,6 +294,13 @@ export type SpawnDeps = {
   readonly exec?:
     | ((req: RunRequest, deps: RunDeps) => Promise<Result<RunOutput, RunError>>)
     | undefined;
+  /**
+   * The GitHub repo (owner/name) devd is released from: `DEVD_RELEASE_REPO` wins over
+   * `release.repo`. A verifier moves only a clone whose origin is this repo to the release tag.
+   */
+  readonly releaseRepo?:
+    | { readonly env?: string | undefined; readonly config?: string | undefined }
+    | undefined;
   /** The config's machine list; absent means HQ is the only machine. */
   readonly machines?: Config["machines"];
   /** The total Engineer cap from the config; absent means none. */
@@ -2436,16 +2443,22 @@ function checkoutClones(
     : err("a landed repository has no clone on this machine");
 }
 
-/**
- * The repos with each commit moved to the commit of the tag of the installed devd version, so
- * a post-deploy script runs code of the schema the live store has. That tag holds the landed
- * commit. When the version, the tag or the hold cannot be read, the verifier does not start:
- * the landed commit may hold an older schema than the store.
- */
-async function onInstalledRelease(
-  repos: readonly { clone: string; commit: string }[],
-  deps: SpawnDeps,
-): Promise<Result<{ clone: string; commit: string }[], string>> {
+/** `owner/name` of a git remote URL (HTTPS or SSH, with or without `.git`), lower case; else null. */
+function remoteSlug(url: string): string | null {
+  const m = /[:/]([^/:]+\/[^/:]+?)(?:\.git)?\/?$/.exec(url.trim());
+  return m?.[1]?.toLowerCase() ?? null;
+}
+
+/** Whether the origin remote of this clone is the repository devd is released from. */
+async function isReleaseClone(clone: string, deps: SpawnDeps): Promise<boolean> {
+  const wanted = (deps.releaseRepo?.env || deps.releaseRepo?.config || "").trim().toLowerCase();
+  if (wanted === "") return false;
+  const origin = await git(clone, ["remote", "get-url", "origin"], deps);
+  return origin.ok && remoteSlug(origin.value) === wanted;
+}
+
+/** The installed devd version from `devd --version`; empty when it cannot be read. */
+async function installedVersion(deps: SpawnDeps): Promise<string> {
   const res = await (deps.exec ?? run)(
     {
       cmd: "devd",
@@ -2455,11 +2468,33 @@ async function onInstalledRelease(
     },
     { clock: deps.clock, logger: deps.logger },
   );
-  const version =
-    res.ok && res.value.exitCode === 0 ? (res.value.stdout.trim().split("\n")[0] ?? "").trim() : "";
+  return res.ok && res.value.exitCode === 0
+    ? (res.value.stdout.trim().split("\n")[0] ?? "").trim()
+    : "";
+}
+
+/**
+ * The repos of the release repository with each commit moved to the commit of the tag of the
+ * installed devd version, so a post-deploy script runs code of the schema the live store has.
+ * That tag holds the landed commit. When the version, the tag or the hold cannot be read, the
+ * verifier does not start: the landed commit may hold an older schema than the store. A repo
+ * with another origin has no such tag and keeps its landed commit.
+ */
+async function onInstalledRelease(
+  repos: readonly { clone: string; commit: string }[],
+  deps: SpawnDeps,
+): Promise<Result<{ clone: string; commit: string }[], string>> {
+  const release: boolean[] = [];
+  for (const r of repos) release.push(await isReleaseClone(r.clone, deps));
+  if (!release.includes(true)) return ok([...repos]);
+  const version = await installedVersion(deps);
   if (version === "") return err("cannot read the installed devd version to pick the release");
   const out: { clone: string; commit: string }[] = [];
-  for (const { clone, commit } of repos) {
+  for (const [i, { clone, commit }] of repos.entries()) {
+    if (!release[i]) {
+      out.push({ clone, commit });
+      continue;
+    }
     const ref = `refs/tags/v${version}^{commit}`;
     let tag = await git(clone, ["rev-parse", "--verify", "--quiet", ref], deps);
     if (!tag.ok) {

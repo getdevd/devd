@@ -50,7 +50,11 @@ import { cardHostsOnHq, cardRecords, waivedReasons } from "../pmv/pmv.ts";
 import { type OpenRequest, resultOf } from "../pmv/rehearsal.ts";
 import { hasPostDeploy, storedVerifierCriteria } from "../pmv/report.ts";
 import { fetchGet } from "../pmv/web-version.ts";
-import { type AutomaticAttempt, inAutomaticFill } from "../sessions/automatic-admission.ts";
+import {
+  type AutomaticAttempt,
+  inAutomaticFill,
+  startNeedsLead,
+} from "../sessions/automatic-admission.ts";
 import { entryLines, failureText, stopSessionLocked } from "../sessions/lifecycle.ts";
 import { hasLocalSupervisor } from "../sessions/local-supervisor.ts";
 import { ADMISSION_DEFERRED } from "../sessions/spawn.ts";
@@ -1297,7 +1301,7 @@ async function spawnPlan(
   const environment = await environmentHolds(ctx, project, card, commit, repo, postDeploy);
   if (environment === null) return null;
   // A standalone install has no lead: the verifier is admitted with a null attempt.
-  const served = standaloneInstall(ctx.config)
+  const served = !startNeedsLead(ctx.config, project, true)
     ? { project, attempt: null }
     : placement === "fleet"
       ? await servingTl(ctx, project, ctx.config.projects?.[project]?.connection, repo)
@@ -1783,7 +1787,7 @@ export async function startRehearsalSession(
   const site = chooseSite(ctx, project, card, repo, placement);
   if (site === null) return false;
   const { chosen, where } = site;
-  const served = standaloneInstall(ctx.config)
+  const served = !startNeedsLead(ctx.config, project, true)
     ? { project, attempt: null }
     : where.placement === "fleet"
       ? await servingTl(ctx, project, ctx.config.projects?.[project]?.connection, repo)
@@ -2390,6 +2394,25 @@ async function releasePlans(
   return out;
 }
 
+/**
+ * A reopen newer than the open wait stop of a card's verifier closes that stop, so the pass can
+ * start a new verifier. A stop with no newer reopen stays open until its reply or its end.
+ */
+function closeWaitsOfReopened(ctx: TickCtx, project: string): void {
+  for (const [session, stop] of openWaitStops(ctx)) {
+    const row = ctx.store.getSession(session);
+    if (row?.verifier !== true || row.card_id === null || row.project !== project) continue;
+    const reopen = ctx.store.cardEventsOfKind(row.card_id, "verify.reopened").at(-1);
+    if (reopen === undefined || reopen.id <= stop.id) continue;
+    ctx.store.appendEvent("tick.stop-closed", {
+      stop: stop.id,
+      session,
+      card: stop.card,
+      reason: "reopened",
+    });
+  }
+}
+
 async function verifyEach(ctx: TickCtx, project: string, resume: ResumeEngineer): Promise<void> {
   const connection = ctx.config.projects?.[project]?.connection;
   if (connection === undefined) return;
@@ -2397,6 +2420,7 @@ async function verifyEach(ctx: TickCtx, project: string, resume: ResumeEngineer)
   const open = ctx.store
     .mergedLandings()
     .filter((l) => pending.has(l.card_id) && !hasLocalSupervisor(ctx.store, project, l.card_id));
+  closeWaitsOfReopened(ctx, project);
   await reopenHeld(ctx, project, open);
   for (const l of open) reopenForCriteriaText(ctx, project, l.card_id, l.commit_sha);
   const waiting = open.filter((l) => !undeployableNoted(ctx, l.card_id, l.commit_sha));

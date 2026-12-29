@@ -7,12 +7,13 @@ describe("the controlled child environment", () => {
     expect(childEnv("/h")).toMatchObject({
       HOME: "/h",
       GIT_CONFIG_NOSYSTEM: "1",
-      GIT_CONFIG_GLOBAL: "/dev/null",
       GIT_DEFAULT_HASH: "sha1",
       LANG: "C",
       LC_ALL: "C",
       NO_COLOR: "1",
     });
+    // Not the user's config: the repo's own file, which only turns off git's background work.
+    expect(childEnv("/h").GIT_CONFIG_GLOBAL).toMatch(/\/test\/helpers\/gitconfig$/);
   });
 
   test("PATH holds only the resolved tools' directories, git's among them, and Bun's", () => {

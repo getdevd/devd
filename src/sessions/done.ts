@@ -13,6 +13,7 @@ import { localLedger } from "../ship/ledger.ts";
 import type { GitRunner } from "../vcs/git.ts";
 import { openCriteria, stateRefusal } from "./done-readiness.ts";
 import { captureEndedPane } from "./ended-pane.ts";
+import { pushIsOfRepo } from "./landed-push.ts";
 import { exit, type LifecycleDeps } from "./lifecycle.ts";
 import { refOf, sessionAddress } from "./ref.ts";
 import { describeSessionError, type SessionError } from "./runner.ts";
@@ -416,11 +417,18 @@ async function keepAtLanding(
   deps: DoneDeps,
 ): Promise<string[]> {
   const landing = deps.store.newestLandingLenient(card);
+  const members = deps.store.cardRepos(card);
+  const want = {
+    key: landing?.repos?.[0]?.repo_key ?? members[0],
+    path: landing?.repo ?? "",
+    cardRepos: members.length,
+  };
   const pushed = deps.store
     .cardEventsOfKind(card, "ship.pushed")
     .filter(
       (e) =>
-        e.id < (landing?.id ?? 0) && (landing?.repo === undefined || e.data.repo === landing.repo),
+        e.id < (landing?.id ?? 0) &&
+        ((want.key === undefined && landing?.repo === undefined) || pushIsOfRepo(e.data, want)),
     )
     .at(-1)?.data.commit;
   if (landing === null || typeof pushed !== "string" || worktrees.length === 0) return [];

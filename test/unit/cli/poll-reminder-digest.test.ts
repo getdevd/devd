@@ -4,6 +4,11 @@ import { FakeClock } from "../../../src/core/clock.ts";
 import { Store } from "../../../src/core/store.ts";
 import { homeWith, run } from "../../helpers/hq-world.ts";
 
+/** Only the two digest messages count; a message about the machine's setup does not. */
+const isDigest = (m: { from_addr: string; text: string }) =>
+  m.from_addr === "poll" &&
+  (m.text.startsWith("unanswered:") || m.text.startsWith("specification caps:"));
+
 test("actual poll summarizes 655 due asks and four cap notices without hiding originals", async () => {
   for (const count of [655, 1310]) {
     const home = homeWith({ projects: {}, claude_model: "fake" });
@@ -60,9 +65,7 @@ test("actual poll summarizes 655 due asks and four cap notices without hiding or
       ];
       clock.advance(11 * 60_000);
       await run(["poll"], { home, clock });
-      const reminders = store
-        .messagesOf(["em"])
-        .filter((m) => m.from_addr === "poll" && m.message_kind !== "login-missing");
+      const reminders = store.messagesOf(["em"]).filter(isDigest);
       expect(reminders).toHaveLength(2);
       const asks = reminders.find((m) => m.text.startsWith("unanswered:"));
       const caps = reminders.find((m) => m.text.startsWith("specification caps:"));
@@ -86,18 +89,10 @@ test("actual poll summarizes 655 due asks and four cap notices without hiding or
       for (const original of originals)
         expect(rows.find((m: { id: number }) => m.id === original.id)).toMatchObject(original);
       await run(["poll"], { home, clock });
-      expect(
-        store
-          .messagesOf(["em"])
-          .filter((m) => m.from_addr === "poll" && m.message_kind !== "login-missing"),
-      ).toHaveLength(2);
+      expect(store.messagesOf(["em"]).filter(isDigest)).toHaveLength(2);
       clock.advance(30 * 60_000);
       await run(["poll"], { home, clock });
-      expect(
-        store
-          .messagesOf(["em"])
-          .filter((m) => m.from_addr === "poll" && m.message_kind !== "login-missing"),
-      ).toHaveLength(4);
+      expect(store.messagesOf(["em"]).filter(isDigest)).toHaveLength(4);
     } finally {
       store.close();
     }

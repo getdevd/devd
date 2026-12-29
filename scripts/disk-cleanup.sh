@@ -1239,7 +1239,11 @@ snapshot_procs() {
   fi
   # Each source is read in one batch, so the number of forks does not grow with the processes.
   # A process that ends during the read, or cannot be read, adds nothing.
-  printf '%s\0' "$PROC"/[0-9]*/cwd "$PROC"/[0-9]*/exe "$PROC"/[0-9]*/fd/* | xargs -0 readlink 2>/dev/null
+  # find, not readlink: uutils readlink stops at the first path it cannot read (a process of
+  # another user), so the snapshot would hold no link. find goes on to the next path.
+  # -H follows a process folder that is itself a link, as the table of a test is.
+  find -H "$PROC"/[0-9]* -mindepth 1 -maxdepth 2 -type l \
+    \( -name cwd -o -name exe -o -path '*/fd/*' \) -printf '%l\n' 2>/dev/null
   printf '%s\0' "$PROC"/[0-9]*/maps | xargs -0 cat 2>/dev/null | awk '{ print $6 }'
   printf '%s\0' "$PROC"/[0-9]*/cmdline | xargs -0 cat 2>/dev/null | tr '\0' '\n'
   printf '%s\0' "$PROC"/[0-9]*/environ | xargs -0 cat 2>/dev/null | tr '\0' '\n' | grep -a '^DEVD_WORKTREE='

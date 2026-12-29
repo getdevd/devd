@@ -169,6 +169,13 @@ export const CARD_SITES: Site[] = [
   {
     id: "cli/card-proposal.ts:acceptAction:card-proposal-spec-failed",
     rows: row("card-proposal-spec-failed", "tl:p"),
+    only: "card-proposal-spec-failed",
+    run: () => answered("FAIL", ["accept"]),
+  },
+  {
+    id: "cli/card-proposal.ts:acceptAction:card-proposal-rejected",
+    rows: row("card-proposal-rejected", "eng:A-1"),
+    only: "card-proposal-rejected",
     run: () => answered("FAIL", ["accept"]),
   },
   {

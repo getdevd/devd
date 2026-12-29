@@ -429,12 +429,20 @@ const KINDS = [
   "owner_need.met",
 ];
 
+/** The installed version belongs to the copy, not to the behaviour: a fixed word stands in. */
+function fixedVersion(data: unknown): unknown {
+  if (typeof data !== "object" || data === null || Array.isArray(data)) return data;
+  return Object.fromEntries(
+    Object.entries(data).map(([k, v]) => [k, k === "version" ? "VERSION" : v]),
+  );
+}
+
 /** What a run did besides the holds: events, runner calls, stored refusal and blockers. */
 function snapshot(w: World, keepCleared: boolean) {
   const events = w.store
     .eventsOfKind(...KINDS)
     .filter((e) => e.kind !== "tick.resume-held" && (keepCleared || e.kind !== "tick.stop-cleared"))
-    .map((e) => ({ kind: e.kind, data: e.data }));
+    .map((e) => ({ kind: e.kind, data: fixedVersion(e.data) }));
   return {
     events,
     resumes: w.runner.resumes,

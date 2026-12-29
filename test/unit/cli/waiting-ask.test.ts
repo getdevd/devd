@@ -316,6 +316,13 @@ describe("devd waiting with no condition", () => {
   });
 });
 
+/** The id of the ask that `devd card propose` stored. */
+function proposalAskOf(store: Store): number {
+  for (let id = store.maxMessageId(); id > 0; id--)
+    if (store.getMessage(id)?.message_kind === "card-proposal") return id;
+  return -1;
+}
+
 describe("the verdict of a proposal answers the wait", () => {
   test("accept resumes the stopped Engineer once, with the verdict as its input", async () => {
     const r = rig();
@@ -352,14 +359,14 @@ describe("the verdict of a proposal answers the wait", () => {
     expect(r.runner.inputs.join("\n")).toContain("was rejected: no");
   });
 
-  test("with no open reply wait, or an answered ask, the verdict goes to the card with no link", async () => {
+  test("with no open reply wait, or an answered ask, the verdict goes to the card and answers the ask of the proposal", async () => {
     const r = rig();
     expect((await r.propose()).code).toBe(0);
     expect((await r.cli(TL, ["card", "accept", r.proposalId(), "--project", "p"])).code).toBe(0);
     const row = r.store
       .messagesOf(["eng:w_A-1"])
       .find((m) => m.message_kind === "card-proposal-accepted");
-    expect(row).toMatchObject({ to_addr: "eng:w_A-1", reply_to: null });
+    expect(row).toMatchObject({ to_addr: "eng:w_A-1", reply_to: proposalAskOf(r.store) });
 
     const q = rig();
     expect((await q.propose()).code).toBe(0);
@@ -380,7 +387,7 @@ describe("the verdict of a proposal answers the wait", () => {
     const linked = q.store
       .messagesOf([ENG, "eng:w_A-1"])
       .find((m) => m.message_kind === "card-proposal-rejected");
-    expect(linked).toMatchObject({ to_addr: "eng:w_A-1", reply_to: null });
+    expect(linked).toMatchObject({ to_addr: "eng:w_A-1", reply_to: proposalAskOf(q.store) });
   });
 });
 

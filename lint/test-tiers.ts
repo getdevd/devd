@@ -12,7 +12,8 @@
  *     budget is twice the slower platform's p95 (`bun run test:gate -- --measure=5`),
  *     a kill threshold, so the budgets add up to more than the tier: the tier's own
  *     deadline is the hard limit on the whole run.
- *   - Each row of test/integration/budgets-4core.json names a file of the manifest.
+ *   - Each row of test/integration/budgets-4core.json names a file of the manifest, and each
+ *     manifest file has a row there and a floor in test/helpers/budget-floors.ts.
  *
  * usage: bun lint/test-tiers.ts [root]   (root defaults to the current directory)
  *        bun lint/test-tiers.ts --list <dir...>   (the test files under each dir)
@@ -69,17 +70,38 @@ function rowProblems(
   return problems;
 }
 
-/** The rows of the budget table whose file is not in the integration manifest (a unit test, say). */
+/**
+ * Both directions of the budget lists: a table row that names no integration file (a unit
+ * test, say), and a manifest file with no table row or no 8-core floor.
+ */
 export function budgetTableProblems(
   table: Record<string, unknown>,
   manifestFiles: string[],
+  floors: Record<string, number>,
 ): string[] {
-  return Object.keys(table)
+  const problems = Object.keys(table)
     .filter((file) => !manifestFiles.includes(file))
     .map((file) => `budgets-4core.json: row ${file} is not an integration file in manifest.json`);
+  for (const file of manifestFiles) {
+    if (!(file in table)) {
+      problems.push(`${file} is in manifest.json but has no row in budgets-4core.json`);
+    }
+    if (!(file in floors)) {
+      problems.push(`${file} is in manifest.json but has no floor in budget-floors.ts`);
+    }
+  }
+  return problems;
 }
 
-function manifestProblems(root: string, files: string[]): string[] {
+/** The 8-core floors of the root, read only when it has a budget table. */
+async function floorsOf(root: string): Promise<Record<string, number>> {
+  const mod: { HISTORICAL_8_CORE: Record<string, number> } = await import(
+    join(root, "test/helpers/budget-floors.ts")
+  );
+  return mod.HISTORICAL_8_CORE;
+}
+
+async function manifestProblems(root: string, files: string[]): Promise<string[]> {
   const integration = files
     .filter((f) => f.startsWith("test/integration/"))
     .map((f) => f.slice("test/integration/".length));
@@ -97,13 +119,14 @@ function manifestProblems(root: string, files: string[]): string[] {
       ...budgetTableProblems(
         table,
         parsed.data.map((r) => r.file),
+        await floorsOf(root),
       ),
     );
   }
   return problems;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   // `--list <dir...>`: print the test files under each dir (from the current directory),
   // so scripts/test-run.sh lists and runs exactly the files this check counts.
   if (process.argv[2] === "--list") {
@@ -118,7 +141,7 @@ function main(): void {
   const problems = files
     .filter((f) => !f.startsWith("test/unit/") && !f.startsWith("test/integration/"))
     .map((f) => `${f}: a test file outside test/unit/ and test/integration/`);
-  problems.push(...manifestProblems(root, files));
+  problems.push(...(await manifestProblems(root, files)));
 
   for (const p of problems) console.log(p);
   if (problems.length > 0) {
@@ -130,4 +153,4 @@ function main(): void {
   );
 }
 
-if (import.meta.main) main();
+if (import.meta.main) await main();

@@ -14,11 +14,14 @@ import { dirname, isAbsolute, join } from "node:path";
 import { setBareIdCompat } from "../src/core/card-namespaces.ts";
 import { observedOfLooseName, stageOfLooseName } from "../src/core/card-stage.ts";
 import { FakeClock } from "../src/core/clock.ts";
+import { compressLater } from "../src/core/compress-later.ts";
+import { runSync } from "../src/core/run.ts";
 import { Store } from "../src/core/store.ts";
 import * as realDisk from "../src/machines/disk.ts";
 import { hostLoad } from "../src/machines/host-load.ts";
 import { resetReachMemory } from "../src/remote/reach-record.ts";
 import { hashSessionSecret } from "../src/sessions/secret.ts";
+import { backupCompress } from "../src/tick/db-safety.ts";
 import { strictStores } from "./helpers/scope.ts";
 import { ensureTestHome, removeTestHome } from "./helpers/test-home.ts";
 import { lastingTempDir, removeLastingTempDirs, removeTempDirs } from "./helpers/tmp.ts";
@@ -153,6 +156,16 @@ mock.module("../src/machines/disk.ts", () => ({
 
 /** A test run raises the host load itself: placement in a test must not depend on it. */
 hostLoad.read = () => ({ load1: 0, cores: 1 });
+
+/**
+ * A backup job that outlives its test deletes files in the test's folder while the folder is
+ * removed. In a test run the job runs to its end before `dbSafetyDaily` returns.
+ */
+backupCompress.run = (file) =>
+  compressLater(file, { delaySeconds: 0, verify: true }, (cmd, o) => {
+    runSync(cmd, { env: o.env, timeoutMs: 60_000 });
+    return { unref() {} };
+  });
 
 // A `bun test` run under the read-only post-merge check must not have its own devd calls refused.
 delete process.env.DEVD_READ_ONLY;

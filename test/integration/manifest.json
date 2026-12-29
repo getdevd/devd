@@ -154,6 +154,11 @@
     "light": true
   },
   {
+    "file": "cli/pmv-reopen-wait.test.ts",
+    "why": "runs pmv reopen and then a tick through the router on a home whose verifier waits, with a fixed host load; the tick starts a verifier through the real spawn with stand-in systemd, tmux and claude",
+    "budget_s": 11
+  },
+  {
     "file": "cli/pmv-reopen-next.test.ts",
     "why": "runs the real entry point for pmv reopen three times with a 5 s kill limit each; checks the next-verifier line and the single event",
     "budget_s": 20
@@ -535,6 +540,11 @@
     "file": "gates/review-other-callers.test.ts",
     "why": "runs devd review spec through the command entry point with the real claude and codex reviewers on a fake start",
     "budget_s": 2
+  },
+  {
+    "file": "helpers/no-job-outlives-test.test.ts",
+    "why": "55 real git commits and repacks, then one real git maintenance run that packs them",
+    "budget_s": 40
   },
   {
     "file": "helpers/helpers.test.ts",
@@ -1080,6 +1090,12 @@
   {
     "file": "tick/standalone-engineer-start.test.ts",
     "why": "a real tick pass over a real store with a stub worker: a standalone install starts an Engineer on the main machine with no lead session",
+    "budget_s": 2,
+    "light": true
+  },
+  {
+    "file": "tick/verifier-start-without-lead.test.ts",
+    "why": "a real tick pass over a real store with a stub worker: with a machines table and start_without_tl on, a verifier and a rehearsal start with no lead session",
     "budget_s": 2,
     "light": true
   },
@@ -1689,6 +1705,12 @@
     "light": true
   },
   {
+    "file": "cli/proposal-end-reply-binary.test.ts",
+    "why": "runs the built devd program as an Engineer session and as the owner on a scratch home with the file tracker: propose a card text, reject it",
+    "budget_s": 5,
+    "light": true
+  },
+  {
     "file": "cli/done-team-key.test.ts",
     "why": "the real Done step against a local Linear-compatible server that records the team key it receives",
     "budget_s": 5,
@@ -1772,6 +1794,11 @@
   {
     "file": "pmv/staging-evidence-no-file.test.ts",
     "why": "invokes the configured log tool as a real subprocess, and shows a missing secret_file refuses before any tool runs",
+    "budget_s": 3
+  },
+  {
+    "file": "pmv/staging-stand-in.test.ts",
+    "why": "invokes the configured log tool as a real subprocess and replays the staging answers of the chief of staff on a shared database",
     "budget_s": 3
   },
   {
@@ -1877,9 +1904,24 @@
     "budget_s": 45
   },
   {
+    "file": "scripts/test-run-hold-order.test.ts",
+    "why": "runs scripts/test-run.sh with a stand-in perl that moves the hold clock just before a run publishes its group, and checks the run does not start",
+    "budget_s": 20
+  },
+  {
     "file": "scripts/test-run-part3.test.ts",
     "why": "runs scripts/test-run.sh with fake bun commands, fake /proc snapshots and real deadline kills (part of the former single file)",
     "budget_s": 45
+  },
+  {
+    "file": "scripts/test-run-private-lock-sweep.test.ts",
+    "why": "runs scripts/test-run.sh twice with a private gate lock and reads whether the start sweep touches the real /dev/shm or only a private base",
+    "budget_s": 30
+  },
+  {
+    "file": "scripts/test-run-session-tmp.test.ts",
+    "why": "runs scripts/test-run.sh on one small unit file with a devd session TMPDIR and reads that the run uses the memory folder, and that another TMPDIR is kept",
+    "budget_s": 60
   },
   {
     "file": "scripts/test-run-shm-sweep.test.ts",
@@ -1905,6 +1947,11 @@
     "file": "scripts/test-run-attempt-report.test.ts",
     "why": "runs scripts/test-run.sh on fake test trees to check that each attempt keeps its reports and that a failed run names its failing files",
     "budget_s": 60
+  },
+  {
+    "file": "scripts/test-run-unit-fails-first.test.ts",
+    "why": "runs scripts/test-run.sh on fake test trees to check that a failed unit tier skips the build and the integration tier",
+    "budget_s": 25
   },
   {
     "file": "scripts/test-run-why.test.ts",
@@ -2410,8 +2457,13 @@
     "budget_s": 120
   },
   {
+    "file": "scripts/disk-cleanup-readlink-stops.test.ts",
+    "why": "runs scripts/disk-cleanup.sh once with a fixture process table and a readlink that stops early; one 20 s deadline, plus 5 s setup",
+    "budget_s": 30
+  },
+  {
     "file": "scripts/disk-cleanup-snapshot.test.ts",
-    "why": "runs scripts/disk-cleanup.sh once with a counting readlink; one 20 s run = 20 s deadline, plus 5 s setup",
+    "why": "runs scripts/disk-cleanup.sh once with a counting find; one 20 s run = 20 s deadline, plus 5 s setup",
     "budget_s": 35
   },
   {
@@ -2800,6 +2852,16 @@
     "budget_s": 4
   },
   {
+    "file": "sessions/relocate-worker-path.test.ts",
+    "why": "moves a card with real git when the push names a worker path that differs from the HQ config: origin at the landed head is replaced, a commit that never landed is kept",
+    "budget_s": 130
+  },
+  {
+    "file": "cli/done-worker-path.test.ts",
+    "why": "runs the compiled devd binary for devd done on a scratch home with real git; a 120 s compile when it is the first to build the binary, three 3 s child deadlines, never reached, so the chain is 129 s",
+    "budget_s": 130
+  },
+  {
     "file": "sessions/relocate-landed-branch.test.ts",
     "why": "moves a card with real git: origin at the head that landed is replaced with a lease, any other head on origin is not",
     "budget_s": 4
@@ -3067,5 +3129,10 @@
     "file": "tick/waiting-reply-ask.test.ts",
     "why": "runs the real devd card propose and devd waiting entry points on a real store file and a scratch git checkout",
     "budget_s": 8
+  },
+  {
+    "file": "sessions/verifier-other-repo.test.ts",
+    "why": "six spawnSession starts on real temporary Git repositories, each with real git init, commit, tag, worktree and a failing fetch",
+    "budget_s": 20
   }
 ]

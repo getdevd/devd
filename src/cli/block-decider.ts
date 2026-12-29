@@ -122,11 +122,13 @@ function endProposal(
     rejected: `Proposal ${p.id} for ${p.card} was rejected; the card text stays.\n\n`,
     "spec-failed": `Proposal ${p.id} for ${p.card} failed the spec review; the old text stays.\n\n`,
   }[status];
+  const route = verdictRoute(d.store, p);
   d.store.addDevdMessage({
     kind: status === "accepted" ? "card-proposal-accepted" : "card-proposal-rejected",
     type: "message",
-    from: DECIDER,
-    ...verdictRoute(d.store, p),
+    // A reply is a message of the conversation of its ask: the lead's name is on it.
+    from: route.reply_to === undefined ? DECIDER : `tl:${p.project}`,
+    ...route,
     card_id: p.card,
     text: `${head}${text}`,
   });

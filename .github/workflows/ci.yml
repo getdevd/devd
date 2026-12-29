@@ -17,10 +17,11 @@ jobs:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
       - run: bash scripts/install-dev-tools.sh
+      - run: sudo apt-get update && sudo apt-get install -y tmux strace bubblewrap socat
       # The owner-scan rules are private, so CI skips that one check.
       - name: lint
         env:
           LINT_CHECKS: tsc,biome,knip,dependency-cruiser,shellcheck,gitleaks,audit,test-hygiene,test-tiers
           DEVD_LINT_FULL_HISTORY: "1"
         run: bash scripts/lint.sh
-      - run: bun test
+      - run: bun run test:gate

@@ -193,7 +193,13 @@ export function shipRepository(
   card: string,
   cwd: string,
 ): Result<
-  { repo: string; project?: string; repositoryPath?: string; repos?: Record<string, string> },
+  {
+    repo: string;
+    project?: string;
+    repositoryPath?: string;
+    repos?: Record<string, string>;
+    repoKey?: string;
+  },
   string
 > {
   const selected = selectedProject(config, project, connection);
@@ -209,7 +215,12 @@ export function shipRepository(
       if (!repository.ok) return repository;
       repos[key] = repository.value.path;
     }
-    return ok({ repo: repos[keys[0] ?? ""] ?? cwd, repos, project: name });
+    return ok({
+      repo: repos[keys[0] ?? ""] ?? cwd,
+      repos,
+      project: name,
+      ...(keys[0] === undefined ? {} : { repoKey: keys[0] }),
+    });
   }
   const repository = selectRepository(
     config,
@@ -220,6 +231,7 @@ export function shipRepository(
   return ok({
     repo: repository.value.path,
     project: name,
+    ...(repository.value.key === undefined ? {} : { repoKey: repository.value.key }),
     // A project's `repo` is always an absolute checkout path, so it can own a worktree.
     repositoryPath: repository.value.path,
   });

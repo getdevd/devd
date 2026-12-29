@@ -173,6 +173,11 @@
     "p95_ms": 1500,
     "new": 4
   },
+  "helpers/no-job-outlives-test.test.ts": {
+    "old": 40,
+    "p95_ms": 6000,
+    "new": 40
+  },
   "helpers/unit-guard.test.ts": {
     "old": 3,
     "p95_ms": 270,
@@ -1103,6 +1108,11 @@
     "p95_ms": 900,
     "new": 20
   },
+  "cli/pmv-reopen-wait.test.ts": {
+    "old": 11,
+    "p95_ms": 5500,
+    "new": 11
+  },
   "cli/pmv-unwaive-reopen.test.ts": {
     "old": 35,
     "p95_ms": 700,
@@ -1595,6 +1605,11 @@
     "p95_ms": 400,
     "new": 3
   },
+  "pmv/staging-stand-in.test.ts": {
+    "old": 3,
+    "p95_ms": 1000,
+    "new": 3
+  },
   "pmv/web-version.test.ts": {
     "old": 3,
     "p95_ms": 400,
@@ -1709,6 +1724,11 @@
     "p95_ms": 20000,
     "new": 80
   },
+  "scripts/test-run-hold-order.test.ts": {
+    "old": 20,
+    "p95_ms": 3000,
+    "new": 20
+  },
   "scripts/test-run-part1.test.ts": {
     "old": 45,
     "p95_ms": 5300,
@@ -1723,6 +1743,16 @@
     "old": 45,
     "p95_ms": 3700,
     "new": 45
+  },
+  "scripts/test-run-private-lock-sweep.test.ts": {
+    "old": 30,
+    "p95_ms": 6000,
+    "new": 30
+  },
+  "scripts/test-run-session-tmp.test.ts": {
+    "old": 60,
+    "p95_ms": 3000,
+    "new": 60
   },
   "scripts/test-run-shm-sweep.test.ts": {
     "old": 20,
@@ -1748,6 +1778,11 @@
     "old": 60,
     "p95_ms": 4000,
     "new": 60
+  },
+  "scripts/test-run-unit-fails-first.test.ts": {
+    "old": 25,
+    "p95_ms": 3000,
+    "new": 25
   },
   "scripts/test-run-why.test.ts": {
     "old": 25,
@@ -1892,6 +1927,11 @@
       "budget_s": 130,
       "reason": "the longest chain of waits in one spawn is its git deadlines: 2 worktree checks at 60 s + 1 manifest call at 10 s = 130 s, the tier ceiling; none is reached, the file runs in well under a second"
     }
+  },
+  "cli/proposal-end-reply-binary.test.ts": {
+    "old": 5,
+    "p95_ms": 700,
+    "new": 5
   },
   "cli/done-team-key.test.ts": {
     "old": 5,
@@ -2264,6 +2304,11 @@
     "old": 120,
     "p95_ms": 1000,
     "new": 120
+  },
+  "scripts/disk-cleanup-readlink-stops.test.ts": {
+    "old": 30,
+    "p95_ms": 1000,
+    "new": 30
   },
   "scripts/disk-cleanup-snapshot.test.ts": {
     "old": 35,
@@ -2869,6 +2914,11 @@
     "p95_ms": 300,
     "new": 2
   },
+  "tick/verifier-start-without-lead.test.ts": {
+    "old": 2,
+    "p95_ms": 300,
+    "new": 2
+  },
   "tick/standalone-verifier-start.test.ts": {
     "old": 2,
     "p95_ms": 300,
@@ -3028,5 +3078,20 @@
     "old": 8,
     "p95_ms": 500,
     "new": 8
+  },
+  "sessions/verifier-other-repo.test.ts": {
+    "old": 20,
+    "p95_ms": 2000,
+    "new": 20
+  },
+  "sessions/relocate-worker-path.test.ts": {
+    "old": 130,
+    "p95_ms": 600,
+    "new": 130
+  },
+  "cli/done-worker-path.test.ts": {
+    "old": 130,
+    "p95_ms": 12000,
+    "new": 130
   }
 }
