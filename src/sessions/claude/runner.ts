@@ -135,7 +135,7 @@ const OnceUsageBlock = z.object({
 /** systemctl is-active states that prove the unit has ended. Any other state keeps it running. */
 const ENDED_STATES = new Set(["inactive", "failed"]);
 /** What systemctl says when no user manager answers on the bus. */
-const NO_USER_BUS = /failed to connect to (user )?bus/i;
+const NO_USER_BUS = /failed to connect to (user )?(scope )?bus/i;
 /** What systemctl says when the unit does not exist. */
 const NO_UNIT = /not[- ](found|loaded)|could not be found/i;
 

@@ -738,6 +738,11 @@
     "p95_ms": 100,
     "new": 4
   },
+  "sessions/limit-leaves-nothing.test.ts": {
+    "old": 4,
+    "p95_ms": 1000,
+    "new": 4
+  },
   "sessions/canceled-card-sweep.test.ts": {
     "old": 4,
     "p95_ms": 4000,

@@ -927,6 +927,20 @@ const BUILD_PRUNE = "docker builder prune -f --filter until=24h";
 const IMAGE_PRUNE = "docker image prune -a -f --filter until=24h";
 
 const COMPOSE_DIR = "com.docker.compose.project.working_dir";
+
+/**
+ * Runs `body` (the text of an `sh -c` script) under `timeout -s KILL` in the background, waits
+ * for it, then sends KILL to its process group. GNU timeout kills every process of the step;
+ * uutils timeout kills only its direct child. Both make `timeout` the leader of its own group,
+ * so the group kill leaves nothing alive after the limit. Exit 1 only when the limit killed
+ * the step (137 with GNU, 124 with uutils); a failed docker call stays silent.
+ */
+function limitedStep(limitS: number, body: string): string {
+  return (
+    `timeout -s KILL ${limitS} sh -c '${body}' sh "$@" >/dev/null 2>&1 & t=$!; { wait $t; } 2>/dev/null; r=$?; ` +
+    `kill -KILL -$t 2>/dev/null; case $r in 124|137) false;; *) true;; esac`
+  );
+}
 /**
  * Removes each container whose compose directory is gone: its owner cannot stop it through
  * compose any more, and it keeps its image from the prune. The arguments are the machine's
@@ -937,13 +951,12 @@ const COMPOSE_DIR = "com.docker.compose.project.working_dir";
  * killed: SIGTERM would end only the shell and leave a docker call running.
  */
 export function orphanContainers(limitS = 45): string {
-  return (
-    `timeout -s KILL ${limitS} sh -c 'docker ps -aq --filter label=${COMPOSE_DIR} | while read -r c; do ` +
-    `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); k=; ` +
-    `for p in "$@"; do case "$d" in "$p"|"$p"/*) k=1;; esac; case "$p" in "$d"/*) k=1;; esac; done; ` +
-    `[ -z "$k" ] && [ -n "$d" ] && [ ! -d "$d" ] && docker rm -f "$c"; done' sh "$@" >/dev/null 2>&1; ` +
-    // Exit 1 only when the limit killed the step (137 with GNU timeout, 124 with uutils); one failed docker rm stays silent.
-    "case $? in 124|137) false;; *) true;; esac"
+  return limitedStep(
+    limitS,
+    `docker ps -aq --filter label=${COMPOSE_DIR} | while read -r c; do ` +
+      `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); k=; ` +
+      `for p in "$@"; do case "$d" in "$p"|"$p"/*) k=1;; esac; case "$p" in "$d"/*) k=1;; esac; done; ` +
+      `[ -z "$k" ] && [ -n "$d" ] && [ ! -d "$d" ] && docker rm -f "$c"; done`,
   );
 }
 
@@ -1024,12 +1037,11 @@ export function stopStacksScript(limitS = 45): string {
     `[ -r "$e/status" ] && while read -r k v; do [ "$k" = PPid: ] && pp=$v; done < "$e/status";`,
     `[ "$pp" = $$ ] || [ "$pp" = "$me" ] && continue; bz="$bz|$1|"; return 0; done; nb="$nb|$1|"; return 1; };`,
   ].join(" ");
-  return (
-    `timeout -s KILL ${limitS} sh -c '${busy} docker ps -q --filter label=${COMPOSE_DIR} | while read -r c; do ` +
-    `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); ` +
-    `for p in "$@"; do case "$d" in "$p"|"$p"/*) busy "$p" || docker stop "$c"; break;; esac; done; done' sh "$@" >/dev/null 2>&1; ` +
-    // Exit 1 only when the limit killed the step (137 with GNU timeout, 124 with uutils); one failed docker stop stays silent.
-    "case $? in 124|137) false;; *) true;; esac"
+  return limitedStep(
+    limitS,
+    `${busy} docker ps -q --filter label=${COMPOSE_DIR} | while read -r c; do ` +
+      `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); ` +
+      `for p in "$@"; do case "$d" in "$p"|"$p"/*) busy "$p" || docker stop "$c"; break;; esac; done; done`,
   );
 }
 

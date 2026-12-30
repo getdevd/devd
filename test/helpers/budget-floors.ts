@@ -475,6 +475,7 @@ export const HISTORICAL_8_CORE: Record<string, number> = {
   "cli/tick-orphans-nonuuid.test.ts": 30,
   "sessions/landed-squash-sweep.test.ts": 4,
   "sessions/limit-exit-codes.test.ts": 4,
+  "sessions/limit-leaves-nothing.test.ts": 4,
   "sessions/canceled-card-sweep.test.ts": 4,
   "sessions/done-card-branch-push.test.ts": 8,
   "sessions/config-sync-spawn.test.ts": 2,

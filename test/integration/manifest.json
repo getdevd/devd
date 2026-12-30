@@ -1223,6 +1223,12 @@
     "light": true
   },
   {
+    "file": "sessions/limit-leaves-nothing.test.ts",
+    "why": "runs both container steps in a real shell with a stand-in timeout that kills only its direct child and a docker that ignores TERM",
+    "budget_s": 4,
+    "light": true
+  },
+  {
     "file": "sessions/canceled-card-sweep.test.ts",
     "why": "the landed-worktree sweep against a real git repository with a Canceled card that never merged",
     "budget_s": 8
