@@ -595,6 +595,12 @@
     "light": true
   },
   {
+    "file": "machines/signin-sync-binary.test.ts",
+    "why": "runs the real binary once with a stand-in ssh that runs each remote command in a shell; one child with an 8 s deadline",
+    "budget_s": 10,
+    "light": true
+  },
+  {
     "file": "machines/sync-release-repo.test.ts",
     "why": "runs a real shell with a stub install script to check the release repo reaches it unquoted-safe; two of the four tests start a shell, each with a 3 s deadline, 6 s at the worst plus setup",
     "budget_s": 10,
@@ -1209,6 +1215,12 @@
     "file": "sessions/landed-squash-sweep.test.ts",
     "why": "the landed-worktree sweep against a real git repository with a squash-merged card branch",
     "budget_s": 8
+  },
+  {
+    "file": "sessions/limit-exit-codes.test.ts",
+    "why": "runs both container steps in a real shell with a fake timeout that exits 124, 137, 1 and 0",
+    "budget_s": 4,
+    "light": true
   },
   {
     "file": "sessions/canceled-card-sweep.test.ts",
@@ -3134,5 +3146,10 @@
     "file": "sessions/verifier-other-repo.test.ts",
     "why": "six spawnSession starts on real temporary Git repositories, each with real git init, commit, tag, worktree and a failing fetch",
     "budget_s": 20
+  },
+  {
+    "file": "tick/outside-deploy-wait-binary.test.ts",
+    "why": "5 s setup + four 15 s compiled tick limits = 65 s; the measured run takes about 2 s",
+    "budget_s": 65
   }
 ]

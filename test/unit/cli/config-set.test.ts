@@ -20,6 +20,7 @@ import { acquireLock } from "../../../src/core/locks.ts";
 import { Store } from "../../../src/core/store.ts";
 import { hashSessionSecret } from "../../../src/sessions/secret.ts";
 import { placementOf } from "../../../src/sessions/spawn.ts";
+import { ran } from "../../helpers/fake-transport.ts";
 import { fakeWorker } from "../../helpers/fake-worker.ts";
 import { homeWith, run } from "../../helpers/hq-world.ts";
 import { tempDir } from "../../helpers/tmp.ts";
@@ -1071,7 +1072,13 @@ describe("repos and staging_signin keys", () => {
   for (const [key, text, value] of cases) {
     test(`${key}: a valid value is written and read back`, async () => {
       const w = world({ machines });
-      const r = await set(w, [key, text]);
+      // A fake transport: the push to w1 reads an absent file and never reaches real ssh.
+      const r = await run(["config", "set", key, text], {
+        home: w.home,
+        clock,
+        env: TL,
+        transport: { exec: async () => ran(0) },
+      });
       expect(r.code).toBe(0);
       const c = read(w);
       if (!c.ok) throw new Error("load");

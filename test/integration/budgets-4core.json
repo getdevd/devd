@@ -238,6 +238,11 @@
     "p95_ms": 1500,
     "new": 15
   },
+  "machines/signin-sync-binary.test.ts": {
+    "old": 10,
+    "p95_ms": 500,
+    "new": 10
+  },
   "machines/sync-release-repo.test.ts": {
     "old": 10,
     "p95_ms": 300,
@@ -727,6 +732,11 @@
     "old": 4,
     "p95_ms": 4000,
     "new": 8
+  },
+  "sessions/limit-exit-codes.test.ts": {
+    "old": 4,
+    "p95_ms": 100,
+    "new": 4
   },
   "sessions/canceled-card-sweep.test.ts": {
     "old": 4,
@@ -1372,6 +1382,15 @@
     "old": 60,
     "p95_ms": 600,
     "new": 60
+  },
+  "tick/outside-deploy-wait-binary.test.ts": {
+    "old": 20,
+    "p95_ms": 2500,
+    "new": 65,
+    "override": {
+      "budget_s": 65,
+      "reason": "5 s setup + four 15 s compiled tick limits = 65 s; the measured p95 stays 2.5 s"
+    }
   },
   "tick/release-in-tag.test.ts": {
     "old": 60,

@@ -1685,6 +1685,12 @@ export async function produceStarts(
       resumeAfterVerification(ctx, at, s, message, step),
     ),
   );
+  // The check runs before the rehearsals, which pick a machine by its answer. It covers every project and all running machines: the first project of a pass runs it.
+  // Later projects skip the step whole, so the pass writes one `capabilities` phase record.
+  if (!capabilityDone.has(ctx)) {
+    capabilityDone.add(ctx);
+    await guarded(ctx, project, "row", "capabilities", () => capabilityPass(ctx));
+  }
   // A waiting rehearsal starts before a new Engineer takes the slot.
   await guarded(ctx, project, "spawn", "rehearsals", () =>
     rehearsals(
@@ -1730,12 +1736,6 @@ export async function produceStarts(
     );
   // A blocked Engineer that waits for a slot has work paid for: no new card starts before it.
   await guarded(ctx, project, "stop", "cardSpendCap", () => cardSpendCap(ctx, project));
-  // The check covers every project and all running machines: the first project of a pass runs it.
-  // Later projects skip the step whole, so the pass writes one `capabilities` phase record.
-  if (!capabilityDone.has(ctx)) {
-    capabilityDone.add(ctx);
-    await guarded(ctx, project, "row", "capabilities", () => capabilityPass(ctx));
-  }
   await guarded(ctx, project, "row", "loadUse", async () => loadUse(ctx));
   await guarded(ctx, project, "row", "deferredWake", async () => deferredWake(ctx));
   // Every Todo card gets its check result, whether or not a slot is free or automatic start is on.

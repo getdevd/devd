@@ -1,6 +1,6 @@
 {
   "name": "devd-next",
-  "version": "0.9.1356",
+  "version": "0.9.1364",
   "description": "Routes Claude Code hook events to the devd binary on PATH",
   "author": {
     "name": "devd contributors"

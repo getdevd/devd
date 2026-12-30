@@ -129,7 +129,7 @@ test("the listener stores a press, tick types it, and the lock survives a kill -
       join(home, ".devd", "config.json"),
       JSON.stringify({
         claude_model: "claude-opus-5-5",
-        machines: { hq: { slots: 4 } },
+        machines: { hq: { slots: 4, disk: { critical_free_gib: 1 } } },
       }),
     );
     const dbPath = join(home, ".devd", "devd.db");
@@ -166,7 +166,7 @@ test("the listener stores a press, tick types it, and the lock survives a kill -
       join(home, ".devd", "config.json"),
       JSON.stringify({
         claude_model: "claude-opus-5-5",
-        machines: { hq: { slots: 4 } },
+        machines: { hq: { slots: 4, disk: { critical_free_gib: 1 } } },
         owner_push: { transport_url: owner.url },
       }),
     );

@@ -36,8 +36,9 @@ The DCO check on each pull request fails when a commit has no
 
 ## Pull requests
 
-Fill in the template. CI runs lint (without the private owner-scan rule) and
-`bun run test:gate`.
+Fill in the template. Run `bun run test:gate` locally. CI runs lint (without the
+private owner-scan rule) and the same tests in parts: the unit tests in one
+job, and the integration files in eight parts (`--shard=K/8`).
 
 ## Maintainer and merge policy
 

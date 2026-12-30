@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  lint-unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,4 +24,23 @@ jobs:
           LINT_CHECKS: tsc,biome,knip,dependency-cruiser,shellcheck,gitleaks,audit,test-hygiene,test-tiers
           DEVD_LINT_FULL_HISTORY: "1"
         run: bash scripts/lint.sh
-      - run: bun run test:gate
+      - run: bun run test:unit
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install --frozen-lockfile
+      - run: bash scripts/install-dev-tools.sh
+      - run: sudo apt-get update && sudo apt-get install -y tmux strace bubblewrap socat
+      - name: allow user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: bash scripts/test-run.sh --shard=${{ matrix.shard }}/8

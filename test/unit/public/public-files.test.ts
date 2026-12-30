@@ -44,10 +44,24 @@ describe("public project files", () => {
     expect(read("docs/hq-operations.md")).toContain("tick.auto_spawn");
   });
 
-  test("CI runs lint without owner-scan, and the test gate, on pull requests", () => {
+  test("CI runs lint without owner-scan, the unit tests and eight integration parts, on pull requests", () => {
     const ci = read(".github/workflows/ci.yml");
     expect(ci).toContain("pull_request");
-    expect(ci).toContain("bun run test:gate");
+    expect(ci).toContain("bun run test:unit");
+    expect(ci).not.toContain("bun run test:gate");
+    expect(ci).toContain(`bash scripts/test-run.sh --shard=\${{ matrix.shard }}/8`);
+    expect(ci).toContain("kernel.apparmor_restrict_unprivileged_userns=0");
+    const shards = /shard: \[([^\]]*)\]/.exec(ci)?.[1] ?? "";
+    expect(shards.split(",").map((k) => k.trim())).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+    ]);
     expect(ci).not.toContain("bun test");
     for (const pkg of ["tmux", "strace", "bubblewrap", "socat"]) expect(ci).toContain(pkg);
     const checks = /LINT_CHECKS: (\S+)/.exec(ci)?.[1] ?? "";

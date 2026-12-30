@@ -19,7 +19,7 @@ describe("devd tick on a disk under the critical line", () => {
       env: childEnv(mount),
     });
     // The output of the real run is the evidence: the runner of this test saves it.
-    console.log(`${run.stdout}\nexit=${run.exitCode}`);
+    console.log(`${run.stdout}\nstderr=${run.stderr}\nexit=${run.exitCode}`);
     const out = run.stdout;
     expect(run.exitCode).toBe(0);
     for (const i of [1, 2]) {

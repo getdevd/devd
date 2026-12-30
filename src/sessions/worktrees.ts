@@ -942,8 +942,8 @@ export function orphanContainers(limitS = 45): string {
     `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); k=; ` +
     `for p in "$@"; do case "$d" in "$p"|"$p"/*) k=1;; esac; case "$p" in "$d"/*) k=1;; esac; done; ` +
     `[ -z "$k" ] && [ -n "$d" ] && [ ! -d "$d" ] && docker rm -f "$c"; done' sh "$@" >/dev/null 2>&1; ` +
-    // Exit 1 only when the limit killed the step; one failed docker rm stays silent.
-    "[ $? -ne 137 ]"
+    // Exit 1 only when the limit killed the step (137 with GNU timeout, 124 with uutils); one failed docker rm stays silent.
+    "case $? in 124|137) false;; *) true;; esac"
   );
 }
 
@@ -1028,8 +1028,8 @@ export function stopStacksScript(limitS = 45): string {
     `timeout -s KILL ${limitS} sh -c '${busy} docker ps -q --filter label=${COMPOSE_DIR} | while read -r c; do ` +
     `d=$(docker inspect -f "{{index .Config.Labels \\"${COMPOSE_DIR}\\"}}" "$c"); ` +
     `for p in "$@"; do case "$d" in "$p"|"$p"/*) busy "$p" || docker stop "$c"; break;; esac; done; done' sh "$@" >/dev/null 2>&1; ` +
-    // Exit 1 only when the limit killed the step; one failed docker stop stays silent.
-    "[ $? -ne 137 ]"
+    // Exit 1 only when the limit killed the step (137 with GNU timeout, 124 with uutils); one failed docker stop stays silent.
+    "case $? in 124|137) false;; *) true;; esac"
   );
 }
 

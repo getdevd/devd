@@ -351,7 +351,7 @@ const NO_REAL_RUN_CLAIM = "no criterion runs the changed code for real before me
 
 /** The finding of a card that no criterion runs for real before merge. */
 export const NO_REAL_RUN_FINDING = marked(
-  `- [high] FAIL: ${NO_REAL_RUN_CLAIM}. Add a criterion that the Engineer proves before merge with a real run (local stack, the real CLI, a real request or render), or add a section "${NO_REAL_RUN_HEADING}" that names the actual constraint that blocks a run and the closest check that is feasible. Keep every post-deploy criterion; add the real run as a new criterion.`,
+  `- [high] FAIL: ${NO_REAL_RUN_CLAIM}. Add a criterion with \`kind: pre-merge\` and \`actor: verifier\` that names one command: the smallest real run that shows the change (local stack, the real CLI, a real request or render). Or add a section "${NO_REAL_RUN_HEADING}" that names the actual constraint that blocks a run and the closest check that is feasible. Keep every post-deploy criterion; add the real run as a new criterion.`,
 );
 
 /**

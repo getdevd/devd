@@ -9,11 +9,11 @@ import { dirname, join, relative, resolve } from "node:path";
 /** The scripts that the build, the gates, the release, the install and the trial harness use. */
 export const KEEP_SCRIPTS: readonly string[] = [
   "scripts/install.sh",
+  "scripts/shard.ts",
   "scripts/readme-card-check.ts",
   "scripts/zsh-path-check.sh",
   "scripts/missing-xz-check.sh",
   "scripts/released-copy-check.sh",
-  "scripts/public-workflow-check.sh",
   "scripts/limit-hold-chain-check.ts",
   "scripts/other-repo-verifier-check.ts",
   "scripts/logged-out-worker-check.ts",
@@ -80,6 +80,7 @@ export const KEEP_SCRIPTS: readonly string[] = [
   "scripts/unsent-text-check.ts",
   "scripts/cos-stuck-check.ts",
   "scripts/cos-refused-wake-check.ts",
+  "scripts/poll-overlap-check.ts",
   "scripts/verifier-idle-check.ts",
   "scripts/neutral-values-check.ts",
   "scripts/wait-own-job-check.ts",

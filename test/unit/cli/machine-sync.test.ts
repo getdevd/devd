@@ -64,10 +64,14 @@ function rig(
     if (r === undefined) throw new Error("no plugin read");
     return r;
   };
+  const recordCleanup = (into: Call[], call: Call) => {
+    if (call.argv[4] !== "~/.devd/config.json") into.push(call);
+  };
   const transport: Transport = {
     async exec(machine, argv, opts) {
       if (argv[0] === "sh") {
-        cleanups.push({ machine, argv, opts });
+        // The read of the worker config is not a cleanup install.
+        recordCleanup(cleanups, { machine, argv, opts });
         return ran(0);
       }
       calls.push({ machine, argv, opts });

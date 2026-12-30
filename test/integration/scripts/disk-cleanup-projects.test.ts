@@ -52,6 +52,15 @@ exit 2
 `,
     { mode: 0o755 },
   );
+  // No test touches the docker of the machine: the stub says the daemon is stopped.
+  writeFileSync(
+    join(bin, "docker"),
+    `#!/bin/sh
+echo "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?" >&2
+exit 1
+`,
+    { mode: 0o755 },
+  );
   const run = async () => {
     const res = await exec({
       cmd: "bash",

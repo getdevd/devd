@@ -32,10 +32,21 @@ const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.str
  * set to HQ's value, and removed where HQ omits it. A project the worker lacks is left to the
  * spawn setup. A worker moves cards through HQ, so it judges them against HQ's `owns`.
  */
-function withHqKeys(worker: Json, hq: unknown, machine: string): Json {
+function withHqKeys(worker: Json, hq: unknown, machine: string, missing: boolean): Json {
   const slots = workerSlots(worker, hq, machine);
   const base: Json = slots === undefined ? worker : { ...worker, engineer_slots: slots };
-  return withHqProjectKeys(base, hq);
+  return withHqProjectKeys(missing ? base : withHqSignin(base, hq), hq);
+}
+
+/** The machine key HQ owns: a worker holds HQ's `staging_signin`, and none where HQ has none. */
+const SIGNIN_KEY = "staging_signin";
+
+/** `worker` with `staging_signin` set to HQ's value, or removed where HQ omits it. */
+function withHqSignin(worker: Json, hq: unknown): Json {
+  const next: Json = { ...worker };
+  if (isObject(hq) && Object.hasOwn(hq, SIGNIN_KEY)) next[SIGNIN_KEY] = hq[SIGNIN_KEY];
+  else delete next[SIGNIN_KEY];
+  return next;
 }
 
 /** The `slots` of `machines.<machine>` in HQ's config, when it is a whole number of 1 or more. */
@@ -70,11 +81,24 @@ function withHqProjectKeys(worker: Json, hq: unknown): Json {
   return { ...worker, projects };
 }
 
+/** The line for `staging_signin` when a worker with a config file holds another value than HQ. */
+function signinDifference(machine: string, worker: Json, hq: unknown, why: string): string[] {
+  const theirs = isObject(hq) ? hq[SIGNIN_KEY] : undefined;
+  if (same(worker[SIGNIN_KEY], theirs)) return [];
+  return [`machine ${machine}: key ${SIGNIN_KEY} differs from HQ: ${why}`];
+}
+
 /** The lines for each synced key of each project where `worker` differs from `hq`. */
-function differences(machine: string, worker: Json, hq: unknown, why: string): string[] {
+function differences(
+  machine: string,
+  read: { text: string; json: Json },
+  hq: unknown,
+  why: string,
+): string[] {
+  const worker = read.json;
   const hqProjects = isObject(hq) && isObject(hq.projects) ? hq.projects : {};
   const mine = isObject(worker.projects) ? worker.projects : {};
-  const lines: string[] = [];
+  const lines: string[] = read.text.trim() === "" ? [] : signinDifference(machine, worker, hq, why);
   for (const [name, entry] of Object.entries(mine)) {
     const theirs = hqProjects[name];
     if (!isObject(entry) || !isObject(theirs)) continue;
@@ -98,7 +122,7 @@ async function attemptOnce(
   hq: unknown,
   read: { text: string; json: Json },
 ): Promise<Attempt> {
-  const next = withHqKeys(read.json, hq, machine);
+  const next = withHqKeys(read.json, hq, machine, read.text.trim() === "");
   if (same(next, read.json)) return { kind: "same" };
   const res = await transport.exec(machine, writeCommand(), {
     timeoutMs: CALL_MS,
@@ -119,6 +143,7 @@ function allKeys(machine: string, hq: unknown, why: string): string[] {
       : [
           `machine ${machine}: key engineer_slots differs from HQ machines.${machine}.slots: ${why}`,
         ];
+  slots.push(`machine ${machine}: key ${SIGNIN_KEY} differs from HQ: ${why}`);
   return slots.concat(
     names.flatMap((name) =>
       SYNCED_PROJECT_KEYS.map(
@@ -153,9 +178,6 @@ export async function syncProjectKeys(
     ...r,
   });
   if (machine === HQ_MACHINE) return result({});
-  // A project that HQ does not list is never changed on a worker, so nothing can differ.
-  if (!isObject(hq) || !isObject(hq.projects) || Object.keys(hq.projects).length === 0)
-    return result({});
   let wrote = false;
   let why = "unchanged";
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
@@ -172,5 +194,5 @@ export async function syncProjectKeys(
   }
   const after = await readWorker(transport, machine, CALL_MS);
   if (!after.ok) return result({ wrote, mismatches: [`machine ${machine}: ${after.error}`] });
-  return result({ wrote, mismatches: differences(machine, after.value.json, hq, why) });
+  return result({ wrote, mismatches: differences(machine, after.value, hq, why) });
 }

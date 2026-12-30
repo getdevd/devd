@@ -9,6 +9,7 @@ import { run } from "../../../src/core/run.ts";
 import { Store } from "../../../src/core/store.ts";
 import { TICK_TELLS_PER_PASS } from "../../../src/tick/calls.ts";
 import { execHeld } from "../../helpers/cli.ts";
+import { pinnedHq } from "../../helpers/disk-guard.ts";
 import { childEnv, recordChild } from "../../helpers/env.ts";
 import { depsFor, homeWith } from "../../helpers/hq-world.ts";
 import { EMPTY } from "../../helpers/pane-fixtures.ts";
@@ -113,7 +114,7 @@ for (const pane of ["busy", EMPTY]) {
         usage: {
           prices: { claude: { fake: { input: 1, cache_read: 1, cache_write: 1, output: 1 } } },
         },
-        machines: { hq: { slots: 4 } },
+        machines: { hq: pinnedHq(4) },
         pane_check_daily_cap: 0,
         tick: { triage: { daily_cap: 0 } },
         connections: {

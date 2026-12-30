@@ -184,8 +184,14 @@ function rig(mode: Mode, version = HQ) {
     },
   };
   // No gh on the worker: the install keeps its old path.
+  // The read of the worker config (`sh`) is not the install: it finds no file.
+  const answered = (argv: readonly string[]) =>
+    argv[0] === "gh" ? ran(127) : argv[0] === "sh" ? ran(0) : null;
   const transport: Transport = {
-    exec: (m, argv, o) => (argv[0] === "gh" ? Promise.resolve(ran(127)) : inner.exec(m, argv, o)),
+    exec: (m, argv, o) => {
+      const fixed = answered(argv);
+      return fixed === null ? inner.exec(m, argv, o) : Promise.resolve(fixed);
+    },
   };
   const worker = fakeWorker([(req) => startedReply({ session_id: req.attempt })]);
   const resumes: string[] = [];

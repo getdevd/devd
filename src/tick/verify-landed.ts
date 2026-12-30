@@ -993,7 +993,7 @@ async function environmentHolds(
   if (read.shown === "unknown" && env !== undefined && isInstalledEnvironment(env))
     await tellUnknownRead(ctx, { project, card, commit, repo }, env, read);
   const why = `no verifier yet: the environment does not show ${commit} (${read.shown})${where}${read.readError === null ? "" : `: ${read.readError}`}`;
-  if (await releaseIsComing(ctx, project, card, commit)) {
+  if (await releaseIsComing(ctx, project, card, commit, read.shown)) {
     // A normal wait for the release: a note per pass, no error and no failure observation.
     recordError(ctx, project, card, "spawn", new TickCallError(why, true));
     return null;
@@ -1005,17 +1005,22 @@ async function environmentHolds(
 /**
  * True while the release of the landed commit is due or running and the wait is younger than
  * `WAIT_LONG_MS`: the wait is expected, so it is no error of the card. A read that fails says no.
+ * A project with no deploy command counts as coming when the read says "no".
  */
 async function releaseIsComing(
   ctx: TickCtx,
   project: string,
   card: string,
   commit: string,
+  shown: EnvironmentRead["shown"],
 ): Promise<boolean> {
   const first = ctx.store
     .landedEventsOfKind(card, "verify.waits")
     .find((e) => e.data.commit === commit);
   if (first !== undefined && ctx.life.clock.now() - first.at >= WAIT_LONG_MS) return false;
+  // A project with no deploy command has its deploy outside devd: a read that says "no" is the
+  // normal wait for it. A read that failed or says "unknown" stays an error.
+  if (deployOf(ctx.config, project) === null) return shown === "no";
   // One answer per project and pass, shared by every card of the walk.
   return dueOnce(ctx, project, () => releaseDue(ctx, project));
 }
@@ -1601,7 +1606,7 @@ function chooseMachine(
     const detail = gaps
       .map(
         (g) =>
-          `${g.machine} lacks ${[...g.missing, ...g.unknown.map((u) => `${u} (check could not run)`)].join(", ") || "nothing"}`,
+          `${g.machine} lacks ${[...g.missing, ...g.unknown.map((u) => `${u} (the check gave no answer)`)].join(", ") || "nothing"}`,
       )
       .join("; ");
     openFindingBlocker(ctx.store, project, {

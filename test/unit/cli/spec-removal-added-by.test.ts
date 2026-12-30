@@ -74,7 +74,8 @@ async function review(tail: string) {
       throw new Error("never");
     },
     git: () => async (req) => {
-      const stdout = req.args[0] === "log" ? OLDEST : `${SHA}\n`;
+      const stdout =
+        req.args[0] === "log" ? OLDEST : req.args[0] === "cat-file" ? "commit\n" : `${SHA}\n`;
       return ok({ exitCode: 0, stdout, stderr: "" });
     },
     codeHost: () => {

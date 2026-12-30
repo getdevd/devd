@@ -131,7 +131,8 @@ test("a local run waits for deployment and closes after its actual verifier repo
   };
 
   await run(OLD);
-  expect(t.db((s) => s.cardEventsOfKind(card, "tick.error").at(-1)?.data.error)).toContain(
+  // The project has no deploy command: the wait is a deferral, not a card error.
+  expect(t.db((s) => s.cardEventsOfKind(card, "tick.deferral").at(-1)?.data.error)).toContain(
     "environment does not show",
   );
   expect(t.db((s) => s.cardEventsOfKind(card, "verify.started"))).toHaveLength(0);

@@ -4,9 +4,10 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CliDeps } from "../../../src/cli/deps.ts";
 import { fetched } from "../../../src/cli/spec-origin-check.ts";
-import { FakeClock } from "../../../src/core/clock.ts";
+import { type Clock, FakeClock } from "../../../src/core/clock.ts";
 import { Config } from "../../../src/core/config.ts";
 import { boundedGitIn, boundedGitRunner } from "../../helpers/bounded-git.ts";
+import { realClock } from "../../helpers/race.ts";
 import { tempDir } from "../../helpers/tmp.ts";
 
 const git = boundedGitIn;
@@ -42,7 +43,8 @@ const depsOf = (g: CliDeps["git"]): Deps => ({
 });
 const config = Config.parse({});
 const real: CliDeps["git"] = () => boundedGitRunner;
-const call = (g: CliDeps["git"]) => fetched(depsOf(g), config, root, "k", clone);
+const call = (g: CliDeps["git"], clock: Clock = new FakeClock(1)) =>
+  fetched({ ...depsOf(g), clock }, config, root, "k", clone);
 const refs = () => git(clone, "for-each-ref", "refs/devd");
 
 async function setup(): Promise<void> {
@@ -111,7 +113,7 @@ test("stress: 4 loops of 60 calls on one clone never refuse and never read an ol
   const loop = async () => {
     for (let i = 0; i < 60; i++) {
       const before = await git(origin, "rev-parse", "HEAD");
-      const r = await call(real);
+      const r = await call(real, realClock);
       if (typeof r === "string") bad.push(r);
       else {
         try {

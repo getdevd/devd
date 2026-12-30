@@ -17,6 +17,7 @@ import {
 } from "../machines/capabilities.ts";
 import { repoCapabilities } from "../pmv/landed-env.ts";
 import { cardRecords, criterionBlock, hostsOfCriteria } from "../pmv/pmv.ts";
+import { newestRequest, resultOf } from "../pmv/rehearsal.ts";
 import { verifierCriteria } from "../pmv/report.ts";
 import { pendingCards } from "./done.ts";
 import type { TickCtx } from "./pass.ts";
@@ -67,17 +68,38 @@ export function runningMachines(ctx: TickCtx): string[] {
   return [HQ_MACHINE, ...workers];
 }
 
-/** The names and repo checks that the landed cards of all projects ask for. */
-function landedNeeds(ctx: TickCtx): { names: Set<string>; extra: Record<string, string> } {
-  const names = new Set<string>();
-  const extra: Record<string, string> = {};
+/** The cards that have a rehearsal request with no stored result. */
+function rehearsingCards(ctx: TickCtx): string[] {
+  const cards = new Set(
+    ctx.store.eventsOfKind("rehearsal.requested").map((e) => String(e.data.card)),
+  );
+  return [...cards].filter((card) => {
+    const request = newestRequest(ctx.store, card);
+    return request !== null && resultOf(ctx.store, card, request.id) === null;
+  });
+}
+
+/** The cards whose needs count, each with its repo: the pending landed cards and the open rehearsals. */
+function askingCards(ctx: TickCtx): { card: string; repo: string | undefined }[] {
+  const out: { card: string; repo: string | undefined }[] = [];
   const pending = new Set<string>();
   for (const p of Object.values(ctx.config.projects ?? {}))
     if (p.connection !== undefined) for (const c of pendingCards(ctx, p.connection)) pending.add(c);
   for (const { card_id: card, repo: recorded } of ctx.store.mergedLandings()) {
     if (!pending.has(card)) continue;
     const landing = ctx.store.newestLanding(card);
-    const repo = verifierRepository(ctx.config, ctx.store, card, landing) ?? recorded;
+    out.push({ card, repo: verifierRepository(ctx.config, ctx.store, card, landing) ?? recorded });
+  }
+  for (const card of rehearsingCards(ctx))
+    out.push({ card, repo: verifierRepository(ctx.config, ctx.store, card, null) });
+  return out;
+}
+
+/** The names and repo checks that the landed cards and the open rehearsals of all projects ask for. */
+function landedNeeds(ctx: TickCtx): { names: Set<string>; extra: Record<string, string> } {
+  const names = new Set<string>();
+  const extra: Record<string, string> = {};
+  for (const { card, repo } of askingCards(ctx)) {
     const need = cardNeeds(ctx, card, repo);
     for (const n of need.names) names.add(n);
     Object.assign(extra, need.extra);

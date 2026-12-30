@@ -12,6 +12,10 @@ import { gitNameRun, type NameDeps, type NameRun, repoPath } from "./review-spec
 
 const FETCH_MS = 20_000;
 const GIT_MS = 10_000;
+const TRIES = 3;
+/** The end of a failure after every try; a literal, so that a grep of the built file finds it. */
+const GIVE_UP = "not readable after 3 tries";
+const RETRY_MS = 200;
 
 /** The text under the `Where the code is` heading, up to the next heading; "" when none. */
 function codeSection(text: string): string {
@@ -117,10 +121,25 @@ export type Snapshot = {
   readonly sha: string;
 };
 
+/** The failure text of a git step: why it ended, and whether it timed out. */
+function stepFailed(
+  key: string,
+  path: string,
+  cmd: string,
+  r: { slow: boolean; err?: string },
+): string {
+  const why = r.slow ? "did not finish" : "failed";
+  const tail = r.slow ? " (timed out)" : r.err ? `: ${r.err}` : "";
+  return `fetch failed for repo \`${key}\`: ${cmd} ${why} in ${path}${tail}`;
+}
+
 /**
  * Reads the remote HEAD of the repo at `path` and fetches that commit by its id, with no
  * destination ref and no `FETCH_HEAD`, so a call never writes or deletes a ref that another call
- * could meet while `git fetch` lists the refs of the clone. The snapshot, or why it failed.
+ * could meet while `git fetch` lists the refs of the clone. Since Git 2.56 a fetch can end before
+ * the commit of a parallel fetch is readable, so the commit is read back and the try is repeated:
+ * three tries, 200 ms apart, each with its own runner, since a runner keeps its first fetch. A
+ * timeout is not retried. The snapshot, or why it failed.
  */
 export async function fetched(
   deps: NameDeps,
@@ -129,20 +148,36 @@ export async function fetched(
   key: string,
   path: string,
 ): Promise<Snapshot | string> {
-  const run = gitNameRun(deps, config, home, path);
-  const failed = (cmd: string, r: { slow: boolean; err?: string }) =>
-    `fetch failed for repo \`${key}\`: ${cmd} ${r.slow ? `did not finish in ${path} (timed out)` : `failed in ${path}${r.err ? `: ${r.err}` : ""}`}`;
-  const head = await run(["ls-remote", "origin", "HEAD"], FETCH_MS);
-  if (head.out === null) return failed("git ls-remote origin HEAD", head);
-  const sha = (head.out.trim().split(/\s+/)[0] ?? "").trim();
-  if (!/^[0-9a-f]{40,64}$/.test(sha))
+  const head = await gitNameRun(
+    deps,
+    config,
+    home,
+    path,
+  )(["ls-remote", "origin", "HEAD"], FETCH_MS);
+  if (head.out === null) return stepFailed(key, path, "git ls-remote origin HEAD", head);
+  const sha = /^\s*([0-9a-f]{40,64})(?:\s|$)/.exec(head.out)?.[1];
+  if (sha === undefined)
     return `fetch failed for repo \`${key}\`: origin of ${path} has no default branch`;
-  const pull = await run(
-    ["fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", sha],
-    FETCH_MS,
-  );
-  if (pull.out === null) return failed("git fetch origin", pull);
-  return { key, path, run, sha };
+  let last = "";
+  for (let attempt = 1; attempt <= TRIES; attempt++) {
+    if (attempt > 1) await deps.clock.sleep(RETRY_MS);
+    const run = gitNameRun(deps, config, home, path);
+    const pull = await run(
+      ["fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", sha],
+      FETCH_MS,
+    );
+    last = stepFailed(key, path, "git fetch origin", pull);
+    if (pull.out === null && pull.slow) return last;
+    if (pull.out === null) continue;
+    const kind = await run(["cat-file", "-t", sha], GIT_MS);
+    if (kind.slow) return stepFailed(key, path, "git cat-file", kind);
+    if (kind.out === "commit\n") return { key, path, run, sha };
+    last = stepFailed(key, path, "git fetch origin", {
+      slow: false,
+      err: `commit ${sha.slice(0, 8)} is not readable`,
+    });
+  }
+  return `${last}; ${GIVE_UP}`;
 }
 
 async function treeOf(snap: Snapshot): Promise<string[] | null> {

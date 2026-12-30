@@ -34,6 +34,14 @@ function scopeOf(files: Record<string, string>, args: readonly string[]): Record
   );
 }
 
+/** The commands whose answer never depends on the files. */
+const FIXED: Readonly<Record<string, string>> = {
+  fetch: "",
+  "ls-remote": `${"deadbeef".padEnd(40, "0")}\tHEAD\n`,
+  "cat-file": "commit\n",
+  "rev-parse": "deadbeef\n",
+};
+
 /**
  * An in-memory stand-in for the git commands of the spec-review name check: `rev-parse`,
  * `ls-tree` and the two `grep` forms, over a map of file name to text.
@@ -41,9 +49,8 @@ function scopeOf(files: Record<string, string>, args: readonly string[]): Record
 export function fakeNameGit(files: Record<string, string>) {
   return (args: readonly string[]): string | null => {
     const [cmd] = args;
-    if (cmd === "fetch") return "";
-    if (cmd === "ls-remote") return `${"deadbeef".padEnd(40, "0")}\tHEAD\n`;
-    if (cmd === "rev-parse") return "deadbeef\n";
+    const fixed = FIXED[cmd ?? ""];
+    if (fixed !== undefined) return fixed;
     if (cmd === "ls-tree") return `${Object.keys(files).join("\n")}\n`;
     if (cmd !== "grep") return null;
     const terms = termsOf(args);

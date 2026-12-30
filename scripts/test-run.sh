@@ -21,6 +21,9 @@
 # The paired --systemd-only and --without-systemd runs validate the full inventory
 # before selecting tests. Neither partition writes a full gate-pass stamp.
 #
+# --shard=K/N runs every Nth integration file of the full inventory, from the Kth, and no unit
+# tier (K from 1 to N). It writes no gate stamp.
+#
 # --measure=N runs the unit tier and each integration file N times, one at a time, on
 # an admitted host, under the same supervision but without budgets (60 s cap a run),
 # and prints each file's times, its p95 and the budget the manifest should hold: twice
@@ -206,7 +209,7 @@ cd "$root" || exit 2
 if [[ ${DEVD_TEST_RUN_LIB:-} != 1 ]]; then
   for arg in "$@"; do
     case $arg in
-      --|--all|--randomize|--measure=*|--rerun-each=*|--systemd-only|--without-systemd) ;;
+      --|--all|--randomize|--measure=*|--rerun-each=*|--systemd-only|--without-systemd|--shard=*) ;;
       -*)
         printf 'test-run.sh: unknown option: %s\n' "$arg" >&2
         exit 2
@@ -222,7 +225,7 @@ if [[ ${DEVD_TEST_RUN_LIB:-} != 1 && -f scripts/gate-stamp.ts ]]; then
   stamp=1
   for arg in "$@"; do
     case $arg in -*) ;; *) stamp=0 ;; esac
-    case $arg in --measure=*|--systemd-only|--without-systemd) stamp=0 ;; esac
+    case $arg in --measure=*|--systemd-only|--without-systemd|--shard=*) stamp=0 ;; esac
   done
   if ((stamp)); then bun scripts/gate-stamp.ts begin test 9>&- 2>/dev/null || stamp=0; fi
 fi
@@ -359,6 +362,7 @@ integration_files=()
 selected=0
 all_flag=0
 partition=""
+shard=""
 # The unit tier's bun arguments (in unit_cmd), for the --measure run and the main run alike.
 # Four files at a time, whatever the core count.
 unit_command() {
@@ -399,6 +403,11 @@ if ((!lib)); then
         [[ -z $partition ]] || die_usage "choose one systemd test partition"
         partition=$arg
         ;;
+      --shard=*)
+        [[ -z $shard ]] || die_usage "choose one shard"
+        shard=${arg#--shard=}
+        bun scripts/shard.ts "$shard" </dev/null >/dev/null 2>&1 || die_usage "not a shard K/N with K from 1 to N: $arg"
+        ;;
       --measure=*)
         measure=${arg#--measure=}
         [[ $measure =~ ^[1-9][0-9]*$ ]] || die_usage "not a count: $arg"
@@ -428,10 +437,13 @@ if ((!lib)); then
   if [[ -n $partition ]] && ((selected || measure)); then
     die_usage "a systemd test partition cannot be combined with files or measurement"
   fi
+  if [[ -n $shard ]] && { ((selected || measure)) || [[ -n $partition ]]; }; then
+    die_usage "a shard cannot be combined with files, measurement or a systemd partition"
+  fi
   if ((!selected)); then
     printf '== inventory ==\n'
     bun lint/test-tiers.ts "$root" || exit 1
-    if [[ $partition != --systemd-only ]]; then
+    if [[ $partition != --systemd-only && -z $shard ]]; then
       while IFS= read -r f; do unit_files+=("$f"); done < <(test_files test/unit)
     fi
     systemd_files=0
@@ -447,6 +459,18 @@ if ((!lib)); then
     done < <(slowest_first < <(test_files test/integration))
     if [[ -n $partition && $systemd_files != 2 ]]; then
       die_usage "both required systemd test files must be present"
+    fi
+    if [[ -n $shard ]]; then
+      # Part K of N: every Nth file of the inventory, from the Kth.
+      shard_files=()
+      while IFS= read -r f; do shard_files+=("$f"); done < <(printf '%s\n' "${integration_files[@]}" | bun scripts/shard.ts "$shard")
+      integration_files=("${shard_files[@]}")
+      printf 'shard %s of %s: %s integration files\n' "${shard%/*}" "${shard#*/}" "${#integration_files[@]}"
+      # Test hook: print the files of the part and stop.
+      if [[ ${DEVD_TEST_RUN_LIST:-} == 1 ]]; then
+        printf '%s\n' "${integration_files[@]}"
+        exit 0
+      fi
     fi
   fi
 fi
@@ -835,6 +859,10 @@ mkdir -p "$cache"
 # The one devd binary of the run: the gate builds it here before the integration tier and
 # hands this path to every bun process as DEVD_TEST_BINARY. Nothing else builds it.
 bin_path=${DEVD_TEST_RUN_BINARY:-$cache/devd}
+# The built binary is also the last entry of PATH for every file, so a machine with no installed
+# devd still has one, and an installed devd keeps its own. The folder holds a link named devd.
+bin_dir="$state/bin"
+mkdir -p "$bin_dir" && ln -sf "$bin_path" "$bin_dir/devd"
 
 failures=()
 # One "file: why" line for each integration file that failed: the first failing test name
@@ -1046,7 +1074,7 @@ supervise_start() {
     perl -MPOSIX -e 'POSIX::setsid() or die "setsid: $!"; open(my $f, ">", shift) or die;
       print $f "$$ ", time, "\n"; close $f; exit 137 if -e shift; exec @ARGV or die "exec: $!"' \
       "$slot_dir/leader" "$state/capped" \
-      env TMPDIR="$tmp_dir" DEVD_TEST_RUN="$marker-s$slot_id-" DEVD_TEST_RUN_PIDS="$slot_dir/pids" \
+      env TMPDIR="$tmp_dir" PATH="$PATH:$bin_dir" DEVD_TEST_RUN="$marker-s$slot_id-" DEVD_TEST_RUN_PIDS="$slot_dir/pids" \
       DEVD_TEST_RUN_CACHE="$cache" DEVD_TEST_BINARY="$bin_path" "$@" 2>&3 3>&-
     code=$?
     echo "$code" >"$slot_dir/exit"

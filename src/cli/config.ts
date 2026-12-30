@@ -841,6 +841,10 @@ function refuseSet(deps: CliDeps, why: string): number {
   return EXIT_USAGE;
 }
 
+/** True for a key that a change must push to the workers: a synced project key or the sign-in entry. */
+const pushedKey = (key: string): boolean =>
+  SYNCED_PROJECT_KEYS.includes(key) || key === "staging_signin";
+
 /** The logic of `devd config set`, over `keys` and the file steps `files`. */
 function configSetLocked(
   keys: readonly ConfigSetKey[],
@@ -860,7 +864,7 @@ function configSetLocked(
   if ("refused" in plan) return refuse(plan.refused);
   if ("unchanged" in plan) {
     // An unchanged HQ value still goes to the workers: it is how a drifted worker is repaired.
-    written.projectKeys = SYNCED_PROJECT_KEYS.includes(key);
+    written.projectKeys = pushedKey(key);
     deps.out(`unchanged ${plan.unchanged}\n`);
     return EXIT_OK;
   }
@@ -897,7 +901,7 @@ function configSetLocked(
       deps.err(`devd config set: ${failure}\n`);
       return EXIT_FAIL;
     }
-    written.projectKeys = SYNCED_PROJECT_KEYS.includes(key);
+    written.projectKeys = pushedKey(key);
     if (plan.shown === RESUME_KEY)
       store.value.appendEvent("tick.resumed", { by: caller.value.from });
     const failed = announce(plan, caller.value.from, store.value, deps);
